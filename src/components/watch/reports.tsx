@@ -1,12 +1,12 @@
 "use client";
 
-import { BellIcon, CheckIcon, DownloadIcon, FileCheckIcon, FileTextIcon, LayoutDashboardIcon, MessageCircleIcon, ShieldCheckIcon } from "lucide-react";
+import { BellIcon, CheckIcon, FileCheckIcon, FileTextIcon, LayoutDashboardIcon, MessageCircleIcon, ShieldCheckIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { layout, StatusMark, temp } from "./ui";
+import { layout, temp } from "./ui";
 import { useAnimation } from "./use-animation";
 
 /**
@@ -87,8 +87,6 @@ const ALERTS: Alert[] = UNITS.flatMap((unit, index) => {
   }
   return found;
 }).sort((a, b) => a.from - b.from);
-/** How long the "back in range" message stays up after an alert, in steps. */
-const RESOLVED_STEPS = 12;
 
 /**
  * The day sweeps past quickly, but slows down through each alert so it can be read.
@@ -163,17 +161,15 @@ export function Reports() {
     // The day draws itself left to right, rests a moment, then starts again.
     const t = reduced ? STEPS : stepAt(Math.min(SWEEP_SECONDS, (seconds + at.current) % (SWEEP_SECONDS + HOLD_SECONDS)));
     if (time.current) time.current.textContent = clock(t);
-    // The alert in progress, or failing that one that has just ended.
+    // The alert in progress, if there is one.
     const raised = ALERTS.find((alert) => t >= alert.from && t <= alert.to);
-    const resolved = raised ? undefined : ALERTS.find((alert) => t > alert.to && t < alert.to + RESOLVED_STEPS);
-    const shown = raised ?? resolved;
     if (toast.current) {
-      const state = raised ? "raised" : resolved ? "resolved" : "none";
+      const state = raised ? "raised" : "none";
       if (toast.current.dataset.state !== state) toast.current.dataset.state = state;
-      if (shown && toastLead.current && toastBody.current) {
-        const unit = UNITS[shown.unit];
-        const lead = raised ? "Alert raised." : "Back in range.";
-        const body = ` ${unit.name} is at ${temp(unit.reading(t))}°C${raised ? `, above its ${unit.limit}` : ""}.`;
+      if (raised && toastLead.current && toastBody.current) {
+        const unit = UNITS[raised.unit];
+        const lead = "Alert raised.";
+        const body = ` ${unit.name} is at ${temp(unit.reading(t))}°C, above its ${unit.limit}.`;
         if (toastLead.current.textContent !== lead) toastLead.current.textContent = lead;
         if (toastBody.current.textContent !== body) toastBody.current.textContent = body;
       }
@@ -214,19 +210,19 @@ export function Reports() {
               Recognised by MOPH
             </p>
             <h2 className={`${layout.heading} mt-4`}>
-              Natour watches every temperature in your kitchen.
+              Natour watches every temperature in your kitchen
             </h2>
           </div>
 
           {/* The temperature log Natour signs off, small, beside the title. */}
-          <figure className="w-64 shrink-0 rotate-3 overflow-hidden rounded-lg bg-paper shadow-[0_30px_60px_-24px_rgb(34_16_79/0.5)] ring-1 ring-line [zoom:0.42] sm:[zoom:0.58] lg:mr-6 lg:[zoom:0.66]">
+          <figure className="w-64 shrink-0 rotate-3 overflow-hidden rounded-lg bg-paper shadow-[0_30px_60px_-24px_rgb(34_16_79/0.5)] ring-1 ring-line [zoom:0.42] sm:[zoom:0.68] lg:mr-6 lg:[zoom:0.8]">
             <div aria-hidden className="h-1.5 bg-violet-600" />
-            <div className="px-5 pt-4 pb-5">
+            <div className="px-5 pt-3 pb-3">
               <div className="flex items-center justify-between">
                 <Image src="/brand/natour-logo.svg" alt="natour" width={66} height={15} className="h-[15px] w-[66px]" />
                 <span className="tabular font-mono text-[10px] text-ink-muted">Dec 2026</span>
               </div>
-              <p className="mt-4 text-xl leading-tight font-extrabold tracking-[-0.02em]">Temperature log</p>
+              <p className="mt-2.5 text-xl leading-tight font-extrabold tracking-[-0.02em]">Temperature log</p>
               <p className="text-xs font-semibold text-ink-muted">Your restaurant</p>
 
               <ul className="mt-3 border-t border-line">
@@ -240,9 +236,9 @@ export function Reports() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[10px] leading-snug text-ink-muted">Every reading logged. Every alert resolved.</p>
+              <p className="mt-2 text-[10px] leading-snug text-ink-muted">All readings logged, all alerts closed.</p>
 
-              <div className="mt-4 flex items-end justify-between gap-3">
+              <div className="mt-2 flex items-end justify-between gap-3">
                 <span className="min-w-0 flex-1">
                   {/* A signature, drawn. */}
                   <svg aria-hidden viewBox="0 0 120 34" className="h-8 w-[7.5rem] text-violet-700">
@@ -259,37 +255,32 @@ export function Reports() {
                     Signed off by <span className="font-bold text-ink">Natour</span>
                   </span>
                 </span>
-                <span className="grid size-14 shrink-0 -rotate-12 place-items-center rounded-full border-2 border-safe text-center text-[6.5px] leading-[1.2] font-extrabold tracking-[0.04em] text-safe uppercase">
-                  MOPH
-                  <br />
-                  compliant
-                </span>
               </div>
             </div>
             <figcaption className="sr-only">
               An example of the monthly temperature log Natour signs off: each unit and the limit it was held to, a note that every
-              reading was logged and every alert resolved, Natour&rsquo;s signature, and a stamp reading MOPH compliant.
+              reading was logged and every alert resolved, and Natour&rsquo;s signature.
             </figcaption>
           </figure>
         </div>
 
-        <div className="mt-8 lg:mt-10">
+        <div className="mt-6 lg:mt-8">
           {/* The dashboard, on a laptop. */}
           <div className="mx-auto w-[88%] max-w-[52rem]">
             <div className="rounded-t-[1.1rem] bg-ink px-2 pt-2 sm:px-2.5 sm:pt-2.5">
-              <figure className="flex overflow-hidden rounded-t-[0.55rem] bg-paper sm:aspect-[16/10]">
+              <figure className="flex overflow-hidden rounded-t-[0.55rem] bg-paper md:aspect-[16/10]">
                 <figcaption className="sr-only">
-                  The Natour dashboard, showing one example day of readings for three units. Four times a unit rises above its limit;
-                  each time the dashboard raises an alert, a WhatsApp message goes out, and the unit returns to range.
+                  The Natour dashboard, showing one example day of readings for three units. Eight times a unit rises above its limit;
+                  each time the dashboard raises an alert and a WhatsApp message goes out.
                 </figcaption>
-                <div aria-hidden className="hidden w-36 shrink-0 flex-col gap-1 border-r border-line bg-surface p-3 md:flex">
-                  <Image src="/brand/natour-logo.svg" alt="" width={70} height={16} className="mb-4 h-4 w-[70px]" />
+                <div aria-hidden className="hidden w-36 shrink-0 flex-col gap-1 bg-violet-950 p-3 md:flex">
+                  <Image src="/brand/natour-logo-reverse.svg" alt="" width={70} height={16} className="mt-1 mb-5 ml-1 h-4 w-[70px]" />
                   {NAV.map((item) => (
                     <span
                       key={item.label}
                       className={cn(
-                        "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-semibold text-ink-muted",
-                        item.active && "bg-violet-100 text-violet-800",
+                        "flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-white/55",
+                        item.active && "bg-white/10 text-white",
                       )}
                     >
                       <item.icon className="size-3.5" strokeWidth={2.25} />
@@ -306,12 +297,12 @@ export function Reports() {
                   ))}
                 </div>
 
-                <div className="relative flex min-w-0 flex-1 flex-col p-3 sm:p-5">
+                <div className="relative flex min-w-0 flex-1 flex-col bg-surface p-2.5 sm:p-4">
                   {/* The WhatsApp message, arriving as a notification on the screen. */}
                   <div
                     ref={toast}
                     data-state="none"
-                    className="absolute top-2 right-2 z-10 flex w-[68%] max-w-64 items-start gap-2 rounded-xl bg-paper p-2 shadow-[0_14px_34px_-10px_rgb(34_16_79/0.5)] ring-1 ring-line transition-[opacity,translate] duration-300 data-[state=none]:-translate-y-3 data-[state=none]:opacity-0 sm:top-3 sm:right-3 sm:p-2.5"
+                    className="absolute top-2 right-2 z-10 flex w-[62%] max-w-64 items-start gap-2 rounded-xl bg-paper p-2 shadow-[0_14px_34px_-10px_rgb(34_16_79/0.5)] ring-1 ring-line transition-[opacity,translate] duration-300 data-[state=none]:-translate-y-3 data-[state=none]:opacity-0 sm:top-3 sm:right-3 sm:p-2.5"
                   >
                     <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#25d366] text-white">
                       <MessageCircleIcon aria-hidden className="size-4 fill-current" />
@@ -326,23 +317,14 @@ export function Reports() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-                    <span>
-                      <span className="block text-[11px] font-semibold text-ink-muted">Temperature record</span>
-                      <span ref={time} className="tabular block font-mono text-2xl leading-tight font-medium sm:text-3xl">
-                        24:00
-                      </span>
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <StatusMark status="safe" className="rounded-full bg-mint-100 px-2.5 py-1" />
-                      <span aria-hidden className="hidden items-center gap-1 rounded-md border border-line px-2 py-1 text-[11px] font-semibold text-ink-muted sm:flex">
-                        <DownloadIcon className="size-3" strokeWidth={2.5} />
-                        PDF
-                      </span>
+                  <div className="flex h-9 items-center gap-3 px-1 sm:h-11">
+                    <span className="text-sm font-extrabold tracking-[-0.01em] sm:text-lg">Today</span>
+                    <span ref={time} className="tabular rounded-md bg-paper px-2 py-0.5 font-mono text-xs font-medium ring-1 ring-line sm:text-sm">
+                      24:00
                     </span>
                   </div>
 
-                  <div className="mt-3 flex flex-1 flex-col justify-around gap-3 sm:mt-4">
+                  <div className="mt-1.5 flex flex-1 flex-col gap-2 sm:mt-2 sm:gap-2.5">
                     {UNITS.map((unit, i) => (
                       <div
                         key={unit.id}
@@ -350,11 +332,11 @@ export function Reports() {
                           rows.current[i] = el;
                         }}
                         data-raised="false"
-                        className="group/row grid grid-cols-[5.5rem_1fr] items-center gap-x-3 sm:grid-cols-[7.5rem_1fr] sm:gap-x-4"
+                        className="group/row grid flex-1 grid-cols-[5.5rem_1fr] gap-x-3 rounded-xl bg-paper px-3 py-2 ring-1 ring-line transition-[background-color,box-shadow] duration-300 data-[raised=true]:bg-[#fff4f4] data-[raised=true]:ring-breach/60 sm:grid-cols-[7.75rem_1fr] sm:gap-x-4 sm:px-4 sm:py-2.5"
                       >
-                        <div className="transition-colors duration-300 group-data-[raised=true]/row:text-breach">
-                          <p className="text-xs leading-tight font-bold sm:text-[13px]">{unit.name}</p>
-                          <p className="tabular font-mono text-sm font-medium sm:text-base">
+                        <div className="flex flex-col justify-center">
+                          <p className="text-[11px] leading-tight font-semibold text-ink-muted sm:text-xs">{unit.name}</p>
+                          <p className="tabular font-mono text-lg leading-tight font-semibold transition-colors duration-300 group-data-[raised=true]/row:text-breach sm:text-2xl">
                             <span
                               ref={(el) => {
                                 readings.current[i] = el;
@@ -362,11 +344,21 @@ export function Reports() {
                             >
                               {temp(unit.reading(STEPS))}
                             </span>
-                            °C
+                            <span className="text-[0.6em]">°C</span>
+                          </p>
+                          <p aria-hidden className="mt-1 flex text-[10px] leading-none font-bold">
+                            <span className="flex items-center gap-1 rounded-full bg-mint-100 px-1.5 py-1 text-safe group-data-[raised=true]/row:hidden">
+                              <span className="size-1.5 rounded-full bg-current" />
+                              In range
+                            </span>
+                            <span className="hidden items-center gap-1 rounded-full bg-breach px-1.5 py-1 text-white group-data-[raised=true]/row:flex">
+                              <BellIcon className="size-2.5" strokeWidth={3} />
+                              Alert
+                            </span>
                           </p>
                         </div>
 
-                        <div className="relative h-12 sm:h-16">
+                        <div className="relative min-h-12">
                           <svg
                             viewBox={`0 0 ${STEPS} 100`}
                             preserveAspectRatio="none"
@@ -389,33 +381,35 @@ export function Reports() {
                               <clipPath id={`above-${unit.id}`}>
                                 <rect x="0" y="-10" width={STEPS} height={y(unit, unit.band[1]) + 10} />
                               </clipPath>
+                              <linearGradient id={`fade-${unit.id}`} x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stopColor="#6634ee" stopOpacity="0.28" />
+                                <stop offset="1" stopColor="#6634ee" stopOpacity="0" />
+                              </linearGradient>
                             </defs>
-                            <rect
-                              x="0"
-                              y={y(unit, unit.band[1])}
-                              width={STEPS}
-                              height={y(unit, unit.band[0]) - y(unit, unit.band[1])}
-                              className="fill-mint-100"
-                            />
+                            {/* The limit, as a dashed line. */}
                             <line
                               x1="0"
                               x2={STEPS}
                               y1={y(unit, unit.band[1])}
                               y2={y(unit, unit.band[1])}
-                              className="stroke-safe"
+                              className="stroke-ink/30"
                               strokeWidth="1"
+                              strokeDasharray="4 4"
                               vectorEffect="non-scaling-stroke"
                             />
                             {/* The whole day, faintly, so the chart is never empty; the sweep draws over it. */}
-                            <path d={PATHS[i]} fill="none" className="stroke-ink/15" strokeWidth="1.25" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                            <g clipPath={`url(#drawn-${unit.id})`} fill="none" strokeWidth="1.75" strokeLinejoin="round">
-                              <path d={PATHS[i]} className="stroke-ink" vectorEffect="non-scaling-stroke" />
-                              {/* The part of the line above the limit is drawn in red. */}
-                              <path d={PATHS[i]} clipPath={`url(#above-${unit.id})`} className="stroke-breach" vectorEffect="non-scaling-stroke" />
+                            <path d={PATHS[i]} fill="none" className="stroke-ink/12" strokeWidth="1.25" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                            <g clipPath={`url(#drawn-${unit.id})`}>
+                              <path d={`${PATHS[i]}L${STEPS},100L0,100Z`} fill={`url(#fade-${unit.id})`} />
+                              <g fill="none" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+                                <path d={PATHS[i]} className="stroke-violet-600" vectorEffect="non-scaling-stroke" />
+                                {/* The part of the line above the limit is drawn in red. */}
+                                <path d={PATHS[i]} clipPath={`url(#above-${unit.id})`} className="stroke-breach" vectorEffect="non-scaling-stroke" />
+                              </g>
                             </g>
                           </svg>
                           <span
-                            className="absolute right-0 hidden -translate-y-full pb-0.5 font-mono text-[10px] text-safe sm:block"
+                            className="absolute right-0 hidden translate-y-0.5 rounded bg-paper/80 px-1 font-mono text-[9px] text-ink-muted sm:block"
                             style={{ top: `${y(unit, unit.band[1])}%` }}
                           >
                             {unit.limit}
@@ -425,7 +419,7 @@ export function Reports() {
                               cursors.current[i] = el;
                             }}
                             aria-hidden
-                            className="absolute inset-y-0 w-px bg-ink/15"
+                            className="absolute inset-y-0 w-px bg-violet-600/25"
                             style={{ left: "100%" }}
                           />
                           <span
@@ -433,7 +427,7 @@ export function Reports() {
                               dots.current[i] = el;
                             }}
                             aria-hidden
-                            className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600 ring-[3px] ring-violet-600/20 group-data-[raised=true]/row:bg-breach group-data-[raised=true]/row:ring-breach/25"
+                            className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-violet-600 shadow-[0_0_0_3px_rgb(102_52_238/0.25)] group-data-[raised=true]/row:bg-breach group-data-[raised=true]/row:shadow-[0_0_0_4px_rgb(220_38_38/0.3)]"
                             style={{ left: "100%", top: `${y(unit, unit.reading(STEPS))}%` }}
                           />
                         </div>
@@ -441,10 +435,13 @@ export function Reports() {
                     ))}
                   </div>
 
-                  <div aria-hidden className="tabular mt-2 flex justify-between pl-[6.25rem] font-mono text-[10px] text-ink-muted sm:pl-[8.5rem]">
-                    {HOURS.map((hour) => (
-                      <span key={hour}>{hour}</span>
-                    ))}
+                  <div aria-hidden className="mt-1.5 hidden grid-cols-[5.5rem_1fr] md:grid gap-x-3 px-3 sm:grid-cols-[7.75rem_1fr] sm:gap-x-4 sm:px-4">
+                    <span />
+                    <span className="tabular flex justify-between font-mono text-[9px] text-ink-muted sm:text-[10px]">
+                      {HOURS.map((hour) => (
+                        <span key={hour}>{hour}</span>
+                      ))}
+                    </span>
                   </div>
                 </div>
               </figure>

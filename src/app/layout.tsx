@@ -24,9 +24,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Natour — temperature monitoring for Qatar's kitchens",
+  title: "Natour | Temperature monitoring for kitchens in Qatar",
   description:
-    "Wireless sensors watch every fridge, freezer and hot-hold around the clock, alert your team the moment something drifts, and keep inspection-ready records automatically.",
+    "A wireless sensor in every fridge, freezer and hot-hold. A WhatsApp alert the moment one goes out of range, and a temperature log ready for MOPH.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

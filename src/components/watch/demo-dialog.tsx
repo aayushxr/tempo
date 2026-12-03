@@ -26,21 +26,21 @@ export function DemoDialog() {
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(30rem,calc(100vw-2rem))] overflow-y-auto rounded-[var(--radius-card)] bg-transparent p-0 backdrop:bg-violet-950/70 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(25rem,calc(100vw-2rem))] overflow-y-auto rounded-[1.75rem] bg-transparent p-0 backdrop:bg-violet-950/70 backdrop:backdrop-blur-sm"
     >
       <DemoForm
         header={
           <div className="flex items-center justify-between gap-4">
-            <h2 id="demo-dialog-title" className="text-2xl font-bold tracking-[-0.02em]">
+            <h2 id="demo-dialog-title" className="text-[1.75rem] leading-none font-extrabold tracking-[-0.035em]">
               Book a demo
             </h2>
             <button
               type="button"
               aria-label="Close"
               onClick={(event) => event.currentTarget.closest("dialog")?.close()}
-              className="-mr-2 grid size-10 place-items-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600"
+              className="-my-1 -mr-1.5 grid size-11 place-items-center rounded-full bg-surface text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600"
             >
-              <XIcon aria-hidden className="size-5" strokeWidth={2.25} />
+              <XIcon aria-hidden className="size-4" strokeWidth={2.5} />
             </button>
           </div>
         }

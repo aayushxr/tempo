@@ -204,4 +204,11 @@ body {
   html {
     @apply font-sans;
   }
+  /* Everything that can be clicked shows it. */
+  button:not(:disabled),
+  summary,
+  label:has(> input[type="radio"]),
+  a[href] {
+    cursor: pointer;
+  }
 }

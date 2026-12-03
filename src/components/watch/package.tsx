@@ -1,6 +1,5 @@
 "use client";
 
-import { CheckIcon } from "lucide-react";
 import { useRef } from "react";
 
 import type { KitPart, KitScene } from "./kit-scene";
@@ -12,7 +11,7 @@ const INCLUDED = ["1x base station", "15x wireless sensors", "Free installation 
 /** Captions pinned to the hardware. The sensor's sits above it, the base station's below, so they never collide. */
 const CAPTIONS: { part: KitPart; side: "above" | "below"; title: string; body: string }[] = [
   { part: "sensor", side: "above", title: "Sensor", body: "One per appliance" },
-  { part: "station", side: "below", title: "Base station", body: "One per kitchen, sending every reading to your dashboard" },
+  { part: "station", side: "below", title: "Base station", body: "One per kitchen. Sends every reading to your dashboard" },
 ];
 
 export function Package() {
@@ -48,16 +47,13 @@ export function Package() {
        <div className={`${layout.panel} ${layout.pad} grid gap-x-12 gap-y-6 bg-surface md:grid-cols-[1fr_1.25fr] md:items-center lg:grid-cols-[1fr_1.55fr]`}>
         <div>
           <h2 className={layout.heading}>What you get</h2>
-          <p className="mt-6">
+          <p className="mt-4">
             <span className="block text-6xl leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap text-violet-600 sm:text-7xl">QAR 399</span>
             <span className="mt-3 block text-xl font-bold">per month</span>
           </p>
-          <ul className="mt-8 flex flex-col gap-3">
+          <ul className="mt-6 max-w-sm divide-y divide-line border-y border-line">
             {INCLUDED.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-lg font-semibold">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-mint-100 text-safe">
-                  <CheckIcon aria-hidden className="size-3.5" strokeWidth={3} />
-                </span>
+              <li key={item} className="py-2.5 text-lg font-semibold">
                 {item}
               </li>
             ))}

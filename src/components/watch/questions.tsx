@@ -5,7 +5,7 @@ import { layout } from "./ui";
 const QUESTIONS = [
   {
     q: "Is Natour recognised by MOPH?",
-    a: "Yes. MOPH recognises Natour as a valid temperature record. Each month Natour signs off your temperature log to confirm your kitchen kept to MOPH requirements.",
+    a: "Yes. MOPH recognises Natour as a valid temperature record. Each month Natour signs off your temperature log, ready to show an inspector.",
   },
   {
     q: "What do we get for QAR 399 a month?",
@@ -34,7 +34,7 @@ export function Questions() {
         <div className="border-t border-line">
           {QUESTIONS.map((item) => (
             <details key={item.q} className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <PlusIcon aria-hidden className="size-5 shrink-0 text-violet-600 transition-transform duration-200 group-open:rotate-45" strokeWidth={2} />
               </summary>

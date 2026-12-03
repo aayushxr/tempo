@@ -10,7 +10,7 @@ const INITIAL: DemoRequestState = { status: "idle" };
 const BRANCHES = ["1", "2 to 5", "6 or more"];
 
 const input =
-  "h-13 w-full rounded-[var(--radius-button)] border border-line bg-paper px-4 text-base text-ink placeholder:text-ink-subtle focus-visible:border-violet-600 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-violet-600/30 aria-invalid:border-breach";
+  "h-11 w-full rounded-xl border border-transparent bg-surface px-3.5 text-base text-ink placeholder:text-ink-subtle focus-visible:border-violet-600 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-violet-600/30 aria-invalid:border-breach";
 
 /** The form appears twice, in the pop-up and at the foot of the page, so its ids are its own. `header` goes above the fields. */
 export function DemoForm({ header }: { header?: ReactNode }) {
@@ -35,10 +35,10 @@ export function DemoForm({ header }: { header?: ReactNode }) {
 
   return (
     <>
-      <form action={action} className="flex flex-col gap-5 rounded-[var(--radius-card)] bg-paper p-6 text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] sm:p-8">
+      <form action={action} className="flex flex-col gap-3.5 rounded-[1.75rem] bg-paper p-5 text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] sm:p-6">
         {header}
         <div>
-          <label htmlFor={`${uid}-name`} className="text-sm font-semibold">
+          <label htmlFor={`${uid}-name`} className="text-[13px] font-semibold text-ink-muted">
             Your name
           </label>
           <input
@@ -49,13 +49,13 @@ export function DemoForm({ header }: { header?: ReactNode }) {
             defaultValue={values?.name}
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={describedBy("name")}
-            className={`${input} mt-1.5`}
+            className={`${input} mt-1`}
           />
           {error("name")}
         </div>
 
         <div>
-          <label htmlFor={`${uid}-restaurant`} className="text-sm font-semibold">
+          <label htmlFor={`${uid}-restaurant`} className="text-[13px] font-semibold text-ink-muted">
             Restaurant
           </label>
           <input
@@ -66,17 +66,17 @@ export function DemoForm({ header }: { header?: ReactNode }) {
             defaultValue={values?.restaurant}
             aria-invalid={errors.restaurant ? true : undefined}
             aria-describedby={describedBy("restaurant")}
-            className={`${input} mt-1.5`}
+            className={`${input} mt-1`}
           />
           {error("restaurant")}
         </div>
 
         <div>
-          <label htmlFor={`${uid}-phone`} className="text-sm font-semibold">
+          <label htmlFor={`${uid}-phone`} className="text-[13px] font-semibold text-ink-muted">
             Mobile number
           </label>
-          <div className="relative mt-1.5">
-            <span aria-hidden className="tabular pointer-events-none absolute inset-y-0 left-4 flex items-center font-mono text-base text-ink-muted">
+          <div className="relative mt-1">
+            <span aria-hidden className="tabular pointer-events-none absolute inset-y-0 left-3.5 flex items-center font-mono text-base text-ink-muted">
               +974
             </span>
             <input
@@ -89,24 +89,20 @@ export function DemoForm({ header }: { header?: ReactNode }) {
               autoComplete="tel-national"
               defaultValue={values?.phone}
               aria-invalid={errors.phone ? true : undefined}
-              aria-describedby={describedBy("phone", `${uid}-phone-hint`)}
-              className={`${input} tabular pl-[4.25rem] font-mono`}
+              aria-describedby={describedBy("phone")}
+              className={`${input} tabular pl-[4rem] font-mono`}
             />
           </div>
-          {error("phone") || (
-            <p id={`${uid}-phone-hint`} className="mt-1.5 text-sm text-ink-muted">
-              We’ll call or WhatsApp you on this number.
-            </p>
-          )}
+          {error("phone")}
         </div>
 
         <fieldset>
-          <legend className="text-sm font-semibold">Branches</legend>
-          <div className="mt-1.5 grid grid-cols-3 gap-2">
+          <legend className="text-[13px] font-semibold text-ink-muted">Branches</legend>
+          <div className="mt-1 grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
             {BRANCHES.map((option, index) => (
               <label
                 key={option}
-                className="flex h-12 cursor-pointer items-center justify-center rounded-[var(--radius-button)] border border-line text-sm font-semibold text-ink-muted transition-colors has-checked:border-violet-600 has-checked:bg-violet-50 has-checked:text-violet-800 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
+                className="flex h-11 cursor-pointer items-center justify-center rounded-lg text-sm font-semibold text-ink-muted transition-colors has-checked:bg-paper has-checked:text-violet-700 has-checked:shadow-[0_1px_3px_rgb(34_16_79/0.18)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
               >
                 <input
                   type="radio"
@@ -127,10 +123,15 @@ export function DemoForm({ header }: { header?: ReactNode }) {
           </p>
         )}
 
-        <button type="submit" disabled={pending} className={`${buttons.primary} h-13 w-full`}>
+        <button type="submit" disabled={pending} className={`${buttons.primary} mt-1 w-full rounded-xl`}>
           {pending ? "Sending…" : "Book a demo"}
         </button>
-        <p className="-mt-1 text-center text-sm text-ink-muted">We’ll be in touch within 24 hours.</p>
+        <p className="-mt-1 text-center text-[13px] text-ink-muted">
+          We’ll be in touch within 24 hours.{" "}
+          <a href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
+            Privacy policy
+          </a>
+        </p>
       </form>
 
       <dialog
@@ -148,9 +149,7 @@ export function DemoForm({ header }: { header?: ReactNode }) {
         <h3 id={`${uid}-sent`} className="mt-5 text-2xl font-bold tracking-[-0.02em]">
           Request sent
         </h3>
-        <p className="mt-2 leading-relaxed text-ink-muted">
-          Your request has been forwarded to the team. They’ll be in touch with you within 24 hours.
-        </p>
+        <p className="mt-2 leading-relaxed text-ink-muted">We’ll be in touch within 24 hours.</p>
         <form method="dialog" className="mt-6">
           <button className={`${buttons.primary} w-full`}>Done</button>
         </form>

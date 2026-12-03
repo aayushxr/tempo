@@ -26,7 +26,7 @@ type Unit = {
 
 /** In the order the headline names them. */
 const UNITS: Unit[] = [
-  { id: "walkin", name: "Walk-in chiller", word: "walk-in", rest: 3.3, wander: [0.12, 5], min: 0, max: 5 },
+  { id: "walkin", name: "Walk-in chiller", word: "walk-in chiller", rest: 3.3, wander: [0.12, 5], min: 0, max: 5 },
   { id: "hothold", name: "Hot-hold", word: "hot-hold", rest: 66.0, wander: [0.4, 4], min: 63, max: 90 },
   { id: "main", name: "Main fridge", word: "main fridge", rest: 3.8, wander: [0.18, 4.5], min: 0, max: 5 },
   { id: "freezer", name: "Freezer", word: "freezer", rest: -18.2, wander: [0.3, 6], min: -30, max: -15 },
@@ -254,7 +254,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} data-moph="none" className="group/hero relative [--band:min(60vw,max(15rem,calc(100svh-28rem)))] isolate overflow-hidden bg-violet-950 text-white">
+    <section ref={root} id="hero" data-moph="none" className="group/hero relative [--band:min(60vw,max(15rem,calc(100svh-28rem)))] isolate overflow-hidden bg-violet-950 text-white">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_68%_42%,#3a1f87_0%,#22104f_48%,#140a33_100%)]" />
       <canvas
         ref={canvas}
@@ -322,7 +322,7 @@ export function Hero() {
 
       <div className="relative mx-auto flex max-w-6xl flex-col px-4 sm:px-6 beside:min-h-svh">
         <div className="flex h-[4.5rem] shrink-0 items-center gap-4">
-          <Image src="/brand/natour-logo-reverse.svg" alt="natour" width={104} height={24} priority className="h-6 w-[104px]" />
+          <Image src="/brand/natour-logo-reverse.svg" alt="" width={104} height={24} className="invisible h-6 w-[104px]" />
           <p className="hidden items-center gap-1.5 border-l border-white/25 pl-4 text-sm font-semibold text-violet-100 group-data-[moph=top]/hero:flex">
             <ShieldCheckIcon aria-hidden className="size-4 text-mint-400" strokeWidth={2.25} />
             Recognised by MOPH
