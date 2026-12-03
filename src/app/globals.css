@@ -5,6 +5,9 @@
  ---break---
  */
 @custom-variant dark (&:is(.dark *));
+/* The hero sets its copy beside the kitchen only when the screen is clearly wider than tall; otherwise the copy goes underneath. */
+@custom-variant beside (@media (min-aspect-ratio: 4/3));
+@custom-variant stacked (@media not all and (min-aspect-ratio: 4/3));
 
 /*
  * Natour brand tokens — source of truth: docs/brand-guidelines.md
