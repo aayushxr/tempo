@@ -340,7 +340,7 @@ export function Hero() {
               Recognised by MOPH
             </p>
             <h1 className="text-[clamp(2.5rem,6vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.035em] beside:text-[clamp(2.5rem,min(4.7vw,9.5svh),4.6rem)]">
-              <span className="sr-only">Watching every fridge, freezer and hot-hold in your kitchen, even at 3am.</span>
+              <span className="sr-only">Watching every fridge, freezer and hot-hold in your kitchen, at 3am.</span>
               {/* Shown: the same line, naming one unit at a time. Each line keeps to itself, so a longer name never reflows the rest. */}
               <span aria-hidden className="block whitespace-nowrap">
                 Watching your
@@ -352,7 +352,7 @@ export function Hero() {
                 ,
               </span>
               <span aria-hidden className="block whitespace-nowrap">
-                even at 3am.
+                at 3am.
               </span>
             </h1>
             <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 beside:mt-7">
