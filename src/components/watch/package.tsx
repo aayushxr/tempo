@@ -1,103 +1,144 @@
-"use client";
+import { CheckIcon } from "lucide-react";
+import Image from "next/image";
 
-import { useRef } from "react";
-
-import type { KitPart, KitScene } from "./kit-scene";
 import { layout } from "./ui";
-import { useAnimation } from "./use-animation";
+import { type Locale, translator } from "@/lib/i18n";
 
-const INCLUDED = ["1x base station", "15x wireless sensors", "Free installation by our team", "WhatsApp alerts and dashboard", "24/7 support"];
-
-/** Captions pinned to the hardware. The sensor's sits above it, the base station's below, so they never collide. */
-const CAPTIONS: { part: KitPart; side: "above" | "below"; title: string; body: string }[] = [
-  { part: "sensor", side: "above", title: "Sensor", body: "One per appliance" },
-  { part: "station", side: "below", title: "Base station", body: "One per kitchen. Sends every reading to your dashboard" },
+const INCLUDED = [
+  "1 base station + 15 wireless sensors",
+  "Free installation",
+  "24/7 customer support",
 ];
 
-export function Package() {
-  const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const captions = useRef<Partial<Record<KitPart, HTMLDivElement | null>>>({});
+/** The package, kept short: the price, three lines on what's in it, and the hardware on a prep table. */
+/**
+ * Where each device's status light sits in the photo, and when it flashes. The photo is a 1560 x 975 crop
+ * (from 140,125) of a 1800 x 1125 render with the kit placed at 255,396, scaled 1.22 from the 1090 x 483 cut-out.
+ */
+const LEDS = [
+  { left: "13.15%", top: "66.18%", width: "0.71%", height: "0.37%", animationDelay: "0.9s" }, // stacked sensor
+  { left: "31.29%", top: "64.19%", width: "0.86%", height: "1.37%", animationDelay: "0s" }, // upright sensor
+  { left: "32.88%", top: "79.21%", width: "0.71%", height: "0.5%", animationDelay: "1.7s" }, // front sensor
+  { left: "44.56%", top: "65.48%", width: "0.86%", height: "1.37%", animationDelay: "0.4s" }, // base station
+];
+/**
+ * A callout for each part: a tag in the clear space at the top of the photo (`tag`, its centre) and a thin line
+ * down to a marker on the part (`point`), both in % of the photo. The sensors' marker sits on the upright sensor's
+ * face, to the right of its n; the base station's on its top, clear of the cable and antenna.
+ */
+const PARTS = [
+  { name: "Wireless sensors", tag: [22, 14], point: [34.6, 55] },
+  { name: "Base station", tag: [67, 14], point: [62, 52] },
+];
 
-  useAnimation<KitScene>(
-    root,
-    ({ seconds }, scene) => {
-      if (!scene) return;
-      scene.update(seconds);
-      const width = stage.current?.clientWidth ?? 0;
-      for (const caption of CAPTIONS) {
-        const el = captions.current[caption.part];
-        if (!el) continue;
-        const point = scene.project(caption.part);
-        // Keep the caption inside the picture; its stem still points at the part.
-        const half = el.offsetWidth / 2;
-        const x = Math.min(Math.max(point.x, half), Math.max(half, width - half));
-        el.style.setProperty("--stem", `${(point.x - x).toFixed(1)}px`);
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${point.y.toFixed(1)}px, 0) translate(-50%, ${caption.side === "above" ? "-100%" : "0"})`;
-        el.style.opacity = "1";
-      }
-    },
-    { canvas, create: () => import("./kit-scene").then((m) => m.createKitScene) },
-  );
-
+export function Package({ locale = "en" }: { locale?: Locale }) {
+  const t = translator(locale);
   return (
-    <section ref={root} id="pricing" className="scroll-mt-20 bg-paper">
+    <section id="pricing" className="scroll-mt-20 bg-paper">
       <div className={layout.wrap}>
-       <div className={`${layout.panel} ${layout.pad} grid gap-x-12 gap-y-6 bg-surface md:grid-cols-[1fr_1.25fr] md:items-center lg:grid-cols-[1fr_1.55fr]`}>
-        <div>
-          <h2 className={layout.heading}>What you get</h2>
-          <p className="mt-4">
-            <span className="block text-6xl leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap text-violet-600 sm:text-7xl">QAR 399</span>
-            <span className="mt-3 block text-xl font-bold">per month</span>
-          </p>
-          <ul className="mt-6 max-w-sm divide-y divide-line border-y border-line">
-            {INCLUDED.map((item) => (
-              <li key={item} className="py-2.5 text-lg font-semibold">
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-ink-muted">Additional sensors are QAR 15 per month each.</p>
-        </div>
-
-        <div ref={stage} className="relative aspect-[3/2] md:aspect-square lg:aspect-[4/3]">
-          <canvas
-            ref={canvas}
-            role="img"
-            aria-label="Four round white sensors, each marked with the natour n, and a low white base station with a short antenna carrying the natour name."
-            className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-[ready=true]:opacity-100"
-          />
-          {CAPTIONS.map((caption) => (
-            <div
-              key={caption.part}
-              ref={(el) => {
-                captions.current[caption.part] = el;
-              }}
-              className="absolute top-0 left-0 w-max max-w-[11rem] opacity-0 transition-opacity duration-500 will-change-transform lg:max-w-[13.5rem]"
+        <div
+          className={`${layout.panel} ${layout.pad} grid items-center gap-x-12 gap-y-8 bg-surface md:grid-cols-2`}
+        >
+          <div>
+            <h2 className={layout.heading}>{t("Our package")}</h2>
+            {/* The price, as big as the heading above it; on narrow phones it shrinks to stay on one line. */}
+            <p
+              className={`${layout.heading} mt-4 whitespace-nowrap text-violet-600 max-sm:text-[min(2.25rem,calc((100vw-5rem)/8.4))]`}
             >
-              {caption.side === "below" && <Stem end="top" />}
-              <div className="rounded-xl bg-paper px-3.5 py-2.5 shadow-[0_12px_30px_-14px_rgb(34_16_79/0.45)] ring-1 ring-line">
-                <p className="text-sm font-bold sm:text-base">{caption.title}</p>
-                <p className="mt-0.5 text-[13px] leading-snug text-balance text-ink-muted sm:text-sm">{caption.body}</p>
+              {t("QAR 399")}{" "}
+              <span className="text-[0.5em] font-bold tracking-normal text-ink-muted">
+                {t("/month")}
+              </span>
+            </p>
+            <p className="mt-3 text-base font-semibold text-mint-600">
+              {t("Zero commitment. Zero setup fees.")}
+            </p>
+            <ul className="mt-7 space-y-3">
+              {INCLUDED.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 text-lg font-semibold"
+                >
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-mint-400 text-white">
+                    <CheckIcon className="size-3.5" strokeWidth={3.5} />
+                  </span>
+                  {t(item)}
+                </li>
+              ))}
+            </ul>
+            {/* Beside the hardware on wider screens; below 768px it moves under the hardware's labels. */}
+            <p className="mt-6 text-sm text-balance text-ink-muted max-md:hidden">
+              {t("Additional sensors are QAR 25 per month each")}
+            </p>
+          </div>
+
+          {/* The hardware on a steel prep table, each part named by a callout on the photo. The photo is never
+              cropped, so the status lights and callouts stay on their parts at every width. */}
+          <figure dir="ltr" className="mx-auto w-full max-w-[34rem]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-[0_24px_50px_-28px_rgb(22_17_43/0.55)] ring-1 ring-black/5">
+              <Image
+                src="/photos/kit-table.jpg"
+                alt={t(
+                  "The natour kit on a steel prep table in a commercial kitchen: round white sensors marked with the natour n, beside a white base station with a short antenna.",
+                )}
+                fill
+                sizes="(min-width: 1152px) 544px, (min-width: 768px) 45vw, 90vw"
+                className="object-cover"
+              />
+              {LEDS.map((led) => (
+                <span
+                  key={led.left}
+                  aria-hidden
+                  className="absolute -translate-1/2 animate-led rounded-full bg-[#2ee07a] opacity-0 motion-reduce:animate-none"
+                  style={led}
+                />
+              ))}
+              {/* Callouts. The photo's description already names the parts, so screen readers skip them.
+                  The lines are drawn in % of the photo and keep a fine stroke at any size. */}
+              <div aria-hidden>
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 size-full drop-shadow-[0_1px_2px_rgb(22_17_43/0.45)]"
+                >
+                  {PARTS.map((part) => (
+                    <line
+                      key={part.name}
+                      x1={part.tag[0]}
+                      y1={part.tag[1]}
+                      x2={part.point[0]}
+                      y2={part.point[1]}
+                      stroke="white"
+                      strokeWidth={1.5}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  ))}
+                </svg>
+                {PARTS.map((part) => (
+                  <span key={part.name}>
+                    <span
+                      className="absolute size-2.5 -translate-1/2 rounded-full bg-white shadow-[0_1px_4px_rgb(22_17_43/0.5)] ring-[2.5px] ring-violet-600 sm:size-3"
+                      style={{ left: `${part.point[0]}%`, top: `${part.point[1]}%` }}
+                    />
+                    <span
+                      className="absolute -translate-1/2 rounded-full bg-white px-2.5 py-1.5 text-[11px] leading-none font-semibold whitespace-nowrap text-ink shadow-[0_6px_16px_-6px_rgb(22_17_43/0.5)] sm:px-3 sm:text-xs"
+                      style={{ left: `${part.tag[0]}%`, top: `${part.tag[1]}%` }}
+                    >
+                      {t(part.name)}
+                    </span>
+                  </span>
+                ))}
               </div>
-              {caption.side === "above" && <Stem end="bottom" />}
             </div>
-          ))}
+            <p
+              dir={locale === "ar" ? "rtl" : undefined}
+              className="mt-5 text-sm text-balance text-ink-muted md:hidden"
+            >
+              {t("Additional sensors are QAR 25 per month each")}
+            </p>
+          </figure>
         </div>
-       </div>
       </div>
     </section>
-  );
-}
-
-/** The line from a caption to the part it names, ending in a dot on the part. */
-function Stem({ end }: { end: "top" | "bottom" }) {
-  return (
-    <span aria-hidden className="relative mx-auto block h-7 w-px translate-x-[var(--stem,0px)] bg-violet-600 sm:h-9">
-      <span
-        className={`absolute left-1/2 size-2 -translate-x-1/2 rounded-full bg-violet-600 ring-4 ring-violet-600/20 ${end === "top" ? "-top-1" : "-bottom-1"}`}
-      />
-    </span>
   );
 }

@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["100.106.212.41", "127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
+  // One 404 page for the whole site: the English and Arabic pages have separate root layouts.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

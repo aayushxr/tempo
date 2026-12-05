@@ -301,7 +301,7 @@ export function Hero() {
               <CircleCheckIcon className="size-3.5 shrink-0 text-safe group-data-[on=true]/label:hidden" strokeWidth={2.25} />
               <BellRingIcon className="hidden size-3.5 shrink-0 group-data-[on=true]/label:block" strokeWidth={2.25} />
               <span className="text-xs font-semibold whitespace-nowrap">{unit.name}</span>
-              <span className="tabular font-mono text-xs font-medium whitespace-nowrap">
+              <span className="tabular text-xs font-semibold whitespace-nowrap">
                 <span
                   ref={(el) => {
                     readings.current[unit.id] = el;

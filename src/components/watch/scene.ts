@@ -795,6 +795,27 @@ export function createKitchenScene(canvas: HTMLCanvasElement): KitchenScene {
   const lampPoolMesh = place(new THREE.Mesh(track(new THREE.PlaneGeometry(3.2, 1.1)), lampPool), pass, -0.45, 0.975, 0);
   lampPoolMesh.rotation.x = -Math.PI / 2;
 
+  // ── Upright two-door fridge against the right-hand wall, facing into the room ──
+  {
+    const w = 1.3;
+    const h = 2.05;
+    const d = 0.8;
+    const upright = place(new THREE.Group(), room, -LEFT - 0.05 - d / 2, 0, 0.7);
+    upright.rotation.y = -Math.PI / 2;
+    place(box(w, h - 0.12, d, white, 0.04), upright, 0, (h + 0.12) / 2, 0);
+    place(box(w, 0.12, d - 0.06, dark, 0.02), upright, 0, 0.06, -0.03);
+    // Two solid doors with a thin gap between them, each with a long bar handle near the middle.
+    for (const side of [-1, 1]) {
+      place(box(w / 2 - 0.03, h - 0.42, 0.04, offWhite, 0.02), upright, (side * w) / 4, 0.12 + (h - 0.42) / 2 + 0.04, d / 2 + 0.02);
+      place(box(0.03, 0.62, 0.04, steel, 0.012), upright, side * 0.07, 1.15, d / 2 + 0.06);
+    }
+    // Control panel along the top.
+    place(box(w - 0.04, 0.24, 0.03, white, 0.02), upright, 0, h - 0.15, d / 2 + 0.01);
+    place(box(0.16, 0.07, 0.01, dark, 0.01), upright, -0.38, h - 0.15, d / 2 + 0.03);
+    addSensor("upright", upright, 0.3, 1.62, d / 2 + 0.05, "front");
+    addSignal("upright", upright, 0.22, h - 0.15, d / 2 + 0.03, 0.34, 1.7);
+  }
+
   // ── Delivery corner: a tray trolley and a stack of crates ────────────────
   {
     const trolley = place(new THREE.Group(), room, 6.35, 0, 3.1);

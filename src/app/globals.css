@@ -15,6 +15,12 @@
  * border-line, text-safe, bg-breach, font-sans, font-mono …
  */
 @theme {
+  /* A device's status light: off, a short sharp flash, off. No glow. */
+  --animate-led: led-blink 2.6s steps(1, end) infinite;
+  /* The 3D sensor turning once every 5 seconds: steps through its 90 rendered frames. */
+  --animate-turn: turn 5s steps(90, jump-none) infinite;
+  /* Its status light: turns with it and flashes. */
+  --animate-turn-blink: turn 5s steps(90, jump-none) infinite, led-blink 2.6s steps(1, end) infinite;
   /* Natour Violet — primary */
   --color-violet-50: #f4f1ff;
   --color-violet-100: #eae4ff;
@@ -36,7 +42,7 @@
   /* Neutrals (violet-tinted) */
   --color-ink: #16112b;
   --color-ink-muted: #5f5a73;
-  --color-ink-subtle: #8c879e;
+  --color-ink-subtle: #6e6984;
   --color-line: #e6e3ef;
   --color-surface: #f7f6fb;
   --color-paper: #ffffff;
@@ -52,6 +58,7 @@
   --font-sans: var(--font-montserrat), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), var(--font-montserrat), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
 
   --radius-card: 1.25rem;
   --radius-button: 0.75rem;
@@ -210,5 +217,146 @@ body {
   label:has(> input[type="radio"]),
   a[href] {
     cursor: pointer;
+  }
+}
+
+/* A sensor's signal: a ring spreading out from it and fading. */
+@keyframes signal {
+  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/*
+ * Arabic pages (html lang="ar"). Arabic is a joined script, so the tight tracking used for Latin headings
+ * would squash its letters together, and the tight line heights would clip its dots and marks.
+ */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] :is(h1, h2, h3) {
+  line-height: 1.3;
+}
+/* Things that stay in Latin letters inside Arabic text keep their own direction: the name, numbers with units. */
+html[lang="ar"] .lowercase {
+  unicode-bidi: isolate;
+}
+
+/* While a pop-up is open, the page behind it stays put. The gutter keeps the layout from
+   jumping sideways when the scrollbar goes away. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* The strip kept for the scrollbar shows the page's own background. On a dark screen with nothing to
+   scroll (page not found) it would be a white stripe down the right edge, so it goes dark too. */
+html:has([data-dark-page]) {
+  background: var(--color-violet-950);
+}
+
+/* A sensor's ring: spreads out from the sensor and fades. */
+/* The pointer in the "hover over a sensor" hint: a small tap, then a rest. */
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-2px, -2px);
+  }
+  35% {
+    transform: translate(0, 0) scale(0.9);
+  }
+}
+
+/* The ghost pointer in the kitchen hint: fades in by the hint, glides to a sensor, taps it, fades out.
+   Where it starts and ends comes from --from-x/y and --to-x/y on the element. */
+@keyframes ghost {
+  0% {
+    left: var(--from-x);
+    top: var(--from-y);
+    opacity: 0;
+    transform: scale(1);
+  }
+  12% {
+    left: var(--from-x);
+    top: var(--from-y);
+    opacity: 1;
+  }
+  55% {
+    left: var(--to-x);
+    top: var(--to-y);
+    transform: scale(1);
+  }
+  62% {
+    transform: scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88%,
+  100% {
+    left: var(--to-x);
+    top: var(--to-y);
+    opacity: 0;
+  }
+}
+
+/* The ring that spreads from the ghost pointer's tip as it taps. */
+@keyframes ghost-tap {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  62% {
+    opacity: 0.9;
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes beacon {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(5.5);
+    opacity: 0;
+  }
+}
+
+/* Hard on and off, like a real status light. */
+@keyframes led-blink {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  18% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Through a strip of frames laid side by side: from the first frame to the last. */
+@keyframes turn {
+  from { background-position-x: 0%; }
+  to { background-position-x: 100%; }
+}
+
+/* The hero's scroll arrow drops in from the top of its pill, rests, then falls out of the bottom, over and over. */
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-120%);
+  }
+  35%,
+  65% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(120%);
   }
 }

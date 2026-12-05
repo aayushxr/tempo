@@ -1,7 +1,7 @@
 "use server";
 
-export type DemoField = "name" | "restaurant" | "phone";
-export type DemoValues = Record<DemoField | "branches", string>;
+export type DemoField = "name" | "restaurant" | "phone" | "email";
+export type DemoValues = Record<DemoField | "country" | "branches" | "message", string>;
 
 export type DemoRequestState =
   | { status: "idle" }
@@ -12,21 +12,24 @@ export type DemoRequestState =
 
 export async function requestDemo(_previous: DemoRequestState, formData: FormData): Promise<DemoRequestState> {
   const field = (key: string) => String(formData.get(key) ?? "").trim();
-  const values: DemoValues = { name: field("name"), restaurant: field("restaurant"), phone: field("phone"), branches: field("branches") };
+  const values: DemoValues = { name: field("name"), restaurant: field("restaurant"), phone: field("phone"), email: field("email"), country: field("country") || "974", branches: field("branches"), message: field("message").slice(0, 1000) };
 
-  // A number typed without a country code is a Qatar number.
-  const digits = values.phone.replace(/\D/g, "");
+  // The country code comes from the dropdown (Qatar by default), unless the number was typed with its own.
+  const country = values.country.replace(/\D/g, "") || "974";
   const international = /^(\+|00)/.test(values.phone);
+  const digits = values.phone.replace(/\D/g, "").replace(/^00/, "");
+  const local = digits.replace(/^0+/, "");
 
   const errors: Partial<Record<DemoField, string>> = {};
   if (!values.name) errors.name = "Enter your name.";
-  if (!values.restaurant) errors.restaurant = "Enter your restaurant’s name.";
-  if (digits.length < 8) errors.phone = "Enter a mobile number we can call or WhatsApp.";
+  if (!values.restaurant) errors.restaurant = "Enter your restaurant name.";
+  if ((international ? digits : local).length < (country === "974" && !international ? 8 : 6)) errors.phone = "Enter a mobile number we can call or WhatsApp.";
+  if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Enter an email address, like name@business.com.";
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
 
   const request = {
     ...values,
-    phone: international ? `+${digits.replace(/^00/, "")}` : `+974${digits}`,
+    phone: international ? `+${digits}` : `+${country}${local}`,
     receivedAt: new Date().toISOString(),
   };
 

@@ -1,135 +1,288 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { CheckIcon } from "lucide-react";
-import { type ReactNode, useActionState, useEffect, useId, useRef } from "react";
+import {
+  type ReactNode,
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+} from "react";
 
-import { requestDemo, type DemoField, type DemoRequestState } from "./request-demo";
+import { cn } from "@/lib/utils";
+
+import { CountryCode } from "./country-code";
+import {
+  requestDemo,
+  type DemoField,
+  type DemoRequestState,
+} from "./request-demo";
 import { buttons } from "./ui";
+import { type Locale, translator, localePath } from "@/lib/i18n";
 
 const INITIAL: DemoRequestState = { status: "idle" };
 const BRANCHES = ["1", "2 to 5", "6 or more"];
 
-const input =
-  "h-11 w-full rounded-xl border border-transparent bg-surface px-3.5 text-base text-ink placeholder:text-ink-subtle focus-visible:border-violet-600 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-violet-600/30 aria-invalid:border-breach";
+/** The box. The label sits inside it, so the text goes in the lower part. */
+const box =
+  "rounded-lg border border-line bg-paper transition-colors hover:border-ink/25 aria-invalid:border-breach";
+const focusRing =
+  "focus-visible:border-violet-600 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-violet-600/20";
+const input = `peer h-14 w-full px-3.5 pt-5 pb-1 text-base text-ink placeholder:text-transparent ${box} ${focusRing}`;
 
-/** The form appears twice, in the pop-up and at the foot of the page, so its ids are its own. `header` goes above the fields. */
-export function DemoForm({ header }: { header?: ReactNode }) {
+/**
+ * A label inside the box. It sits in the middle while the box is empty, like a placeholder, and moves up
+ * and shrinks once you type in it, so you never lose sight of which box is which.
+ * It must come straight after its input (the input is the `peer`).
+ */
+const floating =
+  "pointer-events-none absolute start-3.5 top-2 text-xs font-medium text-ink-muted transition-all duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:font-medium peer-focus:text-violet-700";
+const legend = "text-sm font-semibold text-ink";
+
+function Optional({ locale }: { locale: Locale }) {
+  return (
+    <span className="text-ink-subtle">
+      {translator(locale)(" (optional)")}
+    </span>
+  );
+}
+
+type Props = {
+  /** Goes above the fields. */
+  header?: ReactNode;
+  submit?: string;
+  className?: string;
+  locale?: Locale;
+};
+
+/** The details form. It appears more than once on the page, so its ids are its own. */
+export function DemoForm({
+  header,
+  submit,
+  className,
+  locale = "en",
+}: Props) {
+  const t = translator(locale);
   const uid = useId();
   const [state, action, pending] = useActionState(requestDemo, INITIAL);
   const confirmation = useRef<HTMLDialogElement>(null);
-  const errors: Partial<Record<DemoField, string>> = state.status === "invalid" ? state.errors : {};
+  const errors: Partial<Record<DemoField, string>> =
+    state.status === "invalid" ? state.errors : {};
   // After a request that didn't go through, the form keeps what was typed.
-  const values = state.status === "invalid" || state.status === "failed" ? state.values : undefined;
+  const values =
+    state.status === "invalid" || state.status === "failed"
+      ? state.values
+      : undefined;
 
   useEffect(() => {
-    if (state.status === "sent") confirmation.current?.showModal();
+    if (state.status !== "sent") return;
+    confirmation.current?.showModal();
+    // Custom events show in Vercel Web Analytics on the Pro plan; on Hobby they are dropped.
+    track("Details sent");
   }, [state]);
 
-  const describedBy = (name: DemoField, hint?: string) => [errors[name] && `${uid}-${name}-error`, hint].filter(Boolean).join(" ") || undefined;
+  const describedBy = (name: DemoField) =>
+    errors[name] ? `${uid}-${name}-error` : undefined;
   const error = (name: DemoField) =>
     errors[name] && (
-      <p id={`${uid}-${name}-error`} className="mt-1.5 text-sm font-medium text-breach">
-        {errors[name]}
+      <p
+        id={`${uid}-${name}-error`}
+        className="mt-1.5 text-sm font-medium text-breach"
+      >
+        {t(errors[name] ?? "")}
       </p>
     );
 
   return (
     <>
-      <form action={action} className="flex flex-col gap-3.5 rounded-[1.75rem] bg-paper p-5 text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] sm:p-6">
+      <form
+        action={action}
+        className={cn("flex flex-col gap-4 text-ink", className)}
+      >
         {header}
-        <div>
-          <label htmlFor={`${uid}-name`} className="text-[13px] font-semibold text-ink-muted">
-            Your name
-          </label>
-          <input
-            id={`${uid}-name`}
-            name="name"
-            required
-            autoComplete="name"
-            defaultValue={values?.name}
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={describedBy("name")}
-            className={`${input} mt-1`}
-          />
-          {error("name")}
-        </div>
 
-        <div>
-          <label htmlFor={`${uid}-restaurant`} className="text-[13px] font-semibold text-ink-muted">
-            Restaurant
-          </label>
-          <input
-            id={`${uid}-restaurant`}
-            name="restaurant"
-            required
-            autoComplete="organization"
-            defaultValue={values?.restaurant}
-            aria-invalid={errors.restaurant ? true : undefined}
-            aria-describedby={describedBy("restaurant")}
-            className={`${input} mt-1`}
-          />
-          {error("restaurant")}
-        </div>
-
-        <div>
-          <label htmlFor={`${uid}-phone`} className="text-[13px] font-semibold text-ink-muted">
-            Mobile number
-          </label>
-          <div className="relative mt-1">
-            <span aria-hidden className="tabular pointer-events-none absolute inset-y-0 left-3.5 flex items-center font-mono text-base text-ink-muted">
-              +974
-            </span>
-            <input
-              id={`${uid}-phone`}
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              required
-              minLength={8}
-              autoComplete="tel-national"
-              defaultValue={values?.phone}
-              aria-invalid={errors.phone ? true : undefined}
-              aria-describedby={describedBy("phone")}
-              className={`${input} tabular pl-[4rem] font-mono`}
-            />
+        {/* In the wide pop-up the short fields go in pairs, so no box is stretched across it. */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <div className="relative">
+              <input
+                id={`${uid}-name`}
+                name="name"
+                required
+                autoComplete="name"
+                placeholder={t("Your name")}
+                defaultValue={values?.name}
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={describedBy("name")}
+                className={input}
+              />
+              <label htmlFor={`${uid}-name`} className={floating}>
+                {t("Your name")}
+              </label>
+            </div>
+            {error("name")}
           </div>
-          {error("phone")}
+
+          <div>
+            <div className="relative">
+              <input
+                id={`${uid}-restaurant`}
+                name="restaurant"
+                required
+                autoComplete="organization"
+                placeholder={t("Restaurant name")}
+                defaultValue={values?.restaurant}
+                aria-invalid={errors.restaurant ? true : undefined}
+                aria-describedby={describedBy("restaurant")}
+                className={input}
+              />
+              <label htmlFor={`${uid}-restaurant`} className={floating}>
+                {t("Restaurant name")}
+              </label>
+            </div>
+            {error("restaurant")}
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            {/* One box: the country code, a thin divider, then the number. */}
+            <div
+              dir="ltr"
+              className={cn(
+                "flex has-[input[type=tel]:focus-visible]:border-violet-600 has-[input[type=tel]:focus-visible]:outline-3 has-[input[type=tel]:focus-visible]:outline-violet-600/20",
+                box,
+              )}
+              aria-invalid={errors.phone ? true : undefined}
+            >
+              <CountryCode
+                name="country"
+                defaultValue={values?.country}
+                label={t("Country code")}
+                bare
+              />
+              <div
+                dir={locale === "ar" ? "rtl" : undefined}
+                className="relative min-w-0 flex-1 border-l border-line"
+              >
+                <input
+                  id={`${uid}-phone`}
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  required
+                  autoComplete="tel-national"
+                  placeholder={t("Mobile number")}
+                  dir="ltr"
+                  defaultValue={values?.phone}
+                  aria-invalid={errors.phone ? true : undefined}
+                  aria-describedby={describedBy("phone")}
+                  className="peer tabular h-[3.375rem] w-full rounded-r-lg bg-transparent px-3.5 pt-5 pb-1 text-base text-ink outline-none placeholder:text-transparent rtl:text-right"
+                />
+                {/* On a phone the box is too narrow for both words on one line. */}
+                <label
+                  htmlFor={`${uid}-phone`}
+                  className={`${floating} whitespace-nowrap`}
+                >
+                  {t("Mobile")}
+                  <span className="max-sm:hidden">{t(" number")}</span>
+                </label>
+              </div>
+            </div>
+            {error("phone")}
+          </div>
+
+          <div>
+            <div className="relative">
+              <input
+                id={`${uid}-email`}
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder={t("Email")}
+                dir="ltr"
+                defaultValue={values?.email}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={describedBy("email")}
+                className={input}
+              />
+              <label htmlFor={`${uid}-email`} className={floating}>
+                {t("Email")}
+                <Optional locale={locale} />
+              </label>
+            </div>
+            {error("email")}
+          </div>
         </div>
 
         <fieldset>
-          <legend className="text-[13px] font-semibold text-ink-muted">Branches</legend>
-          <div className="mt-1 grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
+          <legend className={legend}>{t("Branches")}</legend>
+          <div className="mt-1.5 flex gap-2">
             {BRANCHES.map((option, index) => (
               <label
                 key={option}
-                className="flex h-11 cursor-pointer items-center justify-center rounded-lg text-sm font-semibold text-ink-muted transition-colors has-checked:bg-paper has-checked:text-violet-700 has-checked:shadow-[0_1px_3px_rgb(34_16_79/0.18)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
+                className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-line text-[13px] font-semibold whitespace-nowrap sm:text-sm text-ink-muted transition-colors hover:border-ink/25 has-checked:border-violet-600 has-checked:bg-violet-50 has-checked:text-violet-700 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
               >
                 <input
                   type="radio"
                   name="branches"
                   value={option}
-                  defaultChecked={values ? values.branches === option : index === 0}
+                  defaultChecked={
+                    values ? values.branches === option : index === 0
+                  }
                   className="sr-only"
                 />
-                {option}
+                {t(option)}
               </label>
             ))}
           </div>
         </fieldset>
 
+        <div className="relative">
+          <textarea
+            id={`${uid}-message`}
+            name="message"
+            rows={3}
+            maxLength={1000}
+            placeholder={t("Leave us a message")}
+            defaultValue={values?.message}
+            className={`peer block w-full resize-none px-3.5 pt-7 pb-2.5 text-base leading-snug text-ink placeholder:text-transparent ${box} ${focusRing}`}
+          />
+          {/* In a taller box the empty label sits near the top, where the first line of text will go. */}
+          <label
+            htmlFor={`${uid}-message`}
+            className={`${floating} peer-placeholder-shown:top-[1.6rem] peer-focus:top-2 peer-focus:translate-y-0`}
+          >
+            {t("Leave us a message")}
+            <Optional locale={locale} />
+          </label>
+        </div>
+
         {state.status === "failed" && (
-          <p role="alert" className="rounded-lg bg-breach/10 px-3.5 py-3 text-sm leading-snug font-medium text-breach">
-            We couldn’t send your request. Please try again in a moment.
+          <p
+            role="alert"
+            className="rounded-lg bg-breach/10 px-3.5 py-3 text-sm leading-snug font-medium text-breach"
+          >
+            {t("We couldn’t send your details. Please try again in a moment.")}
           </p>
         )}
 
-        <button type="submit" disabled={pending} className={`${buttons.primary} mt-1 w-full rounded-xl`}>
-          {pending ? "Sending…" : "Book a demo"}
+        <button
+          type="submit"
+          disabled={pending}
+          className={`${buttons.primary} mt-2 w-full rounded-lg`}
+        >
+          {pending ? t("Sending…") : (submit ?? t("Send"))}
         </button>
         <p className="-mt-1 text-center text-[13px] text-ink-muted">
-          We’ll be in touch within 24 hours.{" "}
-          <a href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
-            Privacy policy
+          <a
+            href={localePath(locale, "/privacy")}
+            target="_blank"
+            className="underline underline-offset-2 hover:text-ink"
+          >
+            {t("Privacy policy")}
           </a>
         </p>
       </form>
@@ -137,21 +290,28 @@ export function DemoForm({ header }: { header?: ReactNode }) {
       <dialog
         ref={confirmation}
         aria-labelledby={`${uid}-sent`}
-        // In the pop-up, closing the confirmation closes the pop-up too.
-        onClose={(event) => event.currentTarget.parentElement?.closest("dialog")?.close()}
-        className="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-[var(--radius-card)] bg-paper p-8 text-center text-ink shadow-2xl backdrop:bg-violet-950/60 backdrop:backdrop-blur-sm"
+        // In a pop-up, closing the confirmation closes the pop-up too.
+        onClose={(event) =>
+          event.currentTarget.parentElement?.closest("dialog")?.close()
+        }
+        className="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-2xl bg-paper p-8 text-center text-ink shadow-2xl backdrop:bg-violet-950/60 backdrop:backdrop-blur-sm"
       >
-        <span className="mx-auto grid size-16 place-items-center rounded-full bg-mint-100">
-          <span className="grid size-10 place-items-center rounded-full bg-mint-400 text-white">
-            <CheckIcon aria-hidden className="size-6" strokeWidth={3} />
-          </span>
+        <span className="mx-auto grid size-12 place-items-center rounded-full bg-mint-400 text-white">
+          <CheckIcon aria-hidden className="size-6" strokeWidth={3} />
         </span>
-        <h3 id={`${uid}-sent`} className="mt-5 text-2xl font-bold tracking-[-0.02em]">
-          Request sent
+        <h3
+          id={`${uid}-sent`}
+          className="mt-5 text-2xl font-bold tracking-[-0.02em]"
+        >
+          {t("Details received")}
         </h3>
-        <p className="mt-2 leading-relaxed text-ink-muted">We’ll be in touch within 24 hours.</p>
+        <p className="mt-2 leading-relaxed text-ink-muted">
+          {t("We’ll be in touch within 24 hours.")}
+        </p>
         <form method="dialog" className="mt-6">
-          <button className={`${buttons.primary} w-full`}>Done</button>
+          <button className={`${buttons.primary} w-full rounded-lg`}>
+            {t("Done")}
+          </button>
         </form>
       </dialog>
     </>

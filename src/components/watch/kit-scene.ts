@@ -1,6 +1,6 @@
 /**
- * The hardware: four of the sensors and the base station, as a product shot that
- * sways gently as one piece. These are illustrative models, not CAD of the real hardware.
+ * The hardware: four of the sensors and the base station, standing still on a stainless
+ * prep table, with each status light blinking. These are illustrative models, not CAD of the real hardware.
  */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -67,6 +67,34 @@ function markTexture(part: "wordmark" | "n", colour: string, onReady: () => void
   return texture;
 }
 
+/** Brushed stainless steel: fine streaks running left to right, as a roughness and colour map. */
+function brushedTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1024;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "rgb(190 192 196)";
+    ctx.fillRect(0, 0, 1024, 1024);
+    // Long, fine grain lines of slightly different brightness, the way a satin finish catches light.
+    for (let y = 0; y < 1024; y++) {
+      const shade = 172 + Math.random() * 40;
+      ctx.fillStyle = `rgb(${shade} ${shade + 1} ${shade + 4} / 0.55)`;
+      ctx.fillRect(0, y, 1024, 1);
+    }
+    for (let i = 0; i < 1800; i++) {
+      const shade = 150 + Math.random() * 100;
+      ctx.fillStyle = `rgb(${shade} ${shade} ${shade + 3} / ${0.15 + Math.random() * 0.25})`;
+      ctx.fillRect(Math.random() * 1024 - 200, Math.random() * 1024, 120 + Math.random() * 700, 1);
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(3, 2);
+  texture.anisotropy = 8;
+  return texture;
+}
+
 /** A soft round glow, white at the centre and fading to nothing, to tint with a light's colour. */
 function glowTexture() {
   const canvas = document.createElement("canvas");
@@ -113,7 +141,10 @@ export function createKitScene(canvas: HTMLCanvasElement): KitScene {
   const ink = new THREE.MeshStandardMaterial({ color: 0x2a2440, roughness: 0.55 });
   const violet = new THREE.MeshStandardMaterial({ color: 0x6634ee, roughness: 0.4, emissive: 0x6634ee, emissiveIntensity: 0.25 });
   const glowMap = glowTexture();
-  const ground = new THREE.ShadowMaterial({ opacity: 0.16, color: 0x22104f });
+  // The kit stands on a stainless steel kitchen counter.
+  const brushed = brushedTexture();
+  const steel = new THREE.MeshStandardMaterial({ color: 0xe4e6ea, metalness: 0.85, roughness: 0.36, roughnessMap: brushed, map: brushed });
+  // The upstand and the front skirt have the grain running the same way, so they share the material.
   let lastSeconds = 0;
   let disposed = false;
   const redraw = () => {
@@ -135,7 +166,8 @@ export function createKitScene(canvas: HTMLCanvasElement): KitScene {
     ink,
     violet,
     glowMap,
-    ground,
+    brushed,
+    steel,
     wordmark.map,
     wordmark.material,
     letter.map,
@@ -155,9 +187,21 @@ export function createKitScene(canvas: HTMLCanvasElement): KitScene {
     return object;
   };
 
-  const floor = add(mesh(new THREE.PlaneGeometry(40, 40), ground), scene);
-  floor.rotation.x = -Math.PI / 2;
-  floor.castShadow = false;
+  // A traditional stainless prep table: a thin top at y = 0 with a rolled front edge and a
+  // skirt below it, and an upstand against the wall behind. It runs off both sides of the frame.
+  const FRONT = 2.5;
+  const BACK = -6.2;
+  const top = add(mesh(new THREE.BoxGeometry(30, 0.06, FRONT - BACK), steel), scene, 0, -0.03, (FRONT + BACK) / 2);
+  const roll = (radius: number, y: number, z: number) => {
+    const edge = add(mesh(new THREE.CylinderGeometry(radius, radius, 30, 20), steel), scene, 0, y, z);
+    edge.rotation.z = Math.PI / 2;
+    return edge;
+  };
+  roll(0.07, -0.03, FRONT);
+  add(mesh(new THREE.BoxGeometry(30, 0.7, 0.05), steel), scene, 0, -0.4, FRONT + 0.02);
+  add(mesh(new THREE.BoxGeometry(30, 1.8, 0.06), steel), scene, 0, 0.9, BACK);
+  roll(0.05, 1.8, BACK + 0.02);
+  for (const part of [top]) part.castShadow = false;
 
   // Each device has a small green status light that blinks to show it is live. Every
   // light keeps its own time, so the kit never blinks in unison.
@@ -176,19 +220,21 @@ export function createKitScene(canvas: HTMLCanvasElement): KitScene {
     return m;
   };
 
-  // ── Sensor: a white puck with a violet ring and one status light ─────────
+  // ── Sensor: a white puck with the n and one status light, the same on both faces ─────────
   const makeSensor = (offset: number) => {
     const status = statusLight(offset, 2.6);
     const sensor = new THREE.Group();
     add(mesh(new THREE.LatheGeometry(puckProfile(1, 0.5, 0.16), 64), shell), sensor);
-    const ring = add(mesh(new THREE.TorusGeometry(0.72, 0.028, 12, 96), violet), sensor, 0, 0.502, 0);
-    ring.rotation.x = Math.PI / 2;
-    ring.castShadow = false;
-    add(flat(new THREE.PlaneGeometry(0.34, 0.34), status.glow), sensor, 0, 0.5045, 0.5).rotation.x = -Math.PI / 2;
-    add(flat(new THREE.CircleGeometry(0.06, 24), status.core), sensor, 0, 0.505, 0.5).rotation.x = -Math.PI / 2;
-    const mark = add(mesh(new THREE.PlaneGeometry(0.74, 0.74), letter.material), sensor, 0, 0.504, -0.06);
+    const face = add(new THREE.Group(), sensor);
+    add(flat(new THREE.PlaneGeometry(0.34, 0.34), status.glow), face, 0, 0.5045, 0.5).rotation.x = -Math.PI / 2;
+    add(flat(new THREE.CircleGeometry(0.06, 24), status.core), face, 0, 0.505, 0.5).rotation.x = -Math.PI / 2;
+    const mark = add(mesh(new THREE.PlaneGeometry(0.74, 0.74), letter.material), face, 0, 0.504, -0.06);
     mark.rotation.x = -Math.PI / 2;
     mark.castShadow = false;
+    // The back face: the same parts turned half a turn about the puck's width, so the n reads the right way round
+    // and the light stays at the bottom when the sensor is turned over.
+    const back = add(face.clone(), sensor, 0, 0.5, 0);
+    back.rotation.z = Math.PI;
     const seam = add(mesh(new THREE.TorusGeometry(1.0, 0.008, 8, 96), trim), sensor, 0, 0.25, 0);
     seam.rotation.x = Math.PI / 2;
     seam.castShadow = false;
@@ -234,15 +280,17 @@ export function createKitScene(canvas: HTMLCanvasElement): KitScene {
   add(mesh(new THREE.CylinderGeometry(0.075, 0.085, 1.7, 24), ink), station, 1.25, 1.55, -0.85);
   add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.22, 24), ink), station, 1.25, 0.95, -0.85);
   add(mesh(new THREE.SphereGeometry(0.075, 16, 12), ink), station, 1.25, 2.4, -0.85).castShadow = false;
-  // Power lead, running off behind.
+  // Power lead: out of the back, down onto the surface, and straight back, away from the viewer.
   const lead = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.1, 0.3, -1.3),
-    new THREE.Vector3(-1.4, 0.08, -2.2),
-    new THREE.Vector3(-0.6, 0.06, -3.4),
-    new THREE.Vector3(-2.0, 0.06, -5.2),
-    new THREE.Vector3(-1.2, 0.06, -8),
+    new THREE.Vector3(-0.3, 0.3, -1.2),
+    new THREE.Vector3(-0.3, 0.26, -1.5),
+    new THREE.Vector3(-0.2, 0.06, -1.95),
+    new THREE.Vector3(-0.05, 0.05, -2.7),
+    new THREE.Vector3(-0.25, 0.05, -3.6),
+    new THREE.Vector3(-0.1, 0.05, -4.6),
+    new THREE.Vector3(0.1, 0.05, -5.6),
   ]);
-  add(mesh(new THREE.TubeGeometry(lead, 48, 0.05, 10), ink), station);
+  add(mesh(new THREE.TubeGeometry(lead, 96, 0.05, 10), ink), station);
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d4ea, 1.1));
   const key = new THREE.DirectionalLight(0xfff6ea, 2.2);
@@ -269,15 +317,14 @@ export function createKitScene(canvas: HTMLCanvasElement): KitScene {
 
   function draw(seconds: number) {
     lastSeconds = seconds;
-    // The whole kit pivots together, and each piece drifts a little by itself.
-    const sway = Math.sin(seconds * 0.35);
-    stage.rotation.y = sway * 0.14;
-    station.rotation.y = -0.38 + sway * 0.1;
-    lower.rotation.y = 0.5 + Math.sin(seconds * 0.3 + 2) * 0.2;
-    upper.rotation.y = -0.4 + Math.sin(seconds * 0.4) * 0.35;
-    upper.position.y = STACK + 0.02 * (1 + Math.sin(seconds * 0.8));
-    propped.rotation.y = 0.3 + Math.sin(seconds * 0.3 + 1) * 0.25;
-    front.rotation.y = 0.15 + Math.sin(seconds * 0.35 + 3) * 0.3;
+    // The kit stands still on the counter; only the status lights move.
+    stage.rotation.y = 0;
+    station.rotation.y = -0.38;
+    lower.rotation.y = 0.5;
+    upper.rotation.y = -0.4;
+    upper.position.y = STACK + 0.02;
+    propped.rotation.y = 0.3;
+    front.rotation.y = 0.15;
     for (const light of lights) {
       // A blink: on for a moment, then off until the next one.
       const since = (seconds + light.offset) % light.period;
