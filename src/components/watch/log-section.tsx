@@ -106,9 +106,9 @@ const READINGS: [string, number, number, number, number][] = [
   ["02:15", 3.0, 3.7, -18.6, 71.5],
   ["02:20", 3.0, 3.8, -18.7, 71.2],
   ["02:25", 3.1, 3.7, -18.5, 71.0],
-  ["02:30", 3.2, 3.6, -17.9, 71.3],
-  ["02:35", 3.1, 3.6, -17.2, 71.4],
-  ["02:40", 3.0, 3.7, -17.8, 71.2],
+  ["02:30", 3.2, 3.6, -18.3, 71.3],
+  ["02:35", 3.1, 3.6, -18.1, 71.4],
+  ["02:40", 3.0, 3.7, -18.2, 71.2],
   ["02:45", 3.0, 3.7, -18.4, 71.3],
   ["02:50", 3.1, 3.6, -18.6, 71.5],
 ];
@@ -132,6 +132,7 @@ function ReadingsSheet({
   return (
     <div
       aria-hidden
+      dir="ltr"
       className={`w-[19rem] overflow-hidden rounded-md bg-white text-ink shadow-[0_24px_50px_-18px_rgb(0_0_0/0.6)] ring-1 ring-black/10 ${className ?? ""}`}
     >
       <div className="border-b border-[#e1e1e1] bg-[#f7f7f7] px-2.5 py-1.5 text-[10px] font-semibold text-ink">

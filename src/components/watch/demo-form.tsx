@@ -67,6 +67,9 @@ export function DemoForm({
   const uid = useId();
   const [state, action, pending] = useActionState(requestDemo, INITIAL);
   const confirmation = useRef<HTMLDialogElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  /** The send already confirmed, so coming back to the page doesn't confirm it (or count it) a second time. */
+  const confirmed = useRef(0);
   const errors: Partial<Record<DemoField, string>> =
     state.status === "invalid" ? state.errors : {};
   // After a request that didn't go through, the form keeps what was typed.
@@ -76,7 +79,13 @@ export function DemoForm({
       : undefined;
 
   useEffect(() => {
-    if (state.status !== "sent") return;
+    if (state.status === "invalid") {
+      // Straight to the first box that needs correcting; its message is read out as an alert.
+      form.current?.querySelector<HTMLElement>("input[aria-invalid]")?.focus();
+      return;
+    }
+    if (state.status !== "sent" || confirmed.current === state.at) return;
+    confirmed.current = state.at;
     confirmation.current?.showModal();
     // Custom events show in Vercel Web Analytics on the Pro plan; on Hobby they are dropped.
     track("Details sent");
@@ -88,6 +97,7 @@ export function DemoForm({
     errors[name] && (
       <p
         id={`${uid}-${name}-error`}
+        role="alert"
         className="mt-1.5 text-sm font-medium text-breach"
       >
         {t(errors[name] ?? "")}
@@ -97,10 +107,20 @@ export function DemoForm({
   return (
     <>
       <form
+        ref={form}
         action={action}
+        // The browser's own "fill out this field" bubble is in the browser's language, not the page's.
+        noValidate
         className={cn("flex flex-col gap-4 text-ink", className)}
       >
         {header}
+        {/* A trap for bots: people never see or reach this box, so anything in it marks the request as spam. */}
+        <div aria-hidden className="absolute size-px overflow-hidden opacity-0">
+          <label>
+            Leave this empty
+            <input name="referral_code" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
 
         {/* In the wide pop-up the short fields go in pairs, so no box is stretched across it. */}
         <div className="grid gap-4 sm:grid-cols-2">
@@ -110,6 +130,7 @@ export function DemoForm({
                 id={`${uid}-name`}
                 name="name"
                 required
+                maxLength={100}
                 autoComplete="name"
                 placeholder={t("Your name")}
                 defaultValue={values?.name}
@@ -130,6 +151,7 @@ export function DemoForm({
                 id={`${uid}-restaurant`}
                 name="restaurant"
                 required
+                maxLength={120}
                 autoComplete="organization"
                 placeholder={t("Restaurant name")}
                 defaultValue={values?.restaurant}
@@ -172,6 +194,7 @@ export function DemoForm({
                   type="tel"
                   inputMode="tel"
                   required
+                  maxLength={24}
                   autoComplete="tel-national"
                   placeholder={t("Mobile number")}
                   dir="ltr"
@@ -200,13 +223,14 @@ export function DemoForm({
                 name="email"
                 type="email"
                 inputMode="email"
+                maxLength={254}
                 autoComplete="email"
                 placeholder={t("Email")}
                 dir="ltr"
                 defaultValue={values?.email}
                 aria-invalid={errors.email ? true : undefined}
                 aria-describedby={describedBy("email")}
-                className={input}
+                className={`${input} rtl:text-right`}
               />
               <label htmlFor={`${uid}-email`} className={floating}>
                 {t("Email")}

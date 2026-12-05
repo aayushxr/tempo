@@ -532,6 +532,7 @@ export function Reports({ locale = "en" }: { locale?: Locale }) {
                                 </g>
                               </svg>
                               <span
+                                dir={locale === "ar" ? "rtl" : undefined}
                                 className="absolute right-0 hidden translate-y-0.5 rounded bg-paper/80 px-1 text-[9px] text-ink-muted @min-[26ch]:block"
                                 style={{ top: `${y(unit, unit.band[1])}%` }}
                               >

@@ -12,7 +12,7 @@ const ltr = (text: string) => `⁦${text}⁩`;
 
 const AR: Record<string, string> = {
   // Top bar and footer
-  "Book a demo": "احجز عرضاً",
+  "Book a demo": "احجز عرضاً تجريبياً",
   Language: "اللغة",
   "natour, back to top": "natour، العودة إلى الأعلى",
   "Privacy policy": "سياسة الخصوصية",
@@ -109,18 +109,18 @@ const AR: Record<string, string> = {
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
   "MOPH-compliant": "متوافق مع وزارة الصحة العامة",
-  "Signed · 7 pages · 154 KB": "موقّع · 7 صفحات · 154 KB",
+  "Signed · 7 pages · 154 KB": `موقّع · 7 صفحات · ${ltr("154 KB")}`,
   "Download a sample inspection log (PDF)": "نزّل نموذج سجل التفتيش (PDF)",
   "Certificate of": "شهادة",
   "Temperature Compliance": "الالتزام بدرجات الحرارة",
   "This certifies that every unit below was held within its limit":
-    "تشهد هذه الوثيقة بأن كل جهاز أدناه بقي ضمن حدّه",
+    "تشهد هذه الوثيقة بأن كل جهاز أدناه بقي ضمن الحد المسموح",
   "1 to 31 December 2026": "1 إلى 31 ديسمبر 2026",
   "Food safety officer, natour": "مسؤول سلامة الغذاء، natour",
-  "2 Jan 2027": "2 يناير 2027",
+  "2 Jan 2027": ltr("2 Jan 2027"),
   "Date issued": "تاريخ الإصدار",
   "An example certificate of temperature compliance for December 2026: walk-in chiller, main fridge, freezer and hot-hold each held within its limit, signed and stamped verified by natour, and downloadable as a signed PDF.":
-    "نموذج شهادة التزام بدرجات الحرارة لشهر ديسمبر 2026: غرفة التبريد والثلاجة الرئيسية والفريزر وحافظة التسخين، كل منها ضمن حدّه، موقّعة ومختومة من natour، ويمكن تنزيلها كملف PDF موقّع.",
+    "نموذج شهادة التزام بدرجات الحرارة لشهر ديسمبر 2026: غرفة التبريد والثلاجة الرئيسية والفريزر وحافظة التسخين، كل منها ضمن الحد المسموح، موقّعة ومختومة من natour، ويمكن تنزيلها كملف PDF موقّع.",
   Time: "الوقت",
   "Walk-in °C": "غرفة التبريد",
   "Main fridge °C": "الثلاجة الرئيسية",

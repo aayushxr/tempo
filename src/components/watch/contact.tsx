@@ -4,7 +4,7 @@ import { track } from "@vercel/analytics";
 import { CheckIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { WHATSAPP_URL } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import { type Locale, translator, localePath } from "@/lib/i18n";
 
 export function WhatsAppGlyph({ className }: { className?: string }) {
@@ -25,17 +25,24 @@ export function WhatsAppLink({
   className,
   children,
   label,
+  hidden,
+  locale = "en",
 }: {
   className?: string;
   children: React.ReactNode;
   label?: string;
+  /** Out of sight for now: not reachable by keyboard or screen reader either. */
+  hidden?: boolean;
+  locale?: Locale;
 }) {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={whatsappUrl(locale)}
       target="_blank"
       rel="noopener"
       aria-label={label}
+      aria-hidden={hidden || undefined}
+      tabIndex={hidden ? -1 : undefined}
       onClick={() => track("WhatsApp click")}
       className={className}
     >
@@ -61,7 +68,9 @@ export function WhatsAppButton({ locale = "en" }: { locale?: Locale }) {
   return (
     <WhatsAppLink
       label={translator(locale)("Message us on WhatsApp")}
-      className={`fixed right-4 bottom-4 z-30 grid size-12 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-[scale,opacity,translate] duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:right-6 sm:bottom-6 sm:size-14 ${away ? "pointer-events-none translate-y-4 opacity-0" : ""}`}
+      hidden={away}
+      locale={locale}
+      className={`fixed end-4 bottom-4 z-30 grid size-12 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-[scale,opacity,translate] duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:end-6 sm:bottom-6 sm:size-14 ${away ? "pointer-events-none translate-y-4 opacity-0" : ""}`}
     >
       <WhatsAppGlyph className="size-6 sm:size-7" />
     </WhatsAppLink>

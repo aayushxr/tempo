@@ -75,6 +75,16 @@ body {
   letter-spacing: 0 !important;
   line-height: 1.7;
 }
+/* Headings keep enough room for the dots and marks above and below the line, without the body's wide spacing. */
+:is(h1, h2, h3):lang(ar),
+:is(h1, h2, h3):lang(ar) * {
+  line-height: 1.35;
+}
+/* The smallest print (labels in the kitchen, the dashboard and the certificate) is a pixel larger in Arabic:
+   its letters are denser than Latin ones at the same size. */
+html[lang="ar"] .text-\[9px\] { font-size: 10px; }
+html[lang="ar"] .text-\[10px\] { font-size: 11px; }
+html[lang="ar"] .text-\[11px\] { font-size: 12px; }
 
 /* Sensor readings line up in columns */
 .tabular {

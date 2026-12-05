@@ -61,7 +61,7 @@ export function Demo({ locale = "en" }: { locale?: Locale }) {
               >
                 {PHONE}
               </a>
-              <WhatsAppLink className="-my-3 inline-flex items-center gap-1.5 py-3 whitespace-nowrap hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600">
+              <WhatsAppLink locale={locale} className="-my-3 inline-flex items-center gap-1.5 py-3 whitespace-nowrap hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600">
                 <WhatsAppGlyph className="size-4 text-[#1da851]" />
                 {t("WhatsApp")}
               </WhatsAppLink>

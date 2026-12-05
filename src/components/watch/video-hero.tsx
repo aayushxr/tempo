@@ -25,7 +25,6 @@ export function VideoHero({ locale = "en" }: { locale?: Locale }) {
     >
       <SignalVideo
         name="kitchen-hero"
-        eager
         // Phones get a portrait cut centred where the tall framing looks (`focus.tall`).
         phone
         focus={{ wide: 0.45, tall: 0.38 }}

@@ -1,5 +1,6 @@
 import { Article, ArticleSection } from "./article";
 import type { Locale } from "@/lib/i18n";
+import { PHONE } from "@/lib/site";
 
 type Copy = {
   title: string;
@@ -8,38 +9,45 @@ type Copy = {
   sections: { title: string; body: string[] }[];
 };
 
+/** The phone number reads left to right inside an Arabic sentence too. */
+const PHONE_LTR = `⁦${PHONE}⁩`;
+
 /** The privacy policy in each language. The Arabic is a translation of the English; the English is the reference. */
 export const PRIVACY: Record<Locale, Copy> = {
   en: {
     title: "Privacy policy",
     description:
       "What natour collects, why, and what you can ask us to do with it.",
-    note: "Last updated 3 December 2026",
+    note: "Last updated 5 December 2026",
     sections: [
       {
         title: "What we collect",
         body: [
-          "When you book a demo: your name, your restaurant, your mobile number and how many branches you have.",
+          "When you request a demo: your name, your restaurant, your mobile number with its country code, how many branches you have and, if you add them, your email address and a message.",
+          "When you call us or message us on WhatsApp: your number and what you tell us.",
+          "When you visit this site: anonymous counts of which pages are opened, from which country and kind of device, and whether the form or the WhatsApp button was used. We set no cookies and the counts do not identify you.",
           "When you use natour: the temperature readings from your sensors, the alerts they raise, and the names and phone numbers of the people you choose to receive those alerts.",
         ],
       },
       {
         title: "Why we collect it",
         body: [
-          "We use your demo request only to contact you about a demo.",
+          "We use your demo request, call or message only to contact you about natour.",
+          "We use the visit counts to see which parts of the site are useful.",
           "We use sensor readings to show your dashboard, send alerts and produce your monthly temperature log. We use alert contacts only to send alerts by WhatsApp, SMS or phone call.",
         ],
       },
       {
         title: "Who we share it with",
         body: [
-          "We do not sell your data. We share it only with the services we need to run natour, such as WhatsApp and SMS providers for sending alerts, and with authorities when the law requires it.",
+          "We do not sell your data. We share it only with the services we need to run natour: Vercel, which hosts this site and counts visits; the tools we use to receive and follow up demo requests; WhatsApp and SMS providers for sending alerts; and authorities when the law requires it.",
+          "Some of these services keep data on servers outside Qatar.",
         ],
       },
       {
         title: "How long we keep it",
         body: [
-          "We keep demo requests while we are in touch with you. We keep your temperature records for as long as you are a customer, so you can show them at an inspection.",
+          "We keep a demo request for up to 12 months after we last spoke, then delete it. We keep your temperature records for as long as you are a customer, so you can show them at an inspection.",
         ],
       },
       {
@@ -51,7 +59,7 @@ export const PRIVACY: Record<Locale, Copy> = {
       {
         title: "Contact",
         body: [
-          "To ask about your data, use the form on our home page or reply to any message from natour.",
+          `To ask about your data, call or WhatsApp us on ${PHONE}, or use the form on our home page.`,
         ],
       },
     ],
@@ -59,32 +67,36 @@ export const PRIVACY: Record<Locale, Copy> = {
   ar: {
     title: "سياسة الخصوصية",
     description: "ما الذي يجمعه natour، ولماذا، وما الذي يمكنك أن تطلبه منا.",
-    note: "آخر تحديث: 3 ديسمبر 2026",
+    note: "آخر تحديث: 5 ديسمبر 2026",
     sections: [
       {
         title: "ما الذي نجمعه",
         body: [
-          "عند حجز عرض: اسمك، واسم مطعمك، ورقم جوالك، وعدد فروعك.",
+          "عند طلب عرض تجريبي: اسمك، واسم مطعمك، ورقم جوالك مع رمز الدولة، وعدد فروعك، وبريدك الإلكتروني ورسالتك إن أضفتهما.",
+          "عند الاتصال بنا أو مراسلتنا عبر واتساب: رقمك وما تخبرنا به.",
+          "عند زيارة هذا الموقع: إحصاءات مجهولة عن الصفحات التي تُفتح، ومن أي دولة ونوع جهاز، وهل استُخدم النموذج أو زر واتساب. لا نضع ملفات تعريف الارتباط، ولا تكشف هذه الإحصاءات هويتك.",
           "عند استخدام natour: قراءات الحرارة من حسّاساتك، والتنبيهات الصادرة عنها، وأسماء وأرقام هواتف الأشخاص الذين تختارهم لاستلام التنبيهات.",
         ],
       },
       {
         title: "لماذا نجمعه",
         body: [
-          "نستخدم طلب العرض للتواصل معك بشأن العرض فقط.",
-          "نستخدم قراءات الحسّاسات لعرض لوحة المتابعة وإرسال التنبيهات وإعداد سجل الحرارة الشهري. ونستخدم جهات اتصال التنبيهات لإرسال التنبيهات فقط، عبر واتساب أو رسالة نصية أو اتصال هاتفي.",
+          "نستخدم طلبك أو اتصالك أو رسالتك للتواصل معك بشأن natour فقط.",
+          "نستخدم إحصاءات الزيارات لمعرفة الأجزاء المفيدة في الموقع.",
+          "نستخدم قراءات الحسّاسات لعرض لوحة المتابعة وإرسال التنبيهات وإعداد سجل درجات الحرارة الشهري. ونستخدم جهات اتصال التنبيهات لإرسال التنبيهات فقط، عبر واتساب أو رسالة نصية أو اتصال هاتفي.",
         ],
       },
       {
         title: "مع من نشاركه",
         body: [
-          "لا نبيع بياناتك. نشاركها فقط مع الخدمات اللازمة لتشغيل natour، مثل مزوّدي واتساب والرسائل النصية لإرسال التنبيهات، ومع الجهات الرسمية عندما يوجب القانون ذلك.",
+          "لا نبيع بياناتك. نشاركها فقط مع الخدمات اللازمة لتشغيل natour: شركة Vercel التي تستضيف هذا الموقع وتحصي الزيارات، والأدوات التي نستخدمها لاستلام طلبات العرض ومتابعتها، ومزوّدي واتساب والرسائل النصية لإرسال التنبيهات، والجهات الرسمية عندما يوجب القانون ذلك.",
+          "بعض هذه الخدمات يحفظ البيانات على خوادم خارج قطر.",
         ],
       },
       {
         title: "مدة الاحتفاظ",
         body: [
-          "نحتفظ بطلبات العرض ما دمنا على تواصل معك. ونحتفظ بسجلات الحرارة ما دمت عميلاً لدينا، لتتمكن من إبرازها عند التفتيش.",
+          "نحتفظ بطلب العرض مدة لا تتجاوز 12 شهراً بعد آخر تواصل بيننا، ثم نحذفه. ونحتفظ بسجلات درجات الحرارة ما دمت عميلاً لدينا، لتتمكن من إبرازها عند التفتيش.",
         ],
       },
       {
@@ -96,7 +108,7 @@ export const PRIVACY: Record<Locale, Copy> = {
       {
         title: "التواصل",
         body: [
-          "للاستفسار عن بياناتك، استخدم النموذج في صفحتنا الرئيسية أو ردّ على أي رسالة من natour.",
+          `للاستفسار عن بياناتك، اتصل بنا أو راسلنا عبر واتساب على الرقم ${PHONE_LTR}، أو استخدم النموذج في صفحتنا الرئيسية.`,
         ],
       },
     ],

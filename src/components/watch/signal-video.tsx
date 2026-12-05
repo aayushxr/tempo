@@ -31,7 +31,6 @@ export function SignalVideo({
   signals,
   focus = 0.5,
   keepOut,
-  eager,
   phone,
   className,
   children,
@@ -45,7 +44,6 @@ export function SignalVideo({
     w: number,
     h: number,
   ) => { left: number; top: number; right: number; bottom: number } | null;
-  eager?: boolean;
   className?: string;
   /** Shading, drawn over the clip but under the rings. */
   children?: React.ReactNode;
@@ -86,7 +84,6 @@ export function SignalVideo({
     <div ref={box} className={cn("overflow-hidden", className)}>
       <BackgroundVideo
         name={name}
-        eager={eager}
         phone={phone}
         className="absolute inset-0"
         style={{

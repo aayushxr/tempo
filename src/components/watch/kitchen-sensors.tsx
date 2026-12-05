@@ -395,6 +395,8 @@ export function KitchenSensors({
     };
   }, []);
   const tap = (i: number) => {
+    // With less motion asked for, nothing moves, so a label opened by a tap would never close again.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     held.current.add(i);
     showPointed();
     setTapped((list) => [...list.filter((j) => j !== i), i]);
@@ -450,7 +452,7 @@ export function KitchenSensors({
           <p
             aria-hidden
             data-hint
-            className={`absolute top-[5%] right-[3%] hidden items-center gap-2 rounded-full bg-white py-1.5 pr-3.5 pl-2.5 text-xs font-semibold whitespace-nowrap text-ink shadow-[0_6px_18px_-6px_rgb(22_17_43/0.35)] ring-1 ring-line transition-opacity duration-500 pointer-fine:lg:@min-[103ch]:flex ${tried ? "pointer-events-none opacity-0" : "opacity-100"}`}
+            className={`absolute top-[5%] right-[3%] hidden items-center gap-2 motion-reduce:hidden! rounded-full bg-white py-1.5 pr-3.5 pl-2.5 text-xs font-semibold whitespace-nowrap text-ink shadow-[0_6px_18px_-6px_rgb(22_17_43/0.35)] ring-1 ring-line transition-opacity duration-500 pointer-fine:lg:@min-[103ch]:flex ${tried ? "pointer-events-none opacity-0" : "opacity-100"}`}
           >
             <MousePointerClickIcon
               className="size-4 text-violet-600 motion-safe:animate-[nudge_1.8s_ease-in-out_infinite]"
@@ -686,7 +688,7 @@ export function KitchenSensors({
       <p
         aria-hidden
         data-tap-hint
-        className="mt-1 hidden items-center justify-center gap-1.5 text-xs font-semibold text-ink-muted pointer-coarse:flex lg:@min-[103ch]:hidden!"
+        className="mt-1 hidden items-center justify-center gap-1.5 text-xs font-semibold text-ink-muted pointer-coarse:flex motion-reduce:hidden! lg:@min-[103ch]:hidden!"
       >
         <MousePointerClickIcon
           className="size-4 text-violet-600 motion-safe:animate-[nudge_1.8s_ease-in-out_infinite]"

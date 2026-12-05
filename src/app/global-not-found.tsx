@@ -8,12 +8,16 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Page not found | natour",
+  title: "Page not found | الصفحة غير موجودة | natour",
 };
+
+const BUTTON =
+  "inline-flex h-12 items-center rounded-[var(--radius-button)] bg-violet-600 px-5 text-base font-semibold text-white transition-colors hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 /**
  * Shown for any address that is not a page. The site has one root layout per language, so this stands on its
- * own outside both and brings its own document, styles and fonts. It is in English for every address.
+ * own outside both and brings its own document, styles and fonts. It cannot tell which language the visitor
+ * was reading, so it says the same thing in both.
  */
 export default function GlobalNotFound() {
   return (
@@ -37,12 +41,18 @@ export default function GlobalNotFound() {
           <p className="mt-4 max-w-md text-lg text-violet-200">
             This page doesn’t exist, or it has moved.
           </p>
-          <Link
-            href="/"
-            className="mt-8 inline-flex h-12 items-center rounded-[var(--radius-button)] bg-violet-600 px-5 text-base font-semibold text-white transition-colors hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
+          <Link href="/" className={`${BUTTON} mt-8`}>
             Back to home
           </Link>
+          <div lang="ar" dir="rtl" className="mt-12 flex flex-col items-center border-t border-white/15 pt-12">
+            <h2 className="text-3xl font-bold sm:text-4xl">الصفحة غير موجودة</h2>
+            <p className="mt-3 max-w-md text-lg text-violet-200">
+              هذه الصفحة غير موجودة أو نُقلت.
+            </p>
+            <Link href="/ar" className={`${BUTTON} mt-7`}>
+              العودة إلى الرئيسية
+            </Link>
+          </div>
         </main>
       </body>
     </html>

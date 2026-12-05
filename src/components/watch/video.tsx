@@ -22,7 +22,7 @@ export function useTick(ms: number) {
  * and holds on its poster when the visitor has asked for less motion. With `phone`, screens under 640px
  * get `<name>-phone.mp4`: a narrower cut of the same clip, a fraction of the download.
  */
-export function BackgroundVideo({ name, className, eager, phone, style }: { name: string; className?: string; eager?: boolean; phone?: boolean; style?: React.CSSProperties }) {
+export function BackgroundVideo({ name, className, phone, style }: { name: string; className?: string; phone?: boolean; style?: React.CSSProperties }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current;
@@ -41,7 +41,8 @@ export function BackgroundVideo({ name, className, eager, phone, style }: { name
       muted
       loop
       playsInline
-      preload={eager ? "auto" : "metadata"}
+      // Playing fetches the clip. Visitors who asked for less motion keep the poster and never download it.
+      preload="none"
       poster={`/video/${name}.jpg`}
       src={phone ? undefined : `/video/${name}.mp4`}
       style={style}

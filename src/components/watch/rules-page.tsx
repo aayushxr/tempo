@@ -85,7 +85,7 @@ export const RULES: Record<Locale, Copy> = {
     authority: [
       "In November 2026 Qatar set up a ",
       "General Authority for Food Safety",
-      " to take over food safety from the ministry, and a new food law was issued. The rules may change, so check with your inspector.",
+      " (Amiri Decision No. 41 of 2026). The rules may change, so check with your inspector.",
     ],
     disclaimer: "This page is a summary, not legal advice.",
     helpTitle: "Checking without the clipboard",
@@ -139,17 +139,17 @@ export const RULES: Record<Locale, Copy> = {
     source: [
       "كل رقم في هذه الصفحة مأخوذ من ",
       "دليل ممارسات سلامة الغذاء لمنشآت الخدمات الغذائية",
-      " الصادر عن وزارة الصحة العامة (2020). الدليل إرشادات من الوزارة وليس نص القانون.",
+      " (بالإنجليزية) الصادر عن وزارة الصحة العامة (2020). الدليل إرشادات من الوزارة وليس نص القانون.",
     ],
     authority: [
       "في نوفمبر 2026 أنشأت قطر ",
       "الهيئة العامة لسلامة الغذاء",
-      " لتتولى سلامة الغذاء بدلاً من الوزارة، وصدر قانون جديد للغذاء. قد تتغير القواعد، فراجع مفتشك.",
+      " (القرار الأميري رقم 41 لسنة 2026، الخبر بالإنجليزية). قد تتغير القواعد، فراجع مفتشك.",
     ],
     disclaimer: "هذه الصفحة ملخّص وليست استشارة قانونية.",
     helpTitle: "فحص بلا ورقة وقلم",
     help: "حسّاس natour في كل ثلاجة وفريزر وحافظة تسخين يقرأ الحرارة كل 5 دقائق، وينبّهك عند تجاوز الحد، ويحفظ السجل عنك.",
-    cta: "احجز عرضاً",
+    cta: "احجز عرضاً تجريبياً",
   },
 };
 
