@@ -199,7 +199,7 @@ function ReadingsSheet({
   );
 }
 
-function Certificate({ locale }: { locale: Locale }) {
+export function Certificate({ locale }: { locale: Locale }) {
   const t = translator(locale);
   return (
     <div
@@ -291,7 +291,7 @@ function Certificate({ locale }: { locale: Locale }) {
 /** A sample month's log, so visitors can see what they'd get. */
 const SAMPLE_PDF = "/samples/natour-inspection-log-dec-2026.pdf";
 
-function PdfCard({ locale }: { locale: Locale }) {
+export function PdfCard({ locale }: { locale: Locale }) {
   const t = translator(locale);
   return (
     <a

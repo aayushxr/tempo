@@ -53,17 +53,31 @@ export function WhatsAppLink({
 
 /** The round WhatsApp button that stays in the bottom corner. */
 export function WhatsAppButton({ locale = "en" }: { locale?: Locale }) {
-  // It steps aside while the demo panel is on screen, so it never sits on the form.
+  // It steps aside while the demo panel is on screen, so it never sits on the form, and while anything marked
+  // `data-whatsapp-clear` shows (a strip of content that runs into its corner).
   const [away, setAway] = useState(false);
   useEffect(() => {
     const panel = document.getElementById("demo");
-    if (!panel) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setAway(entry.isIntersecting),
-      { rootMargin: "0px 0px -20% 0px" },
-    );
-    observer.observe(panel);
-    return () => observer.disconnect();
+    const marked = document.querySelectorAll("[data-whatsapp-clear]");
+    if (!panel && !marked.length) return;
+    const showing = new Set<Element>();
+    const update = (entries: IntersectionObserverEntry[]) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) showing.add(entry.target);
+        else showing.delete(entry.target);
+      }
+      setAway(showing.size > 0);
+    };
+    const forPanel = new IntersectionObserver(update, {
+      rootMargin: "0px 0px -20% 0px",
+    });
+    if (panel) forPanel.observe(panel);
+    const forMarked = new IntersectionObserver(update);
+    marked.forEach((el) => forMarked.observe(el));
+    return () => {
+      forPanel.disconnect();
+      forMarked.disconnect();
+    };
   }, []);
   return (
     <WhatsAppLink

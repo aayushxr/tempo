@@ -165,6 +165,64 @@ const AR: Record<string, string> = {
   "Save your team 15 hours a month.": "وفّر على فريقك 15 ساعة شهرياً.",
   "Book a demo now.": "احجز عرضاً تجريبياً الآن.",
 
+  // The wide home page (/new)
+  "How it works": "طريقة العمل",
+  Features: "المزايا",
+  Pricing: "الأسعار",
+  Questions: "الأسئلة",
+  Sections: "أقسام الصفحة",
+  "Wireless sensors in every fridge, freezer and hot-hold. An alert the minute one goes out of range, and a signed temperature log ready for MOPH.":
+    "حسّاسات لاسلكية في كل ثلاجة وفريزر وحافظة تسخين. تنبيه فور خروج أي جهاز عن الحد، وسجل درجات حرارة موقّع جاهز لوزارة الصحة العامة.",
+  "See how it works": "شاهد طريقة العمل",
+  "Recognised by MOPH": "معتمد لدى وزارة الصحة العامة",
+  "as a valid temperature record": "كسجل صحيح لدرجات الحرارة",
+  "nothing wired into your equipment": "بلا أي أسلاك في أجهزتك",
+  "A reading every 5 minutes": "قراءة كل 5 دقائق",
+  "from every unit, day and night": "من كل جهاز، ليلاً ونهاراً",
+  "included in every package": "ضمن كل باقة",
+  "We put a wireless sensor inside each fridge, freezer and hot-hold. Nothing is wired into your equipment, and installation is free.":
+    "نضع حسّاساً لاسلكياً داخل كل ثلاجة وفريزر وحافظة تسخين. لا يُوصَّل أي سلك بأجهزتك، والتركيب مجاني.",
+  "Fits in any fridge, freezer or hot-hold and checks the temperature every 5 minutes.":
+    "يناسب أي ثلاجة أو فريزر أو حافظة تسخين، ويقيس الحرارة كل 5 دقائق.",
+  "One per kitchen. It sends every reading to your dashboard.":
+    "واحدة لكل مطبخ. ترسل كل قراءة إلى لوحة المتابعة.",
+  "A white natour base station with a short antenna.":
+    "محطة natour رئيسية بيضاء بهوائي قصير.",
+  "See what’s in the package": "اطّلع على محتويات الباقة",
+  "Know the minute a unit drifts.": "اعرف لحظة اقتراب أي جهاز من الحد.",
+  "Have the record ready when MOPH asks.":
+    "وليكن السجل جاهزاً حين تطلبه وزارة الصحة العامة.",
+  "No reply? It moves up your list.": "لا رد؟ ينتقل التنبيه إلى التالي في قائمتك.",
+  "You decide who gets each alert. If nobody acts on it, it goes to the next person.":
+    "أنت تحدد من يستلم كل تنبيه. وإذا لم يتصرف أحد، ينتقل إلى الشخص التالي.",
+  "Chef on shift": "الشيف المناوب",
+  "Kitchen manager": "مدير المطبخ",
+  Owner: "المالك",
+  "No reply": "لا رد",
+  Answered: "تم الرد",
+  "Next on your list": "التالي في قائمتك",
+  "Not needed": "لم يلزم",
+  "Power cut? Still recording.": "انقطعت الكهرباء؟ التسجيل مستمر.",
+  "Sensors keep recording on their own. Every reading is uploaded once the connection is back.":
+    "تستمر الحسّاسات في التسجيل تلقائياً. وتُرفع كل القراءات عند عودة الاتصال.",
+  Offline: "بلا اتصال",
+  Uploaded: "تم الرفع",
+  "All your kitchens, one dashboard.": "كل مطابخك في لوحة واحدة.",
+  "Each kitchen has its own base station and package. You see all of them in one place.":
+    "لكل مطبخ محطته الرئيسية وباقته. وتراها كلها في مكان واحد.",
+  "The Pearl": "اللؤلؤة",
+  Lusail: "لوسيل",
+  "15 units": "15 جهازاً",
+  "12 units": "12 جهازاً",
+  "All in range": "الكل ضمن الحد",
+  "The natour kit: round white sensors marked with the natour n, beside a white base station with a short antenna.":
+    "عدّة natour: حسّاسات بيضاء مستديرة عليها حرف n من natour، بجانب محطة رئيسية بيضاء بهوائي قصير.",
+  "Something we haven’t covered? Ask us.": "لم تجد سؤالك؟ اسألنا.",
+  "Always on watch.": "دايمًا على الحراسة.",
+  Product: "المنتج",
+  Reference: "مراجع",
+  "Talk to us": "تواصل معنا",
+
   // Details form
   "Your name": "اسمك",
   "Restaurant name": "اسم المطعم",

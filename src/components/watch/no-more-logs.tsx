@@ -12,7 +12,7 @@ const CARD =
  */
 const TURN = "bg-size-[9000%_100%] bg-no-repeat";
 
-function TurningSensor({ label }: { label: string }) {
+export function TurningSensor({ label }: { label: string }) {
   return (
     <span className="relative size-14 drop-shadow-[0_4px_6px_rgb(34_16_79/0.25)]">
       <span
