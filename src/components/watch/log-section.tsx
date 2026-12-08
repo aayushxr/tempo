@@ -298,7 +298,7 @@ export function PdfCard({ locale }: { locale: Locale }) {
         {t("Download a sample inspection log (PDF)")}:{" "}
       </span>
       <span className="leading-tight">
-        <span className="block text-[12px] font-bold">
+        <span className="block text-[12px] font-bold whitespace-nowrap">
           Inspection-log-Dec-2026.pdf
         </span>
         <span className="block text-xs text-ink-muted">

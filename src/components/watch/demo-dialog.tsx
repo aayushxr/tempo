@@ -89,7 +89,7 @@ function Sheet({
           <h2
             id={`${id}-title`}
             // Tight tracking only on the English: on Arabic it crushes the joined letters.
-            className="text-2xl leading-tight font-extrabold tracking-[-0.03em] rtl:leading-snug rtl:tracking-normal"
+            className="text-2xl leading-tight font-extrabold tracking-[-0.03em] text-balance rtl:leading-snug rtl:tracking-normal"
           >
             {title}
           </h2>

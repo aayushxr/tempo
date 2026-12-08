@@ -83,7 +83,7 @@ export function Demo({
             </div>
             <nav
               aria-label={t("Product")}
-              className="-mx-2 flex flex-wrap gap-x-3 sm:gap-x-5"
+              className="-mx-2 grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:gap-x-5"
             >
               {SECTIONS.map((section) => (
                 <a key={section.href} href={section.href} className={FOOT_LINK}>

@@ -109,7 +109,7 @@ export function KitCallouts({
               />
               <span
                 dir={rtl ? "rtl" : undefined}
-                className={`absolute flex -translate-1/2 cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs leading-none font-semibold whitespace-nowrap shadow-[0_10px_20px_-10px_rgb(34_16_79/0.4)] ring-1 transition-[scale,background-color,color,box-shadow] duration-200 select-none sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm ${
+                className={`absolute flex -translate-1/2 cursor-pointer items-center before:absolute before:-inset-2 before:content-[''] gap-1.5 rounded-full px-3 py-2 text-xs leading-none font-semibold whitespace-nowrap shadow-[0_10px_20px_-10px_rgb(34_16_79/0.4)] ring-1 transition-[scale,background-color,color,box-shadow] duration-200 select-none sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm ${
                   lit
                     ? "scale-105 bg-violet-600 text-white shadow-[0_0_18px_-2px_rgb(102_52_238/0.45)] ring-violet-600"
                     : "bg-white text-ink ring-line"

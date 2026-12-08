@@ -20,8 +20,12 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
       <div
         className={`${wide.wrap} ${wide.section} grid gap-x-5 gap-y-9 sm:pt-16 lg:grid-cols-12 lg:pt-20`}
       >
-        <div className="lg:col-span-4">
-          <h2 id="faq-title" className={`${wide.title} text-balance`}>
+        <div className="lg:col-span-5">
+          <h2
+            id="faq-title"
+            // The column is narrow on small laptops; a step smaller keeps the heading to two lines.
+            className={`${wide.title} lg:max-xl:text-[2.625rem]`}
+          >
             {t("Commonly asked questions")}
           </h2>
           <p className={`${wide.lead} mt-4 sm:mt-5`}>
@@ -43,7 +47,12 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="border-t border-line lg:col-span-7 lg:col-start-6">
+        {/* The floating WhatsApp button hides over the questions: it would sit on the last "+", and the same
+            button is right beside them. */}
+        <div
+          data-whatsapp-clear
+          className="border-t border-line lg:col-span-7 lg:col-start-6"
+        >
           {QUESTIONS.map((item) => (
             <details
               key={item.q}
