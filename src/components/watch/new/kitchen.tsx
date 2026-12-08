@@ -29,7 +29,8 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
         <div className="grid gap-x-5 gap-y-5 xl:grid-cols-12 xl:items-end">
           <h2 id="how-title" className={`${wide.title} xl:col-span-7`}>
             {t("Most kitchens still log temperatures by hand.")}{" "}
-            <span className="block text-violet-600">
+            {/* On its own line, flush with the far edge, so the answer stands apart from the problem. */}
+            <span className="mt-2 block text-end text-violet-600 sm:mt-3">
               <Wordmark /> {t("does it for you.")}
             </span>
           </h2>
