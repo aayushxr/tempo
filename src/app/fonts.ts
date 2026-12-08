@@ -3,11 +3,20 @@ import {
   IBM_Plex_Sans_Arabic,
   JetBrains_Mono,
   Montserrat,
+  Onest,
 } from "next/font/google";
 
 import { cn } from "@/lib/utils";
 
-/** The one family every page needs at once, so the only one fetched ahead of the page. */
+/** Body text, labels, buttons and forms. Fetched ahead of the page along with Montserrat. */
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin"],
+  // No automatic stand-in font: it is Arial, whose own Arabic letters would draw every Arabic word (see below).
+  adjustFontFallback: false,
+});
+
+/** Headings and the wordmark. */
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
@@ -17,7 +26,7 @@ const montserrat = Montserrat({
 });
 
 /**
- * Arabic text falls through to this family; Latin letters and digits stay in Montserrat.
+ * Arabic text falls through to this family; Latin letters and digits stay in Onest (or Montserrat in headings).
  * It is fetched ahead on every page, English ones too: the build keeps one list of fonts to fetch ahead for the
  * whole site, so a second copy for the Arabic pages only (tried) still ends up on that list for everyone.
  */
@@ -44,6 +53,7 @@ const jetbrains = JetBrains_Mono({
 /** The classes every page's <html> carries, in either language. */
 export const htmlClasses = cn(
   "h-full antialiased font-sans",
+  onest.variable,
   montserrat.variable,
   plexArabic.variable,
   jetbrains.variable,

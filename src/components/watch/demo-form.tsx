@@ -29,7 +29,7 @@ const box =
   "rounded-lg border border-line bg-paper transition-colors hover:border-ink/25 aria-invalid:border-breach";
 const focusRing =
   "focus-visible:border-violet-600 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-violet-600/20";
-const input = `peer h-14 w-full px-3.5 pt-5 pb-1 text-base text-ink placeholder:text-transparent ${box} ${focusRing}`;
+const input = `peer h-[3.125rem] w-full px-3.5 pt-[1.125rem] pb-1 text-[15px] text-ink placeholder:text-transparent ${box} ${focusRing}`;
 
 /**
  * A label inside the box. It sits in the middle while the box is empty, like a placeholder, and moves up
@@ -37,7 +37,7 @@ const input = `peer h-14 w-full px-3.5 pt-5 pb-1 text-base text-ink placeholder:
  * It must come straight after its input (the input is the `peer`).
  */
 const floating =
-  "pointer-events-none absolute start-3.5 top-2 text-xs font-medium text-ink-muted transition-all duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:font-medium peer-focus:text-violet-700";
+  "pointer-events-none absolute start-3.5 top-1.5 text-[11.5px] font-medium text-ink-muted transition-all duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[15px] peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[11.5px] peer-focus:font-medium peer-focus:text-violet-700";
 const legend = "text-sm font-semibold text-ink";
 
 function Optional({ locale }: { locale: Locale }) {
@@ -201,7 +201,7 @@ export function DemoForm({
                   defaultValue={values?.phone}
                   aria-invalid={errors.phone ? true : undefined}
                   aria-describedby={describedBy("phone")}
-                  className="peer tabular h-[3.375rem] w-full rounded-r-lg bg-transparent px-3.5 pt-5 pb-1 text-base text-ink outline-none placeholder:text-transparent rtl:text-right"
+                  className="peer tabular h-[3rem] w-full rounded-r-lg bg-transparent px-3.5 pt-[1.125rem] pb-1 text-[15px] text-ink outline-none placeholder:text-transparent rtl:text-right"
                 />
                 {/* On a phone the box is too narrow for both words on one line. */}
                 <label
@@ -247,7 +247,7 @@ export function DemoForm({
             {BRANCHES.map((option, index) => (
               <label
                 key={option}
-                className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-line text-[13px] font-semibold whitespace-nowrap sm:text-sm text-ink-muted transition-colors hover:border-ink/25 has-checked:border-violet-600 has-checked:bg-violet-50 has-checked:text-violet-700 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
+                className="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-lg border border-line text-[13px] font-medium whitespace-nowrap sm:text-sm text-ink-muted transition-colors hover:border-ink/25 has-checked:border-violet-600 has-checked:font-semibold has-checked:text-ink has-checked:shadow-[inset_0_0_0_1.5px_var(--color-violet-600)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
               >
                 <input
                   type="radio"
@@ -272,12 +272,12 @@ export function DemoForm({
             maxLength={1000}
             placeholder={t("Leave us a message")}
             defaultValue={values?.message}
-            className={`peer block w-full resize-none px-3.5 pt-7 pb-2.5 text-base leading-snug text-ink placeholder:text-transparent ${box} ${focusRing}`}
+            className={`peer block w-full resize-none px-3.5 pt-6 pb-2.5 text-[15px] leading-snug text-ink placeholder:text-transparent ${box} ${focusRing}`}
           />
           {/* In a taller box the empty label sits near the top, where the first line of text will go. */}
           <label
             htmlFor={`${uid}-message`}
-            className={`${floating} peer-placeholder-shown:top-[1.6rem] peer-focus:top-2 peer-focus:translate-y-0`}
+            className={`${floating} peer-placeholder-shown:top-[1.45rem] peer-focus:top-1.5 peer-focus:translate-y-0`}
           >
             {t("Leave us a message")}
             <Optional locale={locale} />
@@ -296,15 +296,15 @@ export function DemoForm({
         <button
           type="submit"
           disabled={pending}
-          className={`${buttons.primary} mt-2 w-full rounded-lg`}
+          className={`${buttons.primary} mt-1 w-full rounded-lg text-[15px]`}
         >
           {pending ? t("Sending…") : (submit ?? t("Send"))}
         </button>
-        <p className="-mt-1 text-center text-[13px] text-ink-muted">
+        <p className="-mt-3 -mb-2 text-end text-[13px] text-ink-muted">
           <a
             href={localePath(locale, "/privacy")}
             target="_blank"
-            className="underline underline-offset-2 hover:text-ink"
+            className="inline-block py-2 underline underline-offset-2 hover:text-ink"
           >
             {t("Privacy policy")}
           </a>

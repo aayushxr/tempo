@@ -1,5 +1,5 @@
-import { Home } from "@/components/watch/home";
+import { HomeNew } from "@/components/watch/new/home";
 
 export default function ArabicHomePage() {
-  return <Home locale="ar" />;
+  return <HomeNew locale="ar" />;
 }

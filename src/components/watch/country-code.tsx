@@ -13,7 +13,7 @@ function Flag({ iso, className }: { iso: string; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- tiny local SVGs; next/image adds nothing here
     <img
-      src={`/flags/${iso}.svg`}
+      src={`/flags/${iso}.svg?v=2` /* v2: Qatar recentred on its serrated edge, 9 Dec 2026 */}
       alt=""
       loading="lazy"
       className={cn("shrink-0 rounded-full object-cover ring-1 ring-black/10", className)}
@@ -125,7 +125,7 @@ export function CountryCode({
         className={cn(
           "tabular flex items-center gap-2 pr-2.5 pl-3 text-base text-ink transition-colors",
           bare
-            ? "h-[3.375rem] rounded-l-lg focus-visible:bg-violet-50 focus-visible:outline-none"
+            ? "h-[3rem] rounded-l-lg focus-visible:bg-violet-50 focus-visible:outline-none"
             : "h-12 rounded-lg border border-line bg-paper hover:border-ink/25 focus-visible:border-violet-600 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-violet-600/20",
           open && (bare ? "bg-violet-50" : "border-violet-600"),
         )}

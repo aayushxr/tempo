@@ -39,8 +39,8 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
             {t("Our package")}
           </h2>
           <p className="mt-4 text-[clamp(3.25rem,6.4vw,6rem)] leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap text-violet-600 sm:mt-5">
-            {t("QAR 399")}{" "}
-            <span className="text-[0.32em] font-bold tracking-normal text-ink-muted">
+            {t("QAR 399")}
+            <span className="ms-1.5 text-[0.32em] font-bold tracking-normal text-ink-muted">
               {t("/month")}
             </span>
           </p>

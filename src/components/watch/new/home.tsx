@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 import { WhatsAppButton } from "../contact";
 import { DemoDialog } from "../demo-dialog";
+import { structured } from "../home";
 import { Demo } from "./demo";
 import { Features } from "./features";
 import { Hero } from "./hero";
@@ -10,16 +11,21 @@ import { Nav } from "./nav";
 import { Package } from "./package";
 import { Questions } from "./questions";
 
-/** Where this page lives while it sits beside the current home page for comparison. */
-const HOME = "/new";
+const HOME = "/";
 
 /**
- * The wide home page, in English or Arabic: the same sections and words as the current one, on a 12-column
- * grid up to 1560px, with the three features as tiles.
+ * The home page, in English or Arabic: a 12-column grid up to 1560px, with the three features as tiles.
+ * It replaced the first home page (`../home.tsx`) on 9 Dec 2026; that one's search data is reused here.
  */
 export function HomeNew({ locale }: { locale: Locale }) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structured(locale)).replace(/</g, "\\u003c"),
+        }}
+      />
       <Nav locale={locale} home={HOME} />
       <main className="flex-1">
         <Hero locale={locale} />

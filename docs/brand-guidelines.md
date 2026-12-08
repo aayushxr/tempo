@@ -12,7 +12,7 @@
 | Primary Color | #6634EE (Natour Violet) |
 | Accent Color | #2DD4A0 (Mint, the "in range" signal) |
 | Ink | #16112B |
-| Primary Font | Montserrat (Latin), IBM Plex Sans Arabic (Arabic) |
+| Fonts | Montserrat (wordmark and headings), Onest (body, labels, buttons, forms), IBM Plex Sans Arabic (Arabic) |
 | Data Font | JetBrains Mono (sensor readings) |
 | Voice | Calm, exact, on watch |
 | Primary CTA | Book a demo · احجز عرضًا توضيحيًا |
@@ -96,12 +96,13 @@ These colors mean something in the product. Never use them decoratively.
 ### Font Stack
 
 ```css
---font-sans: 'Montserrat', 'IBM Plex Sans Arabic', system-ui, sans-serif;
---font-arabic: 'IBM Plex Sans Arabic', 'Montserrat', sans-serif;
+--font-sans: 'Onest', 'IBM Plex Sans Arabic', system-ui, sans-serif;        /* body, labels, buttons, forms */
+--font-display: 'Montserrat', 'IBM Plex Sans Arabic', system-ui, sans-serif; /* wordmark and h1–h3 */
+--font-arabic: 'IBM Plex Sans Arabic', 'Onest', sans-serif;
 --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 ```
 
-Montserrat has no Arabic glyphs, so Arabic text falls through to IBM Plex Sans Arabic automatically. Both fonts are loaded with `next/font/google` in `src/app/layout.tsx`.
+Montserrat stays the brand face for the wordmark and headings; Onest replaced it for running text on 9 Dec 2026 because Montserrat at body sizes read as generic. Neither has Arabic glyphs, so Arabic text falls through to IBM Plex Sans Arabic automatically. All fonts are loaded with `next/font/google` in `src/app/fonts.ts`.
 
 ### Type Scale
 

@@ -56,6 +56,13 @@ const nextConfig: NextConfig = {
       })),
     ];
   },
+  // The wide page was previewed at /new before it became the home page; old links land on the home page.
+  async redirects() {
+    return [
+      { source: "/new", destination: "/", permanent: true },
+      { source: "/ar/new", destination: "/ar", permanent: true },
+    ];
+  },
   // The old address shows a plain black page: every path on natour.jix.es is answered with public/black.html.
   async rewrites() {
     return {

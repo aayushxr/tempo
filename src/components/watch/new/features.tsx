@@ -143,7 +143,7 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
         <div className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
           {/* The dashboard: words on one side, the screen hanging from the top of the other and cropped by the tile. */}
           <article
-            className={`${wide.tile} ${wide.dark} grid lg:col-span-12 lg:min-h-[31rem] lg:grid-cols-[5fr_7fr]`}
+            className={`${wide.tile} ${wide.dark} grid lg:col-span-12 lg:min-h-[27rem] lg:grid-cols-[5fr_7fr]`}
           >
             <div
               className={`${COPY} min-w-0 lg:self-center lg:py-12 lg:ps-14 lg:pe-6`}
@@ -176,7 +176,8 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
               <p className={`${LINE} space-y-1`}>
                 {ALERT_LINES.map(([question, answer]) => (
                   <span key={question} className="block text-balance">
-                    {t(question)}{" "}
+                    {/* The question wraps as one piece, so a narrow tile never splits it from its own question mark. */}
+                    <span className="inline-block">{t(question)}</span>{" "}
                     <span className="text-mint-400">
                       {withWordmark(t(answer))}
                     </span>
@@ -195,10 +196,10 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
             </div>
           </article>
 
-          {/* The inspection log: the words at the top, the certificate resting in the far bottom corner (positioned,
-              so the words and the tile's minimum height set the size, never the document). */}
+          {/* The inspection log: the words at the top, then the spreadsheet and certificate as one group centred in the
+              space left below them (padded on the sheet's side, since the sheet hangs off the certificate's edge). */}
           <article
-            className={`${wide.tile} ${wide.dark} lg:col-span-7 lg:min-h-[47rem]`}
+            className={`${wide.tile} ${wide.dark} lg:col-span-7 lg:flex lg:min-h-[47rem] lg:flex-col`}
           >
             <div className={`${COPY} relative z-10`}>
               <h3 className={HEADING}>
@@ -222,7 +223,7 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
                 </p>
               </div>
             </div>
-            <div className="relative px-6 pt-6 pb-8 sm:pt-9 sm:pb-10 lg:absolute lg:end-10 lg:bottom-9 lg:p-0 lg:max-xl:*:origin-bottom-right lg:max-xl:*:scale-[0.82] xl:end-14 rtl:lg:max-xl:*:origin-bottom-left">
+            <div className="relative px-6 pt-6 pb-8 sm:pt-9 sm:pb-10 lg:flex lg:flex-1 lg:items-center lg:justify-center lg:pt-6 lg:pe-8 lg:pb-12 lg:ps-48 lg:max-xl:*:scale-[0.9] xl:pe-10 xl:ps-56 xl:*:scale-110">
               <Certificate locale={locale} />
             </div>
           </article>

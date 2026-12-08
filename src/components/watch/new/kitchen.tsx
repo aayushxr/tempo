@@ -35,7 +35,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
           </h2>
           <p className={`${wide.lead} max-w-[38em] xl:col-span-4 xl:col-start-9 xl:pb-1.5`}>
             {t(
-              "We put a wireless sensor inside each fridge, freezer and hot-hold. Nothing is wired into your equipment, and installation is free.",
+              "We put a wireless sensor inside each fridge, freezer and hot-hold. Nothing is wired into your equipment.",
             )}
           </p>
         </div>
@@ -90,7 +90,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
             </div>
             <a
               href="#pricing"
-              className="inline-flex items-center gap-1.5 justify-self-start rounded px-1 py-1 text-[14.5px] font-semibold text-violet-700 hover:text-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:col-span-2 xl:col-span-1"
+              className="inline-flex items-center gap-1.5 mt-1.5 ms-4 justify-self-start rounded px-1 py-2.5 text-[14.5px] font-semibold text-violet-700 hover:text-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:col-span-2 xl:col-span-1"
             >
               {t("See what’s in the package")}
               <ArrowRightIcon

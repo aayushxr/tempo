@@ -14,7 +14,7 @@ import { VideoHero } from "./video-hero";
 import { WhatsAppAlerts } from "./whatsapp-alerts";
 
 /** What search engines read about natour: the company, the package and its price, and the questions. */
-const structured = (locale: Locale) => ({
+export const structured = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@graph": [
     {

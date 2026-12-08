@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span
-      className={cn("font-extrabold tracking-[-0.01em] lowercase", className)}
+      className={cn("font-display font-extrabold tracking-[-0.01em] lowercase", className)}
     >
       natour
     </span>

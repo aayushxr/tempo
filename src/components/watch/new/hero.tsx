@@ -1,9 +1,9 @@
 "use client";
 
 import {
+  ActivityIcon,
   ArrowDownIcon,
   HeadsetIcon,
-  RefreshCwIcon,
   ShieldCheckIcon,
   WrenchIcon,
 } from "lucide-react";
@@ -28,22 +28,22 @@ const WORDS = [
 const FACTS = [
   {
     icon: ShieldCheckIcon,
-    title: "Recognised by MOPH",
-    note: "as a valid temperature record",
+    title: "MOPH compliant",
+    note: "audited logs ready for inspection",
   },
   {
-    icon: WrenchIcon,
-    title: "Free installation",
-    note: "nothing wired into your equipment",
-  },
-  {
-    icon: RefreshCwIcon,
-    title: "A reading every 5 minutes",
+    icon: ActivityIcon,
+    title: "Real-time monitoring",
     note: "from every unit, day and night",
   },
   {
+    icon: WrenchIcon,
+    title: "Easy installation",
+    note: "nothing wired into your equipment",
+  },
+  {
     icon: HeadsetIcon,
-    title: "24/7 customer support",
+    title: "24/7 support",
     note: "included in every package",
   },
 ];
@@ -139,7 +139,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
           {FACTS.map((fact, i) => (
             <li
               key={fact.title}
-              className={`flex items-center gap-3 px-4 py-3.5 sm:gap-3.5 sm:px-6 sm:py-5 ${
+              className={`flex items-center gap-2.5 px-3 py-3.5 sm:gap-3.5 sm:px-6 sm:py-5 ${
                 // Hairlines between the cells: across the middle on a phone, between columns on desktop.
                 i > 1 ? "max-lg:border-t max-lg:border-white/10" : ""
               } ${i % 2 ? "max-lg:border-s max-lg:border-white/10" : ""} ${i ? "lg:border-s lg:border-white/10" : ""}`}

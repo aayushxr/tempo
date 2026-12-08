@@ -8,7 +8,7 @@ import { QUESTIONS } from "../questions";
 import { withWordmark } from "../ui";
 import { buttons, wide } from "./ui";
 
-/** The questions, with two ways to ask one that isn't here. The first is open, to show what an answer looks like. */
+/** The questions, with two ways to ask one that isn't here. */
 export function Questions({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
   return (
@@ -44,13 +44,12 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div className="border-t border-line lg:col-span-7 lg:col-start-6">
-          {QUESTIONS.map((item, i) => (
+          {QUESTIONS.map((item) => (
             <details
               key={item.q}
-              open={i === 0}
               className="group border-b border-line"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-1 py-5 text-lg leading-snug font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:py-[1.375rem] sm:text-[1.1875rem] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-1 py-5 text-lg leading-snug font-semibold tracking-[-0.01em] group-open:pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:py-[1.375rem] sm:group-open:pb-2.5 sm:text-[1.1875rem] [&::-webkit-details-marker]:hidden">
                 <span>{withWordmark(t(item.q), "text-violet-700")}</span>
                 <span className="grid size-8.5 shrink-0 place-items-center rounded-full bg-violet-50 text-violet-600 transition-[rotate,background-color,color] duration-200 group-open:rotate-45 group-open:bg-violet-600 group-open:text-white">
                   <PlusIcon aria-hidden className="size-[1.125rem]" strokeWidth={2} />

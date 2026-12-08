@@ -109,6 +109,7 @@ const AR: Record<string, string> = {
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
   "MOPH-compliant": "متوافق مع وزارة الصحة العامة",
+  "MOPH compliant": "متوافق مع وزارة الصحة العامة",
   "Signed · 7 pages · 154 KB": `موقّع · 7 صفحات · ${ltr("154 KB")}`,
   "Download a sample inspection log (PDF)": "نزّل نموذج سجل التفتيش (PDF)",
   "Certificate of": "شهادة",
@@ -148,11 +149,14 @@ const AR: Record<string, string> = {
   "Yes. MOPH recognises natour as a valid temperature record. Each month natour signs off your inspection log, ready to show an inspector.":
     "نعم. تعتمد وزارة الصحة العامة سجلات natour كسجل صحيح لدرجات الحرارة. كل شهر يوقّع natour سجل التفتيش الخاص بك، ليكون جاهزاً لعرضه على المفتش.",
   "Do we need to change our equipment?": "هل نحتاج إلى تغيير أجهزتنا؟",
-  "No. The sensors are wireless and sit inside each unit. We install everything, and nothing is wired into your fridges or freezers.":
-    "لا. الحسّاسات لاسلكية وتوضع داخل كل جهاز. نحن نركّب كل شيء، ولا يُوصَّل أي سلك بثلاجاتك أو فريزراتك.",
+  "No. The sensors are wireless and sit inside each unit. We install everything in one visit, and nothing is wired into your fridges or freezers.":
+    "لا. الحسّاسات لاسلكية وتوضع داخل كل جهاز. نحن نركّب كل شيء في زيارة واحدة، ولا يُوصَّل أي سلك بثلاجاتك أو فريزراتك.",
   "What if I have more than one kitchen?": "ماذا لو كان لديّ أكثر من مطبخ؟",
   "Each kitchen needs its own base station, so each one is its own package at QAR 399 per month. All your kitchens show on one dashboard.":
     "كل مطبخ يحتاج إلى محطة رئيسية خاصة به، فلكل مطبخ باقته بسعر 399 ر.ق شهرياً. وتظهر كل مطابخك في لوحة متابعة واحدة.",
+  "How long do the sensor batteries last?": "كم تدوم بطاريات الحسّاسات؟",
+  "Over a year. When one runs low, we replace it free of charge.":
+    "أكثر من سنة. وعندما تضعف إحداها، نستبدلها مجاناً.",
   "What if the power or internet goes out?":
     "ماذا لو انقطعت الكهرباء أو الإنترنت؟",
   "Your sensors keep recording on their own. You are told straight away that natour has lost its connection, and every reading is uploaded once it is back.":
@@ -175,13 +179,15 @@ const AR: Record<string, string> = {
     "حسّاسات لاسلكية في كل ثلاجة وفريزر وحافظة تسخين. تنبيه فور خروج أي جهاز عن الحد، وسجل درجات حرارة موقّع جاهز لوزارة الصحة العامة.",
   "See how it works": "شاهد طريقة العمل",
   "Recognised by MOPH": "معتمد لدى وزارة الصحة العامة",
-  "as a valid temperature record": "كسجل صحيح لدرجات الحرارة",
+  "audited logs ready for inspection": "سجلات مدققة جاهزة للتفتيش",
+  "Real-time monitoring": "مراقبة لحظية",
+  "Easy installation": "تركيب سهل",
+  "24/7 support": "دعم على مدار الساعة",
   "nothing wired into your equipment": "بلا أي أسلاك في أجهزتك",
-  "A reading every 5 minutes": "قراءة كل 5 دقائق",
   "from every unit, day and night": "من كل جهاز، ليلاً ونهاراً",
   "included in every package": "ضمن كل باقة",
-  "We put a wireless sensor inside each fridge, freezer and hot-hold. Nothing is wired into your equipment, and installation is free.":
-    "نضع حسّاساً لاسلكياً داخل كل ثلاجة وفريزر وحافظة تسخين. لا يُوصَّل أي سلك بأجهزتك، والتركيب مجاني.",
+  "We put a wireless sensor inside each fridge, freezer and hot-hold. Nothing is wired into your equipment.":
+    "نضع حسّاساً لاسلكياً داخل كل ثلاجة وفريزر وحافظة تسخين. لا يُوصَّل أي سلك بأجهزتك.",
   "Fits in any fridge, freezer or hot-hold and checks the temperature every 5 minutes.":
     "يناسب أي ثلاجة أو فريزر أو حافظة تسخين، ويقيس الحرارة كل 5 دقائق.",
   "One per kitchen. It sends every reading to your dashboard.":
@@ -246,6 +252,7 @@ const AR: Record<string, string> = {
   "We’ll be in touch within 24 hours.": "سنتواصل معك خلال 24 ساعة.",
   Done: "تم",
   "We’ll call you within 24 hours.": "سنتصل بك خلال 24 ساعة.",
+  "Prefer to talk?": "تفضّل الحديث معنا؟",
   Close: "إغلاق",
   "Enter your name.": "أدخل اسمك.",
   "Enter your restaurant name.": "أدخل اسم المطعم.",

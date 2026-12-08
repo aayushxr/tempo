@@ -10,7 +10,11 @@ export const QUESTIONS = [
   },
   {
     q: "Do we need to change our equipment?",
-    a: "No. The sensors are wireless and sit inside each unit. We install everything, and nothing is wired into your fridges or freezers.",
+    a: "No. The sensors are wireless and sit inside each unit. We install everything in one visit, and nothing is wired into your fridges or freezers.",
+  },
+  {
+    q: "How long do the sensor batteries last?",
+    a: "Over a year. When one runs low, we replace it free of charge.",
   },
   {
     q: "What if I have more than one kitchen?",
