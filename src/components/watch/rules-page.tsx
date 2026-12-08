@@ -36,17 +36,14 @@ export const RULES: Record<Locale, Copy> = {
   en: {
     title: "Food temperature rules for kitchens in Qatar",
     description:
-      "The temperatures Qatar’s Ministry of Public Health asks restaurants to keep: chilled, frozen and hot food, how often to check, and when food has to be thrown away.",
-    note: "Last checked 5 December 2026",
+      "The temperatures Qatar’s Ministry of Public Health asks restaurants to keep: chilled and frozen food, how often to check, and when food has to be thrown away.",
+    note: "Last checked 9 December 2026",
     intro:
       "The temperatures Qatar’s Ministry of Public Health asks restaurants and other food businesses to keep, in one place.",
     limitsTitle: "The limits",
     limits: [
       ["Chilled food", "4°C or colder"],
       ["Frozen food", "−18°C or colder"],
-      ["Hot food kept for serving", "Above 64°C"],
-      ["Danger zone", "5°C to 64°C"],
-      ["Reheated food", "75°C or hotter at the centre"],
       ["Cooling cooked food", "Down to 5°C within 2 hours"],
     ],
     sections: [
@@ -55,7 +52,7 @@ export const RULES: Record<Locale, Copy> = {
         items: [
           "Fridges: check and record the temperature at least twice a day.",
           "Freezers: at least once a day.",
-          "Food on display: 30 minutes after loading, then every 4 hours for chilled food and every 2 hours for hot food.",
+          "Food on display: 30 minutes after loading, then every 4 hours for chilled food.",
           "Use a calibrated thermometer.",
           "Keep the records where an inspector can see them.",
         ],
@@ -63,7 +60,6 @@ export const RULES: Record<Locale, Copy> = {
       {
         title: "When food has to go",
         items: [
-          "Hot food that has been below 64°C for more than 2 hours is thrown away.",
           "Food displayed at room temperature is thrown away after 4 hours.",
         ],
       },
@@ -72,7 +68,6 @@ export const RULES: Record<Locale, Copy> = {
         items: [
           "Chilled food arrives below 4°C.",
           "Frozen food arrives colder than −18°C.",
-          "Cooked hot food arrives above 64°C.",
         ],
       },
     ],
@@ -83,73 +78,68 @@ export const RULES: Record<Locale, Copy> = {
       " (2020). The code is the ministry’s guidance, not the law itself.",
     ],
     authority: [
-      "In November 2026 Qatar set up a ",
+      "In November 2026 Qatar set up the ",
       "General Authority for Food Safety",
-      " (Amiri Decision No. 41 of 2026). The rules may change, so check with your inspector.",
+      " (Amiri Decision No. 41 of 2026), which takes over food safety from the Ministry, and issued a new Food Law (Law No. 20 of 2026). The rules may change, so check with your inspector.",
     ],
     disclaimer: "This page is a summary, not legal advice.",
     helpTitle: "Checking without the clipboard",
-    help: "A natour sensor in each fridge, freezer and hot-hold takes a reading every 5 minutes, alerts you when one goes past its limit, and keeps the log for you.",
+    help: "A natour sensor in each fridge and freezer takes a reading every 5 minutes, alerts you when one goes past its limit, and keeps the log for you.",
     cta: "Book a demo",
   },
   ar: {
-    title: "قواعد درجات حرارة الأغذية لمطابخ قطر",
+    title: "اشتراطات درجات حرارة الغذاء للمطابخ في قطر",
     description:
-      "درجات الحرارة التي تطلبها وزارة الصحة العامة في قطر من المطاعم: الأغذية المبرّدة والمجمّدة والساخنة، وعدد مرات الفحص، ومتى يجب التخلص من الطعام.",
-    note: "آخر مراجعة: 5 ديسمبر 2026",
+      "درجات الحرارة التي تطلب وزارة الصحة العامة في قطر من المطاعم الالتزام بها: الأغذية المبرّدة والمجمّدة، وعدد مرات الفحص، ومتى يجب التخلص من الطعام.",
+    note: "آخر مراجعة: 9 ديسمبر 2026",
     intro:
-      "درجات الحرارة التي تطلبها وزارة الصحة العامة في قطر من المطاعم والمنشآت الغذائية، في صفحة واحدة.",
-    limitsTitle: "الحدود",
+      "درجات الحرارة التي تطلب وزارة الصحة العامة في قطر من المطاعم والمنشآت الغذائية الأخرى الالتزام بها، في صفحة واحدة.",
+    limitsTitle: "الحدود المسموح بها",
     limits: [
       ["الأغذية المبرّدة", "4°C أو أقل"],
       ["الأغذية المجمّدة", "−18°C أو أقل"],
-      ["الأغذية الساخنة المحفوظة للتقديم", "أعلى من 64°C"],
-      ["منطقة الخطر", "من 5°C إلى 64°C"],
-      ["إعادة التسخين", "75°C أو أكثر في وسط الطعام"],
-      ["تبريد الطعام المطبوخ", "إلى 5°C خلال ساعتين"],
+      ["تبريد الأغذية المطهوة", "خفضها إلى 5°C خلال ساعتين"],
     ],
     sections: [
       {
         title: "عدد مرات الفحص",
         items: [
-          "الثلاجات: تُفحص الحرارة وتُسجَّل مرتين يومياً على الأقل.",
+          "الثلاجات: فحص درجة الحرارة وتسجيلها مرتين يومياً على الأقل.",
           "الفريزرات: مرة يومياً على الأقل.",
-          "الأغذية المعروضة: بعد 30 دقيقة من وضعها، ثم كل 4 ساعات للمبرّدة وكل ساعتين للساخنة.",
-          "استخدم ميزان حرارة معايَراً.",
-          "احفظ السجلات في مكان يستطيع المفتش الاطلاع عليها.",
+          "الأغذية المعروضة: بعد 30 دقيقة من وضعها، ثم كل 4 ساعات للمبرّدة.",
+          "يجب استخدام مقياس حرارة معايَر.",
+          "يجب حفظ السجلات في مكان يتيح للمفتش الاطلاع عليها.",
         ],
       },
       {
         title: "متى يجب التخلص من الطعام",
         items: [
-          "الطعام الساخن الذي بقي أقل من 64°C لأكثر من ساعتين يُتلف.",
-          "الطعام المعروض في حرارة الغرفة يُتلف بعد 4 ساعات.",
+          "يُتخلص من الطعام المعروض في درجة حرارة الغرفة بعد 4 ساعات.",
         ],
       },
       {
         title: "عند الاستلام",
         items: [
-          "الأغذية المبرّدة تصل بأقل من 4°C.",
-          "الأغذية المجمّدة تصل بأبرد من −18°C.",
-          "الأغذية المطبوخة الساخنة تصل بأعلى من 64°C.",
+          "تصل الأغذية المبرّدة بدرجة أقل من 4°C.",
+          "تصل الأغذية المجمّدة بدرجة أقل من −18°C.",
         ],
       },
     ],
     sourceTitle: "مصدر هذه المعلومات",
     source: [
-      "كل رقم في هذه الصفحة مأخوذ من ",
-      "دليل ممارسات سلامة الغذاء لمنشآت الخدمات الغذائية",
-      " (بالإنجليزية) الصادر عن وزارة الصحة العامة (2020). الدليل إرشادات من الوزارة وليس نص القانون.",
+      "جميع الأرقام في هذه الصفحة مأخوذة من ",
+      "دليل قواعد ممارسات سلامة الأغذية للخدمات الغذائية",
+      " الصادر عن وزارة الصحة العامة (2020). وهذا الدليل إرشادات من الوزارة، وليس القانون نفسه.",
     ],
     authority: [
-      "في نوفمبر 2026 أنشأت قطر ",
+      "في نوفمبر 2026، أنشأت قطر ",
       "الهيئة العامة لسلامة الغذاء",
-      " (القرار الأميري رقم 41 لسنة 2026، الخبر بالإنجليزية). قد تتغير القواعد، فراجع مفتشك.",
+      " (القرار الأميري رقم (41) لسنة 2026) لتتولى اختصاصات سلامة الغذاء بدلاً من وزارة الصحة العامة، وصدر القانون رقم (20) لسنة 2026 بشأن الغذاء. وقد تتغير هذه الاشتراطات، لذا يُنصح بالتحقق منها مع المفتش.",
     ],
-    disclaimer: "هذه الصفحة ملخّص وليست استشارة قانونية.",
+    disclaimer: "هذه الصفحة ملخص، وليست استشارة قانونية.",
     helpTitle: "فحص بلا ورقة وقلم",
-    help: "حسّاس natour في كل ثلاجة وفريزر وحافظة تسخين يقرأ الحرارة كل 5 دقائق، وينبّهك عند تجاوز الحد، ويحفظ السجل عنك.",
-    cta: "احجز عرضاً تجريبياً",
+    help: "يقيس حساس natour في كل ثلاجة وفريزر درجة الحرارة كل 5 دقائق، وينبّهك عندما يتجاوز أي جهاز حده المسموح، ويحفظ السجل نيابة عنك.",
+    cta: "احجز عرضاً توضيحياً",
   },
 };
 

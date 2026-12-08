@@ -3,6 +3,7 @@
 import { ChevronDownIcon, SearchIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { type Locale, translator } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { COUNTRIES, type Country } from "./countries";
@@ -30,14 +31,30 @@ export function CountryCode({
   defaultValue,
   label,
   bare,
+  locale = "en",
 }: {
   name: string;
   defaultValue?: string;
   label: string;
+  /** Country names and the search box follow the page's language; the box itself stays left to right. */
+  locale?: Locale;
   /** No border of its own: it sits inside a box shared with the number. */
   bare?: boolean;
 }) {
   const uid = useId();
+  const t = translator(locale);
+  // Arabic country names come from the browser's own list (Intl), so every country has its proper name.
+  const regions = useMemo(
+    () => (locale === "ar" ? new Intl.DisplayNames(["ar"], { type: "region" }) : null),
+    [locale],
+  );
+  const nameOf = (c: Country) => {
+    try {
+      return regions?.of(c.iso.toUpperCase()) ?? c.name;
+    } catch {
+      return c.name;
+    }
+  };
   const [country, setCountry] = useState<Country>(
     () => (defaultValue && defaultValue !== QATAR.code && COUNTRIES.find((c) => c.code === defaultValue)) || QATAR,
   );
@@ -52,8 +69,11 @@ export function CountryCode({
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase().replace(/^\+/, "");
     if (!q) return COUNTRIES;
-    return COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.code.startsWith(q));
-  }, [query]);
+    return COUNTRIES.filter(
+      (c) => c.name.toLowerCase().includes(q) || nameOf(c).includes(q) || c.code.startsWith(q),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, regions]);
 
   function show() {
     setQuery("");
@@ -112,7 +132,7 @@ export function CountryCode({
       <button
         ref={button}
         type="button"
-        aria-label={`${label}: ${country.name} +${country.code}`}
+        aria-label={`${label}: ${nameOf(country)} +${country.code}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => (open ? hide() : show())}
@@ -158,8 +178,9 @@ export function CountryCode({
                   setQuery(event.target.value);
                   setActive(0);
                 }}
-                placeholder="Search countries…"
-                aria-label="Search countries"
+                placeholder={t("Search countries…")}
+                aria-label={t("Search countries")}
+                dir="auto"
                 role="combobox"
                 aria-expanded
                 aria-controls={`${uid}-list`}
@@ -186,12 +207,18 @@ export function CountryCode({
               >
                 <Flag iso={c.iso} className="size-7" />
                 <span className="min-w-0 leading-tight">
-                  <span className="block truncate text-[15px] font-semibold text-ink">{c.name}</span>
+                  <span dir="auto" className="block truncate text-[15px] font-semibold text-ink">{nameOf(c)}</span>
                   <span className="tabular text-sm text-ink-muted">+{c.code}</span>
                 </span>
               </li>
             ))}
-            {matches.length === 0 && <li className="px-3.5 py-4 text-sm text-ink-muted">No country matches “{query}”.</li>}
+            {matches.length === 0 && (
+              <li dir="auto" className="px-3.5 py-4 text-sm text-ink-muted">
+                {t("No country matches")} {locale === "ar" ? "«" : "“"}
+                <bdi>{query}</bdi>
+                {locale === "ar" ? "»" : "”"}.
+              </li>
+            )}
           </ul>
         </div>
       )}

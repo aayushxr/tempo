@@ -35,7 +35,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
           </h2>
           <p className={`${wide.lead} max-w-[38em] xl:col-span-4 xl:col-start-9 xl:pb-1.5`}>
             {t(
-              "We put a wireless sensor inside each fridge, freezer and hot-hold. Nothing is wired into your equipment.",
+              "We put a wireless sensor inside each fridge and freezer. Nothing is wired into your equipment.",
             )}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
                 </h3>
                 <p className="mt-1 text-[14.5px] leading-normal text-ink-muted">
                   {t(
-                    "Fits in any fridge, freezer or hot-hold and checks the temperature every 5 minutes.",
+                    "Fits in any fridge or freezer and checks the temperature every 5 minutes.",
                   )}
                 </p>
               </div>
@@ -74,7 +74,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
                   width={620}
                   height={440}
                   sizes="160px"
-                  className="h-16 w-auto drop-shadow-[0_8px_10px_rgb(34_16_79/0.22)] xl:h-[5.75rem]"
+                  className="h-16 w-auto object-contain drop-shadow-[0_8px_10px_rgb(34_16_79/0.22)] xl:h-[5.75rem]"
                 />
               </span>
               <div>
@@ -83,14 +83,14 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
                 </h3>
                 <p className="mt-1 text-[14.5px] leading-normal text-ink-muted">
                   {t(
-                    "One per kitchen. It sends every reading to your dashboard.",
+                    "Sends real-time readings from every sensor to your dashboard.",
                   )}
                 </p>
               </div>
             </div>
             <a
               href="#pricing"
-              className="inline-flex items-center gap-1.5 mt-1.5 ms-4 justify-self-start rounded px-1 py-2.5 text-[14.5px] font-semibold text-violet-700 hover:text-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:col-span-2 xl:col-span-1"
+              className="mt-1.5 ms-4 inline-flex items-center gap-1.5 justify-self-start rounded px-1 lg:-me-1 lg:ms-0 lg:justify-self-end py-2.5 text-[14.5px] font-semibold text-violet-700 hover:text-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 sm:col-span-2 xl:col-span-1"
             >
               {t("See what’s in the package")}
               <ArrowRightIcon

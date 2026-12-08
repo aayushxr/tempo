@@ -50,7 +50,7 @@ function Sheet({
 }: {
   id: string;
   title: ReactNode;
-  note: ReactNode;
+  note?: ReactNode;
   /** The name of the close button, for screen readers. */
   close: string;
   children: ReactNode;
@@ -77,7 +77,7 @@ function Sheet({
           >
             {title}
           </h2>
-          <p className="mt-1 text-[15px] text-ink-muted">{note}</p>
+          {note && <p className="mt-1 text-[15px] text-ink-muted">{note}</p>}
         </div>
         <button
           type="button"
@@ -106,7 +106,6 @@ export function DemoDialog({ locale = "en" }: { locale?: Locale }) {
           <span className="block text-violet-600">{t("Book a demo now.")}</span>
         </>
       }
-      note={t("We’ll call you within 24 hours.")}
     >
       <DemoForm locale={locale} submit={t("Request my demo")} />
     </Sheet>

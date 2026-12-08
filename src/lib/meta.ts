@@ -5,11 +5,11 @@ import { SITE_URL } from "@/lib/site";
 
 const TITLE = {
   en: "natour | Temperature monitoring for kitchens in Qatar",
-  ar: "natour | مراقبة درجات الحرارة لمطابخ قطر",
+  ar: "natour | مراقبة درجات الحرارة لمطابخ المطاعم في قطر",
 };
 const DESCRIPTION = {
-  en: "A wireless sensor in every fridge, freezer and hot-hold. A WhatsApp alert the moment one goes out of range, and a temperature log ready for MOPH.",
-  ar: "حسّاس لاسلكي في كل ثلاجة وفريزر وحافظة تسخين. تنبيه واتساب فور خروج أي جهاز عن الحد، وسجل درجات حرارة جاهز لوزارة الصحة العامة.",
+  en: "A wireless sensor in every fridge and freezer. A WhatsApp alert the moment one goes out of range, and a temperature log ready for MOPH.",
+  ar: "حساس لاسلكي في كل ثلاجة وفريزر. تنبيه على واتساب لحظة خروج أي منها عن نطاقه، وسجل حرارة جاهز لوزارة الصحة العامة.",
 };
 
 /** The picture a shared link shows, in WhatsApp, LinkedIn, iMessage and the rest. */

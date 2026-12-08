@@ -45,14 +45,14 @@ const FEED: Message[] = [
   },
   {
     level: "yellow",
-    lead: "Hot-hold is dropping",
-    text: "65°C and falling. It should stay above 64°C.",
+    lead: "Walk-in chiller is climbing",
+    text: "3.9°C and rising. Its limit is 4°C.",
     minutes: 212,
   },
   {
     level: "red",
-    lead: "Alert: Hot-hold",
-    text: "60°C, below its 64°C limit.",
+    lead: "Alert: Walk-in chiller",
+    text: "4.8°C, above its 4°C limit.",
     minutes: 5,
   },
   {

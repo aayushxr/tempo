@@ -14,26 +14,17 @@ const UNITS = [
   { name: "Walk-in chiller", limit: "≤ 4°C" },
   { name: "Main fridge", limit: "≤ 4°C" },
   { name: "Freezer", limit: "≤ −18°C" },
-  { name: "Hot-hold", limit: "> 64°C" },
+  { name: "Prep fridge", limit: "≤ 4°C" },
 ];
 
-function Signature({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 34" className={className}>
-      <path
-        d="M4 26c8-14 14-22 18-20 5 2-8 22-4 23 5 1 12-16 17-15 4 1-3 13 1 14 4 0 7-9 11-9 3 0 0 8 4 8 5 0 6-12 11-12 4 0 0 12 5 12 6 0 10-8 16-9 8-1 18 3 33-3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 /** A rubber stamp in ink: a rough-edged double box, slightly faded. */
-function RubberStamp({ className }: { className?: string }) {
+function RubberStamp({
+  className,
+  locale,
+}: {
+  className?: string;
+  locale: Locale;
+}) {
   return (
     <svg viewBox="0 0 150 64" className={className}>
       <defs>
@@ -71,23 +62,23 @@ function RubberStamp({ className }: { className?: string }) {
         />
         <text
           x="75"
-          y="31"
+          y="32"
           textAnchor="middle"
-          fontSize="17"
+          fontSize={locale === "ar" ? 20 : 18}
           fontWeight="900"
-          letterSpacing="2"
+          letterSpacing={locale === "ar" ? 0 : 2}
         >
-          VERIFIED
+          {locale === "ar" ? "معتمد" : "CERTIFIED"}
         </text>
         <text
           x="75"
-          y="46"
+          y="47"
           textAnchor="middle"
-          fontSize="8.5"
-          fontWeight="700"
-          letterSpacing="1.5"
+          fontSize="10"
+          fontWeight="800"
+          letterSpacing="3"
         >
-          NATOUR · 02 JAN 2027
+          NATOUR
         </text>
       </g>
     </svg>
@@ -95,29 +86,29 @@ function RubberStamp({ className }: { className?: string }) {
 }
 
 /**
- * The month's certificate as a printed document: a double-ruled frame, signed and dated,
- * stamped by natour, on top of a second sheet; with the PDF the customer downloads beside it.
+ * The month's certificate as a printed document: a double-ruled frame, stamped certified by natour and dated,
+ * on top of a second sheet; with the PDF the customer downloads beside it.
  */
 /** The readings behind the certificate: one night, every 5 minutes, all four units (as in the sample PDF). */
 const READINGS: [string, number, number, number, number][] = [
-  ["02:00", 3.2, 3.7, -18.6, 71.4],
-  ["02:05", 3.1, 3.6, -18.5, 71.2],
-  ["02:10", 3.1, 3.6, -18.4, 71.3],
-  ["02:15", 3.0, 3.7, -18.6, 71.5],
-  ["02:20", 3.0, 3.8, -18.7, 71.2],
-  ["02:25", 3.1, 3.7, -18.5, 71.0],
-  ["02:30", 3.2, 3.6, -18.3, 71.3],
-  ["02:35", 3.1, 3.6, -18.1, 71.4],
-  ["02:40", 3.0, 3.7, -18.2, 71.2],
-  ["02:45", 3.0, 3.7, -18.4, 71.3],
-  ["02:50", 3.1, 3.6, -18.6, 71.5],
+  ["02:00", 3.2, 3.7, -18.6, 3.4],
+  ["02:05", 3.1, 3.6, -18.5, 3.3],
+  ["02:10", 3.1, 3.6, -18.4, 3.5],
+  ["02:15", 3.0, 3.7, -18.6, 3.6],
+  ["02:20", 3.0, 3.8, -18.7, 3.4],
+  ["02:25", 3.1, 3.7, -18.5, 3.3],
+  ["02:30", 3.2, 3.6, -18.3, 3.2],
+  ["02:35", 3.1, 3.6, -18.1, 3.3],
+  ["02:40", 3.0, 3.7, -18.2, 3.4],
+  ["02:45", 3.0, 3.7, -18.4, 3.5],
+  ["02:50", 3.1, 3.6, -18.6, 3.4],
 ];
 const SHEET_COLUMNS = [
   "Time",
   "Walk-in °C",
   "Main fridge °C",
   "Freezer °C",
-  "Hot-hold °C",
+  "Prep fridge °C",
 ];
 
 /** The supporting evidence: the spreadsheet of readings the certificate is drawn from, as it opens in Excel. */
@@ -187,11 +178,11 @@ function ReadingsSheet({
       {/* One tab per day of the month; the row runs off the edge of the sheet. */}
       <div className="flex gap-px overflow-hidden bg-[#f3f3f3] px-2 pt-1 text-[9px] whitespace-nowrap">
         <span className="shrink-0 rounded-t-sm bg-white px-2 py-0.5 font-semibold text-ink">
-          3 Dec
+          {locale === "ar" ? "3 ديسمبر" : "3 Dec"}
         </span>
         {Array.from({ length: 28 }, (_, i) => (
           <span key={i} className="shrink-0 px-2 py-0.5 text-ink-subtle">
-            {i + 4} Dec
+            {locale === "ar" ? `${i + 4} ديسمبر` : `${i + 4} Dec`}
           </span>
         ))}
       </div>
@@ -205,7 +196,7 @@ export function Certificate({ locale }: { locale: Locale }) {
     <div
       role="img"
       aria-label={t(
-        "An example certificate of temperature compliance for December 2026: walk-in chiller, main fridge, freezer and hot-hold each held within its limit, signed and stamped verified by natour, and downloadable as a signed PDF.",
+        "An example certificate of temperature compliance for December 2026: walk-in chiller, main fridge, freezer and prep fridge each held within its limit, stamped certified by natour, and downloadable as a PDF.",
       )}
       className="relative mx-auto w-full max-w-[21rem] max-[699px]:me-0 max-[699px]:[zoom:0.66] min-[700px]:w-[21rem] min-[700px]:max-w-none"
     >
@@ -261,12 +252,10 @@ export function Certificate({ locale }: { locale: Locale }) {
               ))}
             </ul>
             <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 text-start">
-              <div className="min-w-0">
-                <Signature className="h-6 w-20 text-violet-800" />
-                <p className="border-t border-ink/40 pe-2 pt-0.5 text-[9px] text-ink-muted">
-                  {t("Food safety officer, natour")}
-                </p>
-              </div>
+              {/* natour's stamp, where a signature would go. */}
+              <RubberStamp
+                locale={locale}
+                className="-ms-1 w-28 -rotate-6 text-violet-600 mix-blend-multiply" />
               <div className="text-end">
                 <p className="font-hand text-lg leading-none text-violet-900">
                   {t("2 Jan 2027")}
@@ -277,10 +266,9 @@ export function Certificate({ locale }: { locale: Locale }) {
               </div>
             </div>
             <p className="tabular mt-4 text-start text-[9px] tracking-[0.2em] text-ink-subtle">
-              CERT. NO. NT-2612-0148
+              {t("CERT. NO.")} <bdi dir="ltr">NT-2612-0148</bdi>
             </p>
           </div>
-          <RubberStamp className="absolute right-6 bottom-3 rtl:right-auto rtl:left-6 w-24 rotate-[-10deg] text-violet-600/80 mix-blend-multiply" />
         </div>
       </div>
     </div>
@@ -297,7 +285,6 @@ export function PdfCard({ locale }: { locale: Locale }) {
     <a
       href={SAMPLE_PDF}
       download="Inspection-log-Dec-2026.pdf"
-      aria-label={t("Download a sample inspection log (PDF)")}
       className="inline-flex items-center gap-3 rounded-xl bg-white p-2.5 pe-3.5 text-ink shadow-[0_20px_40px_-12px_rgb(0_0_0/0.55)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <span
@@ -306,12 +293,16 @@ export function PdfCard({ locale }: { locale: Locale }) {
       >
         <FileTextIcon className="size-5" strokeWidth={2} />
       </span>
+      {/* Read out before the file name, so the link says what it does and still contains the words on screen. */}
+      <span className="sr-only">
+        {t("Download a sample inspection log (PDF)")}:{" "}
+      </span>
       <span className="leading-tight">
         <span className="block text-[12px] font-bold">
           Inspection-log-Dec-2026.pdf
         </span>
         <span className="block text-xs text-ink-muted">
-          {t("Signed · 7 pages · 154 KB")}
+          {t("Certified · 8 pages · 151 KB")}
         </span>
       </span>
       <DownloadIcon
@@ -351,7 +342,7 @@ export function LogSection({ locale = "en" }: { locale?: Locale }) {
                   className="size-4 text-violet-200"
                   strokeWidth={2.25}
                 />
-                {t("MOPH-compliant")}
+                {t("MOPH compliant")}
               </p>
             </div>
           </div>

@@ -182,6 +182,7 @@ export function DemoForm({
                 name="country"
                 defaultValue={values?.country}
                 label={t("Country code")}
+                locale={locale}
                 bare
               />
               <div

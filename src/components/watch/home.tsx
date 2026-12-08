@@ -27,9 +27,14 @@ export const structured = (locale: Locale) => ({
     },
     {
       "@type": "Product",
-      name: "natour temperature monitoring",
+      name:
+        locale === "ar"
+          ? "natour لمراقبة درجات الحرارة"
+          : "natour temperature monitoring",
       description:
-        "Wireless sensors in every fridge, freezer and hot-hold, WhatsApp alerts when one goes out of range, and a monthly temperature log ready for MOPH.",
+        locale === "ar"
+          ? "حساس لاسلكي في كل ثلاجة وفريزر، وتنبيه على واتساب عند خروج أي منها عن نطاقه، وسجل حرارة شهري جاهز لوزارة الصحة العامة."
+          : "Wireless sensors in every fridge and freezer, WhatsApp alerts when one goes out of range, and a monthly temperature log ready for MOPH.",
       brand: { "@type": "Brand", name: "natour" },
       image: `${SITE_URL}/opengraph-image.png`,
       offers: {
@@ -42,7 +47,7 @@ export const structured = (locale: Locale) => ({
           "@type": "UnitPriceSpecification",
           price: "399",
           priceCurrency: "QAR",
-          unitText: "per month",
+          unitText: locale === "ar" ? "شهرياً" : "per month",
           billingDuration: "P1M",
         },
       },

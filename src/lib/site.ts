@@ -6,7 +6,7 @@ export const PHONE_HREF = "tel:+97452058491";
 
 const WHATSAPP_MESSAGE = {
   en: "Hello, I'm interested in natour. Please can we set up a meeting?",
-  ar: "مرحباً، أنا مهتم بـ natour. هل يمكننا تحديد موعد؟",
+  ar: "مرحباً، أود معرفة المزيد عن natour. هل يمكننا تحديد موعد لاجتماع؟",
 };
 /** A WhatsApp chat with the team, with a greeting already typed in the page's language. */
 export const whatsappUrl = (locale: "en" | "ar") =>

@@ -18,7 +18,6 @@ import { buttons, wide } from "./ui";
 /** The headline names one appliance at a time. */
 const WORDS = [
   "walk-in chiller",
-  "hot-hold",
   "main fridge",
   "freezer",
   "prep fridge",
@@ -51,7 +50,8 @@ const FACTS = [
 /**
  * The kitchen at night, edge to edge. The clip is not mirrored for Arabic (the chef stays on the left), so the
  * words sit in the right half in both languages; on a phone they sit at the top, over the shaded part of the clip.
- * Along the bottom, on glass, the four facts.
+ * Along the bottom, on glass, the four facts. It fills the screen at any size, so the next section never shows
+ * on arrival (only very short screens, under 40rem, scroll to reach the facts).
  */
 export function Hero({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
@@ -61,7 +61,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[clamp(40rem,100svh,68rem)] flex-col overflow-hidden bg-violet-950 text-white"
+      className="relative isolate flex min-h-[max(40rem,100svh)] flex-col overflow-hidden bg-violet-950 text-white"
     >
       <SignalVideo
         name="kitchen-hero"
@@ -93,7 +93,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
             <h1 className="text-[clamp(2.5rem,4.85vw,4.9rem)] leading-none font-extrabold tracking-[-0.04em]">
               <span className="sr-only">
                 {t(
-                  "Watching every fridge, freezer and hot-hold in your kitchen, at 3am.",
+                  "Watching every fridge and freezer in your kitchen, at 3am.",
                 )}
               </span>
               <span aria-hidden className="block">

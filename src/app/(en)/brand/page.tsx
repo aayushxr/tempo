@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+/** An internal reference page: kept out of search, and not presented as the home page or its translation. */
 export const metadata: Metadata = {
-  title: "Natour — Brand kit",
+  title: "natour brand kit",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/brand", languages: {} },
 };
 
 const violet = [
@@ -66,10 +69,10 @@ const sensors = [
     tone: "warn",
   },
   {
-    name: "Bain-marie",
+    name: "Prep fridge",
     area: "Pass",
-    temp: "58.1",
-    band: "≥ 63°C",
+    temp: "6.1",
+    band: "0–5°C",
     status: "Out of range",
     tone: "breach",
   },
@@ -137,7 +140,7 @@ export default function BrandPage() {
             </span>{" "}
             (nāṭūr) is the Arabic word for a watchman: the person who guards the
             orchard or the building through the night. Natour does that job for
-            every fridge, freezer and hot-hold in your kitchen.
+            every fridge and freezer in your kitchen.
           </p>
         </div>
         <div className="text-start lg:text-end">
@@ -315,7 +318,7 @@ export default function BrandPage() {
             <div className="text-xs font-bold uppercase tracking-[0.12em] text-ink-subtle">
               Montserrat · Latin
             </div>
-            <p className="mt-4 text-5xl font-extrabold leading-[1.05] tracking-[-0.03em]">
+            <p className="mt-4 font-display text-5xl font-extrabold leading-[1.05] tracking-[-0.03em]">
               Know your walk-in is cold, even at 3am.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-ink-muted">

@@ -55,9 +55,9 @@
   --color-cold: #1a78c2;
 
   /* Type: Latin falls through to Arabic automatically */
-  --font-sans: var(--font-onest), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: var(--font-plex-arabic), var(--font-onest), sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-montserrat), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-hand: var(--font-caveat), cursive;
 
@@ -71,7 +71,7 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Headings keep the brand face; body text, labels and forms are in Onest. */
+/* Headings use the display stack (also Montserrat since body text went back to it). */
 :where(h1, h2, h3) {
   font-family: var(--font-display);
 }

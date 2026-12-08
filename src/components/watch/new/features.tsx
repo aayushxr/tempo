@@ -132,7 +132,9 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
       aria-labelledby="features-title"
       className="scroll-mt-16 bg-paper"
     >
-      <div className={`${wide.wrap} ${wide.section}`}>
+      {/* A shorter foot than other sections: the small cards already end on their own empty space, and the
+          package below opens with a shorter top too, so the break between them stays tight. */}
+      <div className={`${wide.wrap} pt-16 pb-7 sm:pt-20 sm:pb-10 lg:pt-28 lg:pb-14`}>
         <h2 id="features-title" className={wide.title}>
           <span className="block">{t("Know the minute a unit drifts.")}</span>{" "}
           <span className="block text-violet-600">
@@ -219,7 +221,7 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
                     className="size-4 text-violet-200"
                     strokeWidth={2.25}
                   />
-                  {t("MOPH-compliant")}
+                  {t("MOPH compliant")}
                 </p>
               </div>
             </div>

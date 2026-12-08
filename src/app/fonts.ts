@@ -3,20 +3,11 @@ import {
   IBM_Plex_Sans_Arabic,
   JetBrains_Mono,
   Montserrat,
-  Onest,
 } from "next/font/google";
 
 import { cn } from "@/lib/utils";
 
-/** Body text, labels, buttons and forms. Fetched ahead of the page along with Montserrat. */
-const onest = Onest({
-  variable: "--font-onest",
-  subsets: ["latin"],
-  // No automatic stand-in font: it is Arial, whose own Arabic letters would draw every Arabic word (see below).
-  adjustFontFallback: false,
-});
-
-/** Headings and the wordmark. */
+/** The one Latin face: headings, the wordmark, body text, labels, buttons and forms. */
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
@@ -26,17 +17,20 @@ const montserrat = Montserrat({
 });
 
 /**
- * Arabic text falls through to this family; Latin letters and digits stay in Onest (or Montserrat in headings).
- * It is fetched ahead on every page, English ones too: the build keeps one list of fonts to fetch ahead for the
- * whole site, so a second copy for the Arabic pages only (tried) still ends up on that list for everyone.
+ * Arabic text falls through to this family; Latin letters and digits stay in Montserrat.
+ * The build keeps one list of fonts to fetch ahead for the whole site (a copy for the Arabic pages only was
+ * tried and still landed on everyone's list), so it is left off that list; see `preload` below.
  */
 const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-arabic",
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
+  // Not fetched ahead: it was four files (about 140 KB) at top priority on every English page too, which held
+  // back the hero headline on phones. Arabic pages fetch it as soon as the styles ask for it.
+  preload: false,
 });
 
-/** Handwriting, for the signature and date on the certificate, far down the page. */
+/** Handwriting, for the date on the certificate, far down the page. */
 const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
@@ -53,7 +47,6 @@ const jetbrains = JetBrains_Mono({
 /** The classes every page's <html> carries, in either language. */
 export const htmlClasses = cn(
   "h-full antialiased font-sans",
-  onest.variable,
   montserrat.variable,
   plexArabic.variable,
   jetbrains.variable,

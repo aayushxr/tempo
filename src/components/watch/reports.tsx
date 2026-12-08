@@ -184,8 +184,9 @@ function stepAt(seconds: number) {
   );
 }
 
+/** The time on the dashboard's clock. A finished day reads 23:50, never 24:00, which no real clock shows. */
 const clock = (t: number) => {
-  const minutes = Math.round(t / 2) * 10;
+  const minutes = Math.min(Math.round(t / 2) * 10, 23 * 60 + 50);
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 };
 
@@ -334,7 +335,7 @@ export function DashboardScreen({
               ref={time}
               className="tabular rounded-md bg-paper px-2 py-0.5 text-xs font-medium ring-1 ring-line sm:text-sm"
             >
-              24:00
+              23:50
             </span>
             {/* Which kitchen is on screen; the others are one click away. */}
             <span className="ml-auto hidden items-center gap-1 rounded-md bg-paper px-2 py-1 text-xs font-semibold ring-1 ring-line @min-[42ch]/head:flex">
@@ -412,7 +413,11 @@ export function DashboardScreen({
                       viewBox={`0 0 ${STEPS} 100`}
                       preserveAspectRatio="none"
                       role="img"
-                      aria-label={`${unit.name} temperature through one day.`}
+                      aria-label={
+                        locale === "ar"
+                          ? `درجة حرارة ${t(unit.name)} على مدار يوم واحد.`
+                          : `${unit.name} temperature through one day.`
+                      }
                       className="absolute inset-0 size-full overflow-visible"
                     >
                       <defs>

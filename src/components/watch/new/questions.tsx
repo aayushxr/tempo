@@ -18,7 +18,7 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
       className="scroll-mt-16 bg-paper"
     >
       <div
-        className={`${wide.wrap} ${wide.section} grid gap-x-5 gap-y-9 lg:grid-cols-12`}
+        className={`${wide.wrap} ${wide.section} grid gap-x-5 gap-y-9 sm:pt-16 lg:grid-cols-12 lg:pt-20`}
       >
         <div className="lg:col-span-4">
           <h2 id="faq-title" className={wide.title}>

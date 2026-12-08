@@ -96,15 +96,24 @@ export function Nav({
             <PhoneIcon aria-hidden className="size-4" strokeWidth={2.25} />
             <bdi dir="ltr">{PHONE}</bdi>
           </a>
-          {/* A plain link: each language has its own page, so the switch is a normal page load. */}
+          {/* A plain link: each language has its own page, so the switch is a normal page load. On a phone the
+              Arabic page says "EN": the longer Arabic demo button leaves no room for the full word. */}
           <a
             href={localePath(other, home)}
             lang={other}
+            aria-label={other === "ar" ? undefined : "English"}
             className={`${link} ${other === "ar" ? "font-arabic" : ""}`}
           >
-            {other === "ar" ? "العربية" : "English"}
+            {other === "ar" ? (
+              "العربية"
+            ) : (
+              <>
+                <span className="sm:hidden">EN</span>
+                <span className="max-sm:hidden">English</span>
+              </>
+            )}
           </a>
-          <DemoLink className="ms-1 inline-flex h-11 items-center rounded-[var(--radius-button)] bg-violet-600 px-4 text-[15px] font-semibold whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_20px_-8px_rgb(102_52_238/0.7)] transition-[background-color,scale] duration-200 hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:scale-[0.97] sm:h-10.5">
+          <DemoLink className="ms-1 inline-flex h-11 items-center rounded-[var(--radius-button)] bg-violet-600 px-3.5 text-[14.5px] font-semibold whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_20px_-8px_rgb(102_52_238/0.7)] transition-[background-color,scale] duration-200 hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:scale-[0.97] sm:h-10.5 sm:px-4 sm:text-[15px]">
             {t("Book a demo")}
           </DemoLink>
         </div>
