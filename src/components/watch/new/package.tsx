@@ -77,7 +77,7 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
             ))}
           </ul>
           <p className="mt-5 text-[14.5px] text-ink-muted">
-            {t("Additional sensors are QAR 25 per month each")}
+            {t("Additional sensors are QAR 25 per month each")}
           </p>
           <div className="mt-7">
             <DemoLink>{t("Book a demo")}</DemoLink>

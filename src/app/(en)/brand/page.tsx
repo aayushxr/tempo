@@ -63,8 +63,8 @@ const sensors = [
   {
     name: "Freezer 2",
     area: "Pastry",
-    temp: "-14.6",
-    band: "≤ -18°C",
+    temp: "−14.6",
+    band: "≤ −18°C",
     status: "Drifting",
     tone: "warn",
   },
@@ -355,7 +355,7 @@ export default function BrandPage() {
           </div>
           <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-3xl tabular">
             <span>3.2°C</span>
-            <span>-18.4°C</span>
+            <span>−18.4°C</span>
             <span>63.0°C</span>
             <span className="text-ink-subtle">02:41</span>
           </div>
@@ -391,7 +391,7 @@ export default function BrandPage() {
           <div className="rounded-[var(--radius-card)] bg-safe/10 p-6">
             <div className="text-sm font-bold text-safe">Say</div>
             <ul className="mt-2 space-y-1">
-              <li>“Freezer 2 is at -12°C. Check the door seal.”</li>
+              <li>“Freezer 2 is at −12°C. Check the door seal.”</li>
               <li>“All 14 units in range.”</li>
               <li>“Inspection-ready records, automatically.”</li>
             </ul>

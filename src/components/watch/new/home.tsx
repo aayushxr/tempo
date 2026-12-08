@@ -27,7 +27,7 @@ export function HomeNew({ locale }: { locale: Locale }) {
         }}
       />
       <Nav locale={locale} home={HOME} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Hero locale={locale} />
         <Kitchen locale={locale} />
         <Features locale={locale} />

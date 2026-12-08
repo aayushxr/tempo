@@ -105,7 +105,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               >
                 <span
                   key={word}
-                  className="inline-block animate-in duration-500 fade-in slide-in-from-bottom-2"
+                  className="inline-block animate-in duration-500 fade-in slide-in-from-bottom-2 motion-reduce:animate-none"
                 >
                   {t(word)}
                 </span>

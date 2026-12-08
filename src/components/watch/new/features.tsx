@@ -155,7 +155,9 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
               </h3>
               <p className={`${LINE} text-balance`}>
                 {t("All your appliances,")}{" "}
-                <span className="text-mint-400">{t("on one dashboard.")}</span>
+                <span className="inline-block text-mint-400">
+                  {t("on one dashboard.")}
+                </span>
               </p>
               <Chips
                 label={t("What the dashboard does")}

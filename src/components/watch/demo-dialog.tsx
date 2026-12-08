@@ -30,7 +30,23 @@ function resumeVideos() {
  * Opens the details form as a pop-up. Used as the click handler of a link to `#demo`,
  * so the link still leads to the form at the foot of the page if the pop-up is unavailable.
  */
-export function openDemo(event: { preventDefault(): void }) {
+export function openDemo(event: {
+  preventDefault(): void;
+  metaKey?: boolean;
+  ctrlKey?: boolean;
+  shiftKey?: boolean;
+  altKey?: boolean;
+  button?: number;
+}) {
+  // A new tab or window (Cmd, Ctrl, Shift or middle click) follows the link as usual.
+  if (
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    (event.button ?? 0) !== 0
+  )
+    return;
   const dialog = document.getElementById(DIALOG);
   if (!(dialog instanceof HTMLDialogElement)) return;
   event.preventDefault();
@@ -63,7 +79,7 @@ function Sheet({
       onClose={resumeVideos}
       // Only the X closes it. A click outside does nothing, so nobody drops off by accident.
       className={cn(
-        "m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto outline-none rounded-2xl bg-paper p-0 text-ink shadow-[0_40px_100px_-30px_rgb(0_0_0/0.7)] backdrop:bg-violet-950/40 backdrop:backdrop-blur-md",
+        "m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain outline-none rounded-2xl bg-paper p-0 text-ink shadow-[0_40px_100px_-30px_rgb(0_0_0/0.7)] backdrop:bg-violet-950/40 backdrop:backdrop-blur-md",
         // As wide as the form's card at the foot of the page.
         "w-[min(48rem,calc(100vw-2rem))]",
       )}

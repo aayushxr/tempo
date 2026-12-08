@@ -29,7 +29,7 @@ const box =
   "rounded-lg border border-line bg-paper transition-colors hover:border-ink/25 aria-invalid:border-breach";
 const focusRing =
   "focus-visible:border-violet-600 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-violet-600/20";
-const input = `peer h-[3.125rem] w-full px-3.5 pt-[1.125rem] pb-1 text-[15px] text-ink placeholder:text-transparent ${box} ${focusRing}`;
+const input = `peer h-[3.125rem] w-full px-3.5 pt-[1.125rem] pb-1 text-base text-ink placeholder:text-transparent sm:text-[15px] ${box} ${focusRing}`;
 
 /**
  * A label inside the box. It sits in the middle while the box is empty, like a placeholder, and moves up
@@ -37,7 +37,7 @@ const input = `peer h-[3.125rem] w-full px-3.5 pt-[1.125rem] pb-1 text-[15px] te
  * It must come straight after its input (the input is the `peer`).
  */
 const floating =
-  "pointer-events-none absolute start-3.5 top-1.5 text-[11.5px] font-medium text-ink-muted transition-all duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[15px] peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[11.5px] peer-focus:font-medium peer-focus:text-violet-700";
+  "pointer-events-none absolute start-3.5 top-1.5 text-[11.5px] font-medium text-ink-muted transition-[top,translate,font-size,color] duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[15px] peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[11.5px] peer-focus:font-medium peer-focus:text-violet-700";
 const legend = "text-sm font-semibold text-ink";
 
 function Optional({ locale }: { locale: Locale }) {
@@ -202,7 +202,7 @@ export function DemoForm({
                   defaultValue={values?.phone}
                   aria-invalid={errors.phone ? true : undefined}
                   aria-describedby={describedBy("phone")}
-                  className="peer tabular h-[3rem] w-full rounded-r-lg bg-transparent px-3.5 pt-[1.125rem] pb-1 text-[15px] text-ink outline-none placeholder:text-transparent rtl:text-right"
+                  className="peer tabular h-[3rem] w-full rounded-r-lg bg-transparent px-3.5 pt-[1.125rem] pb-1 text-base text-ink outline-none sm:text-[15px] placeholder:text-transparent rtl:text-right"
                 />
                 {/* On a phone the box is too narrow for both words on one line. */}
                 <label
@@ -223,6 +223,7 @@ export function DemoForm({
                 id={`${uid}-email`}
                 name="email"
                 type="email"
+                spellCheck={false}
                 inputMode="email"
                 maxLength={254}
                 autoComplete="email"

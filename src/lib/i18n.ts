@@ -108,8 +108,8 @@ const AR: Record<string, string> = {
   "inspection log": "معتمد",
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
-  "MOPH compliant": "مطابق لاشتراطات وزارة الصحة العامة",
-  "Certified · 8 pages · 151 KB": "معتمد · 8 صفحات · 151 كيلوبايت",
+  "MOPH compliant": "مطابق لاشتراطات MOPH",
+  "Certified · 8 pages · 151 KB": "معتمد · 8 صفحات · 151 كيلوبايت",
   "Download a sample inspection log (PDF)": "تنزيل نموذج لسجل التفتيش بصيغة PDF",
   "Certificate of": "شهادة",
   "Temperature Compliance": "مطابقة درجات الحرارة",
@@ -135,8 +135,8 @@ const AR: Record<string, string> = {
   "Free installation": "تركيب مجاني",
   "Same-day installation": "التركيب في اليوم نفسه",
   "24/7 customer support": "دعم العملاء على مدار الساعة",
-  "Additional sensors are QAR 25 per month each":
-    "كل حساس إضافي بسعر 25 ر.ق شهرياً",
+  "Additional sensors are QAR 25 per month each":
+    "كل حساس إضافي بسعر 25 ر.ق شهرياً",
   "Wireless sensors": "حساسات لاسلكية",
   "Base station": "محطة أساسية",
   "The natour kit on a steel prep table in a commercial kitchen: round white sensors marked with the natour n, beside a white base station with a short antenna.":
@@ -243,6 +243,7 @@ const AR: Record<string, string> = {
   "Leave us a message": "اترك لنا رسالة",
   "Country code": "رمز الدولة",
   "No country matches": "لا توجد دولة تطابق",
+  "Skip to content": "الانتقال إلى المحتوى",
   "CERT. NO.": "رقم الشهادة:",
   "Search countries…": "ابحث عن دولة…",
   "Search countries": "البحث عن دولة",

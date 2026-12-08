@@ -145,7 +145,7 @@ export function CountryCode({
         className={cn(
           "tabular flex items-center gap-2 pr-2.5 pl-3 text-base text-ink transition-colors",
           bare
-            ? "h-[3rem] rounded-l-lg focus-visible:bg-violet-50 focus-visible:outline-none"
+            ? "h-[3rem] rounded-l-lg focus-visible:bg-violet-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-600"
             : "h-12 rounded-lg border border-line bg-paper hover:border-ink/25 focus-visible:border-violet-600 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-violet-600/20",
           open && (bare ? "bg-violet-50" : "border-violet-600"),
         )}
@@ -190,7 +190,7 @@ export function CountryCode({
               />
             </div>
           </div>
-          <ul ref={list} id={`${uid}-list`} role="listbox" aria-label={label} className="max-h-64 overflow-y-auto py-1">
+          <ul ref={list} id={`${uid}-list`} role="listbox" aria-label={label} className="max-h-64 overflow-y-auto overscroll-contain py-1">
             {matches.map((c, i) => (
               <li
                 key={c.iso}

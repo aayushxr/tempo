@@ -31,14 +31,14 @@ export function Article({
           <Link
             href={localePath(locale, "/")}
             aria-label={locale === "ar" ? "natour، الرئيسية" : "natour, home"}
-            className="-my-2.5 rounded py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="-my-2.5 shrink-0 rounded py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             <Image
               src="/brand/natour-logo-reverse.svg"
               alt="natour"
               width={104}
               height={24}
-              className="h-6 w-[104px]"
+              className="h-6 w-[104px] shrink-0"
             />
           </Link>
           <div className="flex items-center gap-4 sm:gap-5">
@@ -61,7 +61,7 @@ export function Article({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
+      <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <h1 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.035em] sm:text-5xl">
           {title}
         </h1>

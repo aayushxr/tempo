@@ -302,7 +302,7 @@ export function PdfCard({ locale }: { locale: Locale }) {
           Inspection-log-Dec-2026.pdf
         </span>
         <span className="block text-xs text-ink-muted">
-          {t("Certified · 8 pages · 151 KB")}
+          {t("Certified · 8 pages · 151 KB")}
         </span>
       </span>
       <DownloadIcon
