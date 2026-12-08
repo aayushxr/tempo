@@ -16,12 +16,7 @@ import { DemoLink } from "./demo-link";
 import { buttons, wide } from "./ui";
 
 /** The headline names one appliance at a time. */
-const WORDS = [
-  "walk-in chiller",
-  "main fridge",
-  "freezer",
-  "prep fridge",
-];
+const WORDS = ["walk-in chiller", "main fridge", "freezer", "prep fridge"];
 
 /** Four things an owner wants settled before reading on. Each is said again, in full, further down the page. */
 const FACTS = [
@@ -63,31 +58,10 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
       id="hero"
       className="relative isolate flex min-h-[max(40rem,100svh)] flex-col overflow-hidden bg-violet-950 text-white"
     >
-      <SignalVideo
-        name="kitchen-hero"
-        // Phones get a portrait cut centred where the tall framing looks (`focus.tall`).
-        phone
-        focus={{ wide: 0.45, tall: 0.38 }}
-        className="absolute inset-0 -z-10"
-        // The kitchen on its own: no sensor rings or labels over it.
-        signals={[]}
-      >
-        {/* Shade along the top, for the bar and (on a phone) the words, and along the bottom, for the facts. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(23_10_59/0.92),rgb(23_10_59/0.74)_38%,rgb(23_10_59/0.15)_60%,rgb(23_10_59/0.9))] lg:bg-[linear-gradient(to_bottom,rgb(23_10_59/0.82),rgb(23_10_59/0.3)_30%,rgb(23_10_59/0.12)_55%,rgb(23_10_59/0.86))]"
-        />
-        {/* Shade on the right, where the words sit from desktop width up. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 hidden bg-[linear-gradient(to_left,rgb(23_10_59/0.94),rgb(23_10_59/0.88)_30%,rgb(23_10_59/0.55)_46%,transparent_64%)] lg:block"
-        />
-      </SignalVideo>
-
       <div
         className={`${wide.wrap} flex flex-1 flex-col gap-8 pt-24 pb-5 sm:pt-28 sm:pb-8 lg:gap-10 lg:pt-28 lg:pb-9`}
       >
-        <div className="flex flex-1 items-start lg:items-center">
+        <div className="flex items-start lg:flex-1 lg:items-center">
           {/* Physical margin, not logical: the picture is the same in both languages. */}
           <div className="w-full lg:ml-auto lg:w-[47%] lg:max-w-[43.75rem]">
             <h1 className="text-[clamp(2.5rem,4.85vw,4.9rem)] leading-none font-extrabold tracking-[-0.04em]">
@@ -119,40 +93,75 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               <DemoLink>{t("Book a demo")}</DemoLink>
               <a href="#how" className={buttons.glass}>
                 {t("See how it works")}
-                <ArrowDownIcon aria-hidden className="size-4" strokeWidth={2.5} />
+                <ArrowDownIcon
+                  aria-hidden
+                  className="size-4"
+                  strokeWidth={2.5}
+                />
               </a>
             </div>
           </div>
         </div>
 
-        {/* The facts, on dark glass with a light top edge. Two by two below desktop width. Where a cell is narrow
+        {/* Below desktop width this box holds the clip (see above); from desktop the clip fills the hero. */}
+        <div className="flex flex-col justify-end max-lg:relative max-lg:flex-1">
+          <SignalVideo
+            name="kitchen-hero"
+            // Phones get a portrait cut centred where the tall framing looks (`focus.tall`).
+            phone
+            focus={{ wide: 0.45, tall: 0.38 }}
+            // From desktop width it fills the hero behind the words. Below that it starts under the buttons (this
+            // box begins there) and runs to the hero's foot, so the chef's face is never behind the headline.
+            className="absolute -z-10 max-lg:-top-8 max-lg:-bottom-5 max-lg:left-1/2 max-lg:w-screen max-lg:-translate-x-1/2 sm:max-lg:-bottom-8 lg:inset-0"
+            // The kitchen on its own: no sensor rings or labels over it.
+            signals={[]}
+          >
+            {/* Below desktop: a fade from the plain violet above into the clip, and shade at the foot for the facts.
+                From desktop: shade along the top for the bar, and along the bottom for the facts. */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(34_16_79),rgb(34_16_79/0.3)_20%,rgb(23_10_59/0.1)_50%,rgb(23_10_59/0.9))] lg:bg-[linear-gradient(to_bottom,rgb(23_10_59/0.82),rgb(23_10_59/0.3)_30%,rgb(23_10_59/0.12)_55%,rgb(23_10_59/0.86))]"
+            />
+            {/* Shade on the right, where the words sit from desktop width up. */}
+            <div
+              aria-hidden
+              className="absolute inset-0 hidden bg-[linear-gradient(to_left,rgb(23_10_59/0.94),rgb(23_10_59/0.88)_30%,rgb(23_10_59/0.55)_46%,transparent_64%)] lg:block"
+            />
+          </SignalVideo>
+          {/* The facts, on dark glass with a light top edge. Two by two below desktop width. Where a cell is narrow
             (a phone, or four across on a small laptop) only the headlines show. */}
-        <ul
-          // The round WhatsApp button would sit on the last fact, so it waits until this strip has scrolled away.
-          data-whatsapp-clear
-          className="grid grid-cols-2 overflow-hidden rounded-[1.375rem] bg-[rgb(23_10_59/0.5)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(255_255_255/0.1),0_30px_60px_-30px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150 lg:grid-cols-4 [@media(prefers-reduced-transparency:reduce)]:bg-[rgb(23_10_59)]">
-          {FACTS.map((fact, i) => (
-            <li
-              key={fact.title}
-              className={`flex items-center gap-2.5 px-3 py-3.5 sm:gap-3.5 sm:px-6 sm:py-5 ${
-                // Hairlines between the cells: across the middle on a phone, between columns on desktop.
-                i > 1 ? "max-lg:border-t max-lg:border-white/10" : ""
-              } ${i % 2 ? "max-lg:border-s max-lg:border-white/10" : ""} ${i ? "lg:border-s lg:border-white/10" : ""}`}
-            >
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-violet-200 sm:size-10">
-                <fact.icon aria-hidden className="size-[1.125rem] sm:size-5" strokeWidth={2} />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[13px] leading-tight font-bold sm:text-[15px]">
-                  {t(fact.title)}
+          <ul
+            // The round WhatsApp button would sit on the last fact, so it waits until this strip has scrolled away.
+            data-whatsapp-clear
+            className="grid grid-cols-2 overflow-hidden rounded-[1.375rem] bg-[rgb(23_10_59/0.5)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(255_255_255/0.1),0_30px_60px_-30px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150 lg:grid-cols-4 [@media(prefers-reduced-transparency:reduce)]:bg-[rgb(23_10_59)]"
+          >
+            {FACTS.map((fact, i) => (
+              <li
+                key={fact.title}
+                className={`flex items-center gap-2.5 px-3 py-3.5 sm:gap-3.5 sm:px-6 sm:py-5 ${
+                  // Hairlines between the cells: across the middle on a phone, between columns on desktop.
+                  i > 1 ? "max-lg:border-t max-lg:border-white/10" : ""
+                } ${i % 2 ? "max-lg:border-s max-lg:border-white/10" : ""} ${i ? "lg:border-s lg:border-white/10" : ""}`}
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-violet-200 sm:size-10">
+                  <fact.icon
+                    aria-hidden
+                    className="size-[1.125rem] sm:size-5"
+                    strokeWidth={2}
+                  />
                 </span>
-                <span className="mt-0.5 hidden text-[13.5px] leading-snug text-white/70 sm:max-lg:block xl:block">
-                  {t(fact.note)}
+                <span className="min-w-0">
+                  <span className="block text-[13px] leading-tight font-bold sm:text-[15px]">
+                    {t(fact.title)}
+                  </span>
+                  <span className="mt-0.5 hidden text-[13.5px] leading-snug text-white/70 sm:max-lg:block xl:block">
+                    {t(fact.note)}
+                  </span>
                 </span>
-              </span>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
