@@ -70,7 +70,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
             <div className={CARD}>
               <span className={SHOT}>
                 <Image
-                  src="/photos/base-station.webp"
+                  src="/photos/base-station-unit.webp"
                   alt={t("A white natour base station with a short antenna.")}
                   width={620}
                   height={440}
