@@ -115,11 +115,6 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
                 {t("at 3am.")}
               </span>
             </h1>
-            <p className="mt-5 max-w-[34em] text-[1.0625rem] leading-relaxed font-medium text-pretty text-white/85 sm:mt-6 sm:text-lg xl:text-xl">
-              {t(
-                "Wireless sensors in every fridge, freezer and hot-hold. An alert the minute one goes out of range, and a signed temperature log ready for MOPH.",
-              )}
-            </p>
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
               <DemoLink>{t("Book a demo")}</DemoLink>
               <a href="#how" className={buttons.glass}>
