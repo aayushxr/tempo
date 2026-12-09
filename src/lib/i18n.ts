@@ -243,6 +243,7 @@ const AR: Record<string, string> = {
   "Country code": "رمز الدولة",
   "No country matches": "لا توجد دولة تطابق",
   "Skip to content": "الانتقال إلى المحتوى",
+  "Site links": "روابط الموقع",
   "CERT. NO.": "رقم الشهادة:",
   "Search countries…": "ابحث عن دولة…",
   "Search countries": "البحث عن دولة",

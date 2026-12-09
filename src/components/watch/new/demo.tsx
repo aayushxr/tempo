@@ -12,11 +12,9 @@ import { SECTIONS, wide } from "./ui";
 /** The phone and WhatsApp links in the line under the form. Tall enough to tap. */
 const REACH =
   "inline-flex min-h-11 items-center gap-1.5 rounded px-1 font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-/** Footer links sit in rows; each is tall enough to tap (44px on the main row, 40px in the small print). */
+/** Footer links: each is tall enough to tap (44px). */
 const FOOT_LINK =
   "inline-flex min-h-11 items-center rounded px-2 font-medium text-white/85 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const FOOT_SMALL =
-  "inline-flex min-h-10 items-center rounded px-2 text-white/70 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 /**
  * The details form and the footer, on one dark ground: the page ends at night, as it began.
@@ -31,6 +29,16 @@ export function Demo({
 }) {
   const t = translator(locale);
   const other = locale === "ar" ? "en" : "ar";
+  // A plain link: the other language has its own root layout, so the switch is a normal page load.
+  const languageLink = (className: string) => (
+    <a
+      href={localePath(other, home)}
+      lang={other}
+      className={`${FOOT_LINK} ${other === "ar" ? "font-arabic" : ""} ${className}`}
+    >
+      {other === "ar" ? "العربية" : "English"}
+    </a>
+  );
   return (
     <div className="bg-violet-950 bg-[radial-gradient(60%_45%_at_50%_30%,rgb(102_52_238/0.32),transparent_70%)] text-white">
       {/* Centred and form-first: the headline on one line across the top (on a laptop), the form under it, and
@@ -65,10 +73,10 @@ export function Demo({
       </section>
 
       <footer className="border-t border-white/10">
-        {/* One band, read left to right: the mark and the page links on top, the small print under them.
+        {/* One band: the mark and every link together, the copyright under them.
             Room at the foot on a phone, so the round WhatsApp button never covers the last line. */}
         <div className={`${wide.wrap} pt-8 pb-24 text-[15px] sm:pb-8`}>
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-4">
               <Image
                 src="/brand/natour-logo-reverse.svg"
@@ -77,12 +85,13 @@ export function Demo({
                 height={24}
                 className="h-6 w-[104px]"
               />
-              <p className="border-s border-white/15 ps-4 text-violet-200">
+              <p className="border-s border-white/15 ps-4 whitespace-nowrap text-violet-200">
                 {t("Always on watch.")}
               </p>
             </div>
+            {/* Every link in one group: the page's sections, then the reference pages and the other language. */}
             <nav
-              aria-label={t("Product")}
+              aria-label={t("Site links")}
               className="-mx-2 grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:gap-x-5"
             >
               {SECTIONS.map((section) => (
@@ -90,34 +99,24 @@ export function Demo({
                   {t(section.label)}
                 </a>
               ))}
-            </nav>
-          </div>
-          <div className="mt-6 flex flex-col-reverse gap-3 border-t border-white/10 pt-4 text-[13.5px] sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-white/55">
-              <bdi dir="ltr">© 2026 natour</bdi>
-            </p>
-            <nav
-              aria-label={t("Reference")}
-              className="-mx-2 flex flex-wrap gap-x-3 sm:gap-x-4"
-            >
               <Link
                 href={localePath(locale, "/food-temperature-rules")}
-                className={FOOT_SMALL}
+                className={FOOT_LINK}
               >
                 {t("Temperature rules")}
               </Link>
-              <Link href={localePath(locale, "/privacy")} className={FOOT_SMALL}>
+              <Link href={localePath(locale, "/privacy")} className={FOOT_LINK}>
                 {t("Privacy policy")}
               </Link>
-              {/* A plain link: the other language has its own root layout, so the switch is a normal page load. */}
-              <a
-                href={localePath(other, home)}
-                lang={other}
-                className={`${FOOT_SMALL} ${other === "ar" ? "font-arabic" : ""}`}
-              >
-                {other === "ar" ? "العربية" : "English"}
-              </a>
+              {/* On a phone it would sit alone on a last row, so there it moves to the copyright line. */}
+              {languageLink("max-sm:hidden")}
             </nav>
+          </div>
+          <div className="mt-5 flex items-center justify-between">
+            <p className="text-[13.5px] text-white/55">
+              <bdi dir="ltr">© 2026 natour</bdi>
+            </p>
+            {languageLink("-me-2 sm:hidden")}
           </div>
         </div>
       </footer>
