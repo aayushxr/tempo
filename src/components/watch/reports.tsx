@@ -326,7 +326,12 @@ export function DashboardScreen({
           ))}
         </div>
 
-        <div className="relative flex min-w-0 flex-1 flex-col bg-surface p-2.5 sm:p-4">
+        {/* A picture of the screen: the caption above describes it. Hidden from screen readers, which would
+            otherwise read out readings that change on every frame. */}
+        <div
+          aria-hidden
+          className="relative flex min-w-0 flex-1 flex-col bg-surface p-2.5 sm:p-4"
+        >
           <div className="@container/head flex h-9 items-center gap-2 px-1 text-xs whitespace-nowrap sm:h-11 sm:gap-2.5">
             <span className="text-sm font-extrabold tracking-[-0.01em] sm:text-lg">
               {t("Today")}

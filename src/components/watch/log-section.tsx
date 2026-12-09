@@ -121,9 +121,11 @@ function ReadingsSheet({
 }) {
   const t = translator(locale);
   return (
+    // Arabic Excel lays a sheet out right to left; that also puts the file name and the time column on the side
+    // that shows beside the certificate, since in Arabic the sheet fans out to the certificate's right.
     <div
       aria-hidden
-      dir="ltr"
+      dir={locale === "ar" ? "rtl" : "ltr"}
       className={`w-[19rem] overflow-hidden rounded-md bg-white text-ink shadow-[0_24px_50px_-18px_rgb(0_0_0/0.6)] ring-1 ring-black/10 ${className ?? ""}`}
     >
       <div className="border-b border-[#e1e1e1] bg-[#f7f7f7] px-2.5 py-1.5 text-[10px] font-semibold text-ink">

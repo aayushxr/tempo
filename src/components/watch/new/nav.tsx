@@ -32,19 +32,25 @@ export function Nav({
   const [state, setState] = useState<State>("top");
 
   useEffect(() => {
+    // Where the hero ends, measured only when its size changes, so scrolling reads no layout.
+    const hero = document.getElementById("hero");
+    let end = 0;
     const update = () => {
-      const hero = document.getElementById("hero");
-      const end = hero ? hero.offsetHeight - 96 : 0;
       setState(
         window.scrollY > end ? "past" : window.scrollY > 24 ? "over" : "top",
       );
     };
-    update();
+    const measure = () => {
+      end = hero ? hero.offsetHeight - 96 : 0;
+      update();
+    };
+    measure();
+    const sized = new ResizeObserver(measure);
+    if (hero) sized.observe(hero);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     return () => {
+      sized.disconnect();
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
     };
   }, []);
 

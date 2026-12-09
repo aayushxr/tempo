@@ -240,6 +240,8 @@ html[lang="ar"] .text-\[9\.5px\] { font-size: 10.5px; }
   label:has(> input[type="radio"]),
   a[href] {
     cursor: pointer;
+    /* No double-tap-to-zoom wait on phones, so a tap acts at once. */
+    touch-action: manipulation;
   }
 }
 
