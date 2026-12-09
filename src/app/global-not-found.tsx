@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { htmlClasses } from "./fonts";
 import "./globals.css";
@@ -41,17 +40,19 @@ export default function GlobalNotFound() {
           <p className="mt-4 max-w-md text-lg text-violet-200">
             This page doesn’t exist, or it has moved.
           </p>
-          <Link href="/" className={`${BUTTON} mt-8`}>
+          {/* Plain links: each language has its own root layout, and this page has a third, so these are full page loads. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/" className={`${BUTTON} mt-8`}>
             Back to home
-          </Link>
+          </a>
           <div lang="ar" dir="rtl" className="mt-12 flex flex-col items-center border-t border-white/15 pt-12">
             <h2 className="text-3xl font-bold sm:text-4xl">الصفحة غير موجودة</h2>
             <p className="mt-3 max-w-md text-lg text-violet-200">
               هذه الصفحة غير موجودة أو نُقلت.
             </p>
-            <Link href="/ar" className={`${BUTTON} mt-7`}>
+            <a href="/ar" className={`${BUTTON} mt-7`}>
               العودة إلى الرئيسية
-            </Link>
+            </a>
           </div>
         </main>
       </body>

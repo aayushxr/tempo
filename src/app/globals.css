@@ -97,6 +97,7 @@ body {
 html[lang="ar"] .text-\[9px\] { font-size: 10px; }
 html[lang="ar"] .text-\[10px\] { font-size: 11px; }
 html[lang="ar"] .text-\[11px\] { font-size: 12px; }
+html[lang="ar"] .text-\[9\.5px\] { font-size: 10.5px; }
 
 /* Sensor readings line up in columns */
 .tabular {
@@ -257,6 +258,11 @@ html[lang="ar"] * {
 }
 html[lang="ar"] :is(h1, h2, h3) {
   line-height: 1.3;
+}
+/* The Arabic face stops at 700. Headings set heavier (800) use its real 700 rather than a faked bold, which
+   Safari draws by smearing the letters and loses marks such as the shadda. Latin keeps its own 800. */
+html[lang="ar"] {
+  font-synthesis-weight: none;
 }
 /* Things that stay in Latin letters inside Arabic text keep their own direction: the name, numbers with units. */
 html[lang="ar"] .lowercase {

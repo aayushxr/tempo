@@ -12,7 +12,7 @@ const ltr = (text: string) => `⁦${text}⁩`;
 
 const AR: Record<string, string> = {
   // Top bar and footer
-  "Book a demo": "احجز عرضاً توضيحياً",
+  "Book a demo": "احجز عرضًا توضيحيًا",
   Language: "اللغة",
   "natour, back to top": "natour، العودة إلى الأعلى",
   "Privacy policy": "سياسة الخصوصية",
@@ -23,10 +23,10 @@ const AR: Record<string, string> = {
 
   // Hero
   "Watching every fridge and freezer in your kitchen, at 3am.":
-    "نراقب لك كل ثلاجة وفريزر في مطبخك، حتى في الثالثة فجراً.",
+    "نراقب لك كل ثلاجة وفريزر في مطبخك، حتى في الثالثة فجرًا.",
   "Watching your": "نراقب لك",
   ",": "،",
-  "at 3am.": "حتى في الثالثة فجراً.",
+  "at 3am.": "حتى في الثالثة فجرًا.",
   "walk-in chiller": "غرفة التبريد",
   "hot-hold": "خزانة التسخين",
   "main fridge": "الثلاجة الرئيسية",
@@ -35,7 +35,7 @@ const AR: Record<string, string> = {
 
   // The kitchen
   "Most kitchens still log temperatures by hand.":
-    "معظم المطابخ ما زالت تسجّل درجات الحرارة يدوياً.",
+    "معظم المطابخ ما زالت تسجّل درجات الحرارة يدويًا.",
   "does it for you.": "يسجّلها عنك.",
   "Wireless sensor": "حساس لاسلكي",
   "Fits in any fridge, freezer or hot-hold":
@@ -108,7 +108,7 @@ const AR: Record<string, string> = {
   "inspection log": "معتمد",
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
-  "MOPH compliant": "مطابق لاشتراطات MOPH",
+  "MOPH compliant": "مطابق لاشتراطات MOPH",
   "Certified · 8 pages · 151 KB": "معتمد · 8 صفحات · 151 كيلوبايت",
   "Download a sample inspection log (PDF)": "تنزيل نموذج لسجل التفتيش بصيغة PDF",
   "Certificate of": "شهادة",
@@ -129,14 +129,14 @@ const AR: Record<string, string> = {
   // Package
   "Our package": "باقتنا",
   "QAR 399": "399 ر.ق",
-  "/month": "شهرياً",
+  "/month": "شهريًا",
   "Zero commitment. Zero setup fees.": "بلا التزام. بلا رسوم تركيب.",
-  "1 base station + 15 wireless sensors": "محطة أساسية واحدة + 15 حساساً لاسلكياً",
+  "1 base station + 15 wireless sensors": "محطة أساسية واحدة + 15 حساسًا لاسلكيًا",
   "Free installation": "تركيب مجاني",
   "Same-day installation": "التركيب في اليوم نفسه",
   "24/7 customer support": "دعم العملاء على مدار الساعة",
   "Additional sensors are QAR 25 per month each":
-    "كل حساس إضافي بسعر 25 ر.ق شهرياً",
+    "كل حساس إضافي بسعر 25 ر.ق شهريًا",
   "Wireless sensors": "حساسات لاسلكية",
   "Base station": "محطة أساسية",
   "The natour kit on a steel prep table in a commercial kitchen: round white sensors marked with the natour n, beside a white base station with a short antenna.":
@@ -144,29 +144,29 @@ const AR: Record<string, string> = {
 
   // Questions
   "Commonly asked questions": "الأسئلة الشائعة",
-  "Is natour recognised by MOPH?": "هل natour معتمد لدى وزارة الصحة العامة؟",
+  "Is natour recognised by MOPH?": "هل natour معتمد لدى وزارة الصحة العامة؟",
   "Yes. MOPH recognises natour as a valid temperature record. Each month natour signs off your inspection log, ready to show an inspector.":
-    "نعم. تعتمد وزارة الصحة العامة natour سجلاً صالحاً لدرجات الحرارة. ويوقّع natour سجل التفتيش لمطبخك كل شهر، ليكون جاهزاً للعرض على المفتش.",
+    "نعم. تعتمد وزارة الصحة العامة natour سجلًا صالحًا لدرجات الحرارة. ويوقّع natour سجل التفتيش لمطبخك كل شهر، ليكون جاهزًا للعرض على المفتش.",
   "Do we need to change our equipment?": "هل نحتاج إلى تغيير أجهزتنا؟",
   "No. The sensors are wireless and sit inside each unit. We install everything in one visit, and nothing is wired into your fridges or freezers.":
     "لا. الحساسات لاسلكية وتوضع داخل كل جهاز. نركّب كل شيء في زيارة واحدة، ولا نوصل أي أسلاك بثلاجاتك أو فريزراتك.",
   "What if I have more than one kitchen?": "ماذا لو كان لدي أكثر من مطبخ؟",
   "Each kitchen needs its own base station, so each one is its own package at QAR 399 per month. All your kitchens show on one dashboard.":
-    "يحتاج كل مطبخ إلى محطة أساسية خاصة به، لذا يكون لكل مطبخ باقته الخاصة بسعر 399 ر.ق شهرياً. وتظهر جميع مطابخك في لوحة متابعة واحدة.",
+    "يحتاج كل مطبخ إلى محطة أساسية خاصة به، لذا يكون لكل مطبخ باقته الخاصة بسعر 399 ر.ق شهريًا. وتظهر جميع مطابخك في لوحة متابعة واحدة.",
   "How long do the sensor batteries last?": "كم تدوم بطاريات الحساسات؟",
   "Over a year. When one runs low, we replace it free of charge.":
-    "أكثر من سنة. وعندما تضعف إحداها، نستبدلها مجاناً.",
+    "أكثر من سنة. وعندما تضعف إحداها، نستبدلها مجانًا.",
   "What if the power or internet goes out?":
     "ماذا لو انقطعت الكهرباء أو الإنترنت؟",
   "Your sensors keep recording on their own. You are told straight away that natour has lost its connection, and every reading is uploaded once it is back.":
-    "تواصل حساساتك التسجيل من تلقاء نفسها. ونُبلغك فوراً بأن natour فقد الاتصال، ثم تُرفع كل القراءات بمجرد عودته.",
+    "تواصل حساساتك التسجيل من تلقاء نفسها. ونُبلغك فورًا بأن natour فقد الاتصال، ثم تُرفع كل القراءات بمجرد عودته.",
   "Who gets the alerts?": "من يستلم التنبيهات؟",
   "You decide who gets each alert. If nobody acts on it, it moves up to the next person on your list.":
     "أنت تحدد من يستلم كل تنبيه. وإذا لم يتصرف أحد، ينتقل التنبيه إلى الشخص التالي في قائمتك.",
 
   // Demo
-  "Save your team 15 hours a month.": "وفّر على فريقك 15 ساعة شهرياً.",
-  "Book a demo now.": "احجز عرضاً توضيحياً الآن.",
+  "Save your team 15 hours a month.": "وفر على فريقك 15 ساعة شهريًا.",
+  "Book a demo now.": "احجز عرضًا توضيحيًا الآن.",
 
   // The wide home page (/new)
   "How it works": "طريقة العمل",
@@ -183,10 +183,10 @@ const AR: Record<string, string> = {
   "Easy installation": "تركيب سهل",
   "24/7 support": "دعم على مدار الساعة",
   "nothing wired into your equipment": "دون أي أسلاك في أجهزتك",
-  "from every unit, day and night": "من كل جهاز، ليلاً ونهاراً",
+  "from every unit, day and night": "من كل جهاز، ليلًا ونهارًا",
   "included in every package": "مشمول في كل باقة",
   "We put a wireless sensor inside each fridge and freezer. Nothing is wired into your equipment.":
-    "نضع حساساً لاسلكياً داخل كل ثلاجة وفريزر. ولا نوصل أي أسلاك بأجهزتك.",
+    "نضع حساسًا لاسلكيًا داخل كل ثلاجة وفريزر. ولا نوصل أي أسلاك بأجهزتك.",
   "Fits in any fridge or freezer and checks the temperature every 5 minutes.":
     "يناسب أي ثلاجة أو فريزر، ويقيس درجة الحرارة كل 5 دقائق.",
   "Sends real-time readings from every sensor to your dashboard.":
@@ -215,11 +215,11 @@ const AR: Record<string, string> = {
   Uploaded: "تم الرفع",
   "All your kitchens, one dashboard.": "كل مطابخك في لوحة متابعة واحدة.",
   "Each kitchen has its own base station and package. You see all of them in one place.":
-    "لكل مطبخ محطته الأساسية وباقته الخاصة. وتتابعها جميعاً في مكان واحد.",
+    "لكل مطبخ محطته الأساسية وباقته الخاصة. وتتابعها جميعًا في مكان واحد.",
   "The Pearl": "اللؤلؤة",
   Lusail: "لوسيل",
-  "15 units": "15 جهازاً",
-  "12 units": "12 جهازاً",
+  "15 units": "15 جهازًا",
+  "12 units": "12 جهازًا",
   "All in range": "الكل ضمن النطاق",
   "The natour kit: round white sensors marked with the natour n, beside a white base station with a short antenna.":
     "أجهزة natour: حساسات بيضاء دائرية عليها حرف n من شعار natour، بجانب محطة أساسية بيضاء بهوائي قصير.",
@@ -244,6 +244,7 @@ const AR: Record<string, string> = {
   "No country matches": "لا توجد دولة تطابق",
   "Skip to content": "الانتقال إلى المحتوى",
   "Site links": "روابط الموقع",
+  "Number of branches": "عدد الفروع",
   "CERT. NO.": "رقم الشهادة:",
   "Search countries…": "ابحث عن دولة…",
   "Search countries": "البحث عن دولة",
@@ -263,7 +264,7 @@ const AR: Record<string, string> = {
   "Enter a mobile number we can call or WhatsApp.":
     "أدخل رقم جوال يمكننا الاتصال به أو مراسلته على واتساب.",
   "Enter an email address, like name@business.com.":
-    `أدخل بريداً إلكترونياً صحيحاً، مثل ${ltr("name@business.com")}.`,
+    `أدخل بريدًا إلكترونيًا صحيحًا، مثل ${ltr("name@business.com")}.`,
 };
 
 /** A line of copy in the given language. */

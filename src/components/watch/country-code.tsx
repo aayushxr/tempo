@@ -9,6 +9,23 @@ import { cn } from "@/lib/utils";
 import { COUNTRIES, type Country } from "./countries";
 
 const QATAR = COUNTRIES.find((c) => c.iso === "qa")!;
+/** On the Arabic page these come first, Qatar at the top, before the rest in Arabic alphabetical order. */
+const GULF = ["qa", "sa", "ae", "kw", "bh", "om"];
+
+/**
+ * Arabic as people type it: hamza forms of alif as plain alif, ة as ه, ى as ي, and no short vowels or tatweel,
+ * so "الامارات" finds الإمارات and "السعوديه" finds السعودية. Latin is lower-cased.
+ */
+function fold(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي");
+}
 
 function Flag({ iso, className }: { iso: string; className?: string }) {
   return (
@@ -55,6 +72,23 @@ export function CountryCode({
       return c.name;
     }
   };
+  // The list as shown: on the Arabic page, the Gulf first, then the rest sorted by their Arabic names.
+  const ordered = useMemo(() => {
+    if (!regions) return COUNTRIES;
+    const name = (c: Country) => {
+      try {
+        return regions.of(c.iso.toUpperCase()) ?? c.name;
+      } catch {
+        return c.name;
+      }
+    };
+    const collator = new Intl.Collator("ar");
+    const gulf = GULF.map((iso) => COUNTRIES.find((c) => c.iso === iso)!).filter(Boolean);
+    const rest = COUNTRIES.filter((c) => !GULF.includes(c.iso)).sort((a, b) =>
+      collator.compare(name(a), name(b)),
+    );
+    return [...gulf, ...rest];
+  }, [regions]);
   const [country, setCountry] = useState<Country>(
     () => (defaultValue && defaultValue !== QATAR.code && COUNTRIES.find((c) => c.code === defaultValue)) || QATAR,
   );
@@ -67,17 +101,17 @@ export function CountryCode({
   const list = useRef<HTMLUListElement>(null);
 
   const matches = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/^\+/, "");
-    if (!q) return COUNTRIES;
-    return COUNTRIES.filter(
-      (c) => c.name.toLowerCase().includes(q) || nameOf(c).includes(q) || c.code.startsWith(q),
+    const q = fold(query.trim().replace(/^\+/, ""));
+    if (!q) return ordered;
+    return ordered.filter(
+      (c) => fold(c.name).includes(q) || fold(nameOf(c)).includes(q) || c.code.startsWith(q),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, regions]);
+  }, [query, ordered]);
 
   function show() {
     setQuery("");
-    setActive(Math.max(0, COUNTRIES.indexOf(country)));
+    setActive(Math.max(0, ordered.indexOf(country)));
     setOpen(true);
   }
   function hide(refocus = true) {

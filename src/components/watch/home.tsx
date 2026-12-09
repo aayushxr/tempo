@@ -47,7 +47,7 @@ export const structured = (locale: Locale) => ({
           "@type": "UnitPriceSpecification",
           price: "399",
           priceCurrency: "QAR",
-          unitText: locale === "ar" ? "شهرياً" : "per month",
+          unitText: locale === "ar" ? "شهريًا" : "per month",
           billingDuration: "P1M",
         },
       },

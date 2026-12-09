@@ -48,10 +48,10 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        {/* From tablet width the floating WhatsApp button hides over the questions (it would sit on a "+", and the same
-            button is right beside them). On a phone those buttons are gone, so it stays. */}
+        {/* The floating WhatsApp button hides over the questions: it would sit on a "+". The demo form right after
+            them has its own WhatsApp link. */}
         <div
-          data-whatsapp-clear="sm"
+          data-whatsapp-clear
           className="border-t border-line lg:col-span-7 lg:col-start-6"
         >
           {QUESTIONS.map((item) => (

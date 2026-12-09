@@ -102,7 +102,7 @@ export function Nav({
             href={localePath(other, home)}
             lang={other}
             aria-label={other === "ar" ? undefined : "English"}
-            className={`${link} ${other === "ar" ? "font-arabic" : ""}`}
+            className={`${link} inline-flex min-h-11 items-center ${other === "ar" ? "font-arabic" : ""}`}
           >
             {other === "ar" ? (
               "العربية"

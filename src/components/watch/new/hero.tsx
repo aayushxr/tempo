@@ -151,7 +151,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] leading-tight font-bold sm:text-[15px]">
+                  <span className="block text-[13px] leading-tight font-bold text-balance sm:text-[15px]">
                     {t(fact.title)}
                   </span>
                   <span className="mt-0.5 hidden text-[13.5px] leading-snug text-white/70 sm:max-lg:block xl:block">

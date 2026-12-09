@@ -244,12 +244,12 @@ export function DemoForm({
         </div>
 
         <fieldset>
-          <legend className={legend}>{t("Branches")}</legend>
+          <legend className={legend}>{t("Number of branches")}</legend>
           <div className="mt-1.5 flex gap-2">
             {BRANCHES.map((option, index) => (
               <label
                 key={option}
-                className="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-lg border border-line text-[13px] font-medium whitespace-nowrap sm:text-sm text-ink-muted transition-colors hover:border-ink/25 has-checked:border-violet-600 has-checked:font-semibold has-checked:text-ink has-checked:shadow-[inset_0_0_0_1.5px_var(--color-violet-600)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
+                className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-line text-[13px] font-medium whitespace-nowrap sm:text-sm text-ink-muted transition-colors hover:border-ink/25 has-checked:border-violet-600 has-checked:font-semibold has-checked:text-ink has-checked:shadow-[inset_0_0_0_1.5px_var(--color-violet-600)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
               >
                 <input
                   type="radio"
@@ -302,11 +302,11 @@ export function DemoForm({
         >
           {pending ? t("Sending…") : (submit ?? t("Send"))}
         </button>
-        <p className="-mt-3 -mb-2 text-end text-[13px] text-ink-muted">
+        <p className="-mt-3 -mb-3 text-end text-[13px] text-ink-muted">
           <a
             href={localePath(locale, "/privacy")}
             target="_blank"
-            className="inline-block py-2 underline underline-offset-2 hover:text-ink"
+            className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink"
           >
             {t("Privacy policy")}
           </a>
