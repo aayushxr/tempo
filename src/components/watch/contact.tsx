@@ -58,7 +58,11 @@ export function WhatsAppButton({ locale = "en" }: { locale?: Locale }) {
   const [away, setAway] = useState(false);
   useEffect(() => {
     const panel = document.getElementById("demo");
-    const marked = document.querySelectorAll("[data-whatsapp-clear]");
+    // `data-whatsapp-clear="sm"` only counts from tablet width (640px) up.
+    const phone = window.matchMedia("(max-width: 639px)").matches;
+    const marked = [
+      ...document.querySelectorAll<HTMLElement>("[data-whatsapp-clear]"),
+    ].filter((el) => !(phone && el.dataset.whatsappClear === "sm"));
     if (!panel && !marked.length) return;
     const showing = new Set<Element>();
     const update = (entries: IntersectionObserverEntry[]) => {

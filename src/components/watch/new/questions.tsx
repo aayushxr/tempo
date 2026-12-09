@@ -28,10 +28,11 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
           >
             {t("Commonly asked questions")}
           </h2>
-          <p className={`${wide.lead} mt-4 sm:mt-5`}>
+          {/* From tablet width up: the line and the two contact buttons. On a phone the round WhatsApp button does this job. */}
+          <p className={`${wide.lead} mt-5 max-sm:hidden`}>
             {t("Something we haven’t covered? Ask us.")}
           </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className="mt-6 flex flex-wrap gap-2.5 max-sm:hidden">
             <WhatsAppLink locale={locale} className={buttons.line}>
               <WhatsAppGlyph className="size-4 text-[#1da851]" />
               {t("WhatsApp")}
@@ -47,10 +48,10 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        {/* The floating WhatsApp button hides over the questions: it would sit on the last "+", and the same
-            button is right beside them. */}
+        {/* From tablet width the floating WhatsApp button hides over the questions (it would sit on a "+", and the same
+            button is right beside them). On a phone those buttons are gone, so it stays. */}
         <div
-          data-whatsapp-clear
+          data-whatsapp-clear="sm"
           className="border-t border-line lg:col-span-7 lg:col-start-6"
         >
           {QUESTIONS.map((item) => (
