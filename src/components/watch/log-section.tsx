@@ -276,15 +276,28 @@ export function Certificate({ locale }: { locale: Locale }) {
 }
 
 /** The file itself, as the customer gets it. */
-/** A sample month's log, so visitors can see what they'd get. */
-const SAMPLE_PDF = "/samples/natour-inspection-log-dec-2026.pdf";
+/** A sample month's log, so visitors can see what they'd get: the same month in each language. */
+const SAMPLE = {
+  en: {
+    href: "/samples/natour-inspection-log-dec-2026.pdf",
+    name: "Inspection-log-Dec-2026.pdf",
+    label: "Inspection-log-Dec-2026.pdf",
+  },
+  ar: {
+    href: "/samples/natour-inspection-log-dec-2026-ar.pdf",
+    name: "سجل-التفتيش-ديسمبر-2026.pdf",
+    // A file name mixing Arabic and Latin reads out of order on screen ("pdf.2026"), so the card shows a title.
+    label: "سجل التفتيش، ديسمبر 2026 (PDF)",
+  },
+} as const;
 
 export function PdfCard({ locale }: { locale: Locale }) {
   const t = translator(locale);
+  const file = SAMPLE[locale];
   return (
     <a
-      href={SAMPLE_PDF}
-      download="Inspection-log-Dec-2026.pdf"
+      href={file.href}
+      download={file.name}
       className="inline-flex items-center gap-3 rounded-xl bg-white p-2.5 pe-3.5 text-ink shadow-[0_20px_40px_-12px_rgb(0_0_0/0.55)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <span
@@ -298,9 +311,9 @@ export function PdfCard({ locale }: { locale: Locale }) {
         {t("Download a sample inspection log (PDF)")}:{" "}
       </span>
       <span className="leading-tight">
-        <span className="block text-[12px] font-bold whitespace-nowrap">
-          Inspection-log-Dec-2026.pdf
-        </span>
+        <bdi className="block text-[12px] font-bold whitespace-nowrap">
+          {file.label}
+        </bdi>
         <span className="block text-xs text-ink-muted">
           {t("Certified · 8 pages · 151 KB")}
         </span>
