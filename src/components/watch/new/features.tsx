@@ -136,9 +136,11 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
           package below opens with a shorter top too, so the break between them stays tight. */}
       <div className={`${wide.wrap} pt-16 pb-7 sm:pt-20 sm:pb-10 lg:pt-28 lg:pb-14`}>
         <h2 id="features-title" className={wide.title}>
-          <span className="block">{t("Know the minute a unit drifts.")}</span>{" "}
+          <span className="block">
+            {t("Every fridge and freezer, watched.")}
+          </span>{" "}
           <span className="block text-violet-600">
-            {t("Have the record ready when MOPH asks.")}
+            {t("Every reading, on file.")}
           </span>
         </h2>
 

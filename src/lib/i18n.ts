@@ -196,9 +196,8 @@ const AR: Record<string, string> = {
   "A white natour base station with a short antenna.":
     "محطة أساسية بيضاء من natour بهوائي قصير.",
   "See what’s in the package": "اطّلع على محتويات الباقة",
-  "Know the minute a unit drifts.": "تنبيه فوري لحظة خروج أي جهاز عن نطاقه.",
-  "Have the record ready when MOPH asks.":
-    "والسجل جاهز متى طلبته وزارة الصحة العامة.",
+  "Every fridge and freezer, watched.": "كل ثلاجة وفريزر تحت المراقبة.",
+  "Every reading, on file.": "وكل قراءة محفوظة في السجل.",
   "No reply? It moves up your list.": "لم يرد أحد؟ ينتقل التنبيه إلى التالي في قائمتك.",
   "You decide who gets each alert. If nobody acts on it, it goes to the next person.":
     "أنت تحدد من يستلم كل تنبيه. وإذا لم يتصرف أحد، ينتقل إلى الشخص التالي.",
