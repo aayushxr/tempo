@@ -72,10 +72,10 @@ export function Demo({
         </div>
       </section>
 
-      <footer className="border-t border-white/10">
+      <footer data-dark-foot className="border-t border-white/10">
         {/* One band: the mark and every link together, the copyright under them.
-            Room at the foot on a phone, so the round WhatsApp button never covers the last line. */}
-        <div className={`${wide.wrap} pt-8 pb-24 text-[15px] sm:pb-8`}>
+            No extra room at the foot: the round WhatsApp button is hidden while the form above is on screen. */}
+        <div className={`${wide.wrap} pt-8 pb-8 text-[15px]`}>
           <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-4">
               <Image

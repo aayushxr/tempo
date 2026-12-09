@@ -65,6 +65,12 @@
   --radius-button: 0.75rem;
 }
 
+/* A page that ends on the dark footer: scrolling past either end (Safari's bounce, the area behind its bottom
+   bar) shows the footer's violet rather than a white strip. The top of these pages is violet too. */
+html:has([data-dark-foot]) {
+  background: var(--color-violet-950);
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
