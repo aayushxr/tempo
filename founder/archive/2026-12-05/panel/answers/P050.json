@@ -1,0 +1,13 @@
+{
+  "id": "P050",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I've passed every inspection that way. I don't see what problem I'm paying QAR 399 a month to fix.",
+  "objection": "You're a small new local company. If I move my records onto your system and you're gone in a year, I'm left scrambling before an inspection with nothing on paper.",
+  "would_change_my_mind": "If the Ministry started requiring or clearly preferring automatic digital logs, or if I lost a fridge full of stock overnight because nobody noticed until morning.",
+  "price_too_cheap": 80,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P090",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is not the problem. QAR 399 is small next to what a failed client audit costs us. But I can't put an unknown vendor through procurement in a month. I would book the demo, but no form gets signed until I've seen their trade licence, references from other kitchens in Doha, and a quotation my manager can approve.",
+  "objection": "Who are they, and will they still be here in a year? Also, my staff will ignore WhatsApp alerts after the first week. My cold rooms are big and my clients audit me, so I need proof the alerts actually get acted on and that the log stands up to an auditor and MoPH, not just a nice dashboard.",
+  "would_change_my_mind": "A paid pilot at one site with a formal quotation, their trade licence, and two references from Doha central kitchens or caterers I can call, plus a sample monthly log that a client auditor or inspector has already accepted.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1600
+}

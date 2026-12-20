@@ -1,0 +1,13 @@
+{
+  "id": "P068",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I already have sensors and the building alarms, and the inspector has been fine with my logs. QAR 399 a month is real money for one cafe, and I'm not unwinding a contract and retraining staff in the middle of summer for something that does roughly what I already have.",
+  "objection": "Who actually gets the 2 a.m. WhatsApp? If it's me or my one night guy and we're asleep, the escalation list doesn't save my freezer. And I don't know this company, so I don't know if they'll still be around next year.",
+  "would_change_my_mind": "If my current system failed me, like a lost freezer load or a bad inspection, or if they offered to run it free alongside my system for a month so I can see it catch something mine misses.",
+  "price_too_cheap": 80,
+  "price_cheap": 180,
+  "price_expensive": 350,
+  "price_too_expensive": 550
+}

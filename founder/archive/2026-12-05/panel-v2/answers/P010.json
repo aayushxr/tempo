@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My main kitchen alone has well over 15 fridges, freezers and cold rooms, so QAR 399 is really 700-plus per kitchen, times several outlets, every month, forever. Getting that past purchasing, engineering and IT for something my team already does on paper sheets is not happening this month.",
+  "objection": "The 15-sensor bundle is a headline price; once the survey counts every reach-in and walk-in across my outlets it becomes a five-figure yearly line item that I will have to defend at every budget review.",
+  "would_change_my_mind": "A hotel price per property that covers all my units across outlets for a flat fee near what I pay for one kitchen now, plus proof that a Doha inspector has already accepted the natour log at another hotel.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 400,
+  "price_too_expensive": 650
+}

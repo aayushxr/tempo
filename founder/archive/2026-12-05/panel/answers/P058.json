@@ -1,0 +1,13 @@
+{
+  "id": "P058",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and we pass inspections with it, so I have no problem to solve. Across all my branches, with more units than 15 sensors cover, this becomes a real monthly line I would have to justify to the owner for something paper already does.",
+  "objection": "The inspector accepts the paper log today, so I would be paying every month per kitchen just to replace a habit that works, and the real price per kitchen is higher once I add the extra sensors.",
+  "would_change_my_mind": "The Ministry starting to require or clearly favour continuous digital logs, or losing a cold room of stock overnight that a WhatsApp alert would have saved.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 400,
+  "price_too_expensive": 600
+}

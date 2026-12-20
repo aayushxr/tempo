@@ -1,0 +1,13 @@
+{
+  "id": "P086",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd book the demo, because the WhatsApp escalation and an inspector-ready log solve a real summer headache for me. But I can't put an unknown local startup through procurement in a month without a trade licence, references from other Doha groups and a formal quotation, and finance won't sign off on a promise.",
+  "objection": "You're a small new company. If you fold in a year, my sensors go dark, my temperature history goes with you, and I'm the one explaining gaps to the MoPH inspector.",
+  "would_change_my_mind": "Two or three references from restaurant groups in Qatar that have run it through a summer, plus a free pilot at one branch with a proper quotation and trade licence I can attach to the procurement form.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 650,
+  "price_too_expensive": 1000
+}

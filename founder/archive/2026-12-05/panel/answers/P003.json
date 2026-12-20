@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I've lost a cold room of stock overnight once and that cost me more than years of this would. No contract and no setup fee means I can try it on my one kitchen and walk away if it doesn't do the job.",
+  "objection": "Will the Ministry inspector actually accept your printout instead of the signed sheet on the fridge door? If he still wants my staff's signatures twice a day, I'm paying for something on top of the paperwork, not instead of it.",
+  "would_change_my_mind": "If the demo can't show me that MoPH inspectors in Doha have accepted the log from another kitchen, I'd keep the paper sheets and a cheap alarm thermometer.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 850
+}

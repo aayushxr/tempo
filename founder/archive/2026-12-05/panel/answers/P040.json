@@ -1,0 +1,13 @@
+{
+  "id": "P040",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I don't pick food-safety kit off a website, my HACCP consultant and my fridge contractor tell me what I need and I follow them. QAR 399 isn't the problem for me, but if they haven't brought it up I'm not signing up on my own.",
+  "objection": "My staff will mute the WhatsApp alerts after the first week, and then I'm paying for a log that just shows the fridge was warm while nobody did anything about it.",
+  "would_change_my_mind": "My HACCP consultant or refrigeration contractor recommending it, ideally saying a Ministry inspector accepts these logs, and it catching a fridge struggling in July before I lose stock.",
+  "price_too_cheap": 99,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 1000
+}

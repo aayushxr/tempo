@@ -1,0 +1,13 @@
+{
+  "id": "P091",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I've lost a cold room overnight before, and QAR 399 is nothing next to that, so with zero commitment I'd put it on one site and run it alongside the loggers we already have. The WhatsApp escalation is what gets me, because that's where my chefs actually are at 3am.",
+  "objection": "A small new local company. If they're gone in a year, my audit history and my alerts go with them, and my clients' auditors won't care whose fault that was. I also doubt 15 sensors and one base station can cover our walk-in cold rooms properly.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1600
+}

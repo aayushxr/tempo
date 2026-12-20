@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My paper sheets pass the Ministry and my client audits, so I'm not ripping that out for a company I've never heard of. Fifteen sensors won't even cover my cold rooms and hot-holds, and a WhatsApp alert is only worth something if someone local turns up when a sensor dies.",
+  "objection": "Who fixes it when a sensor dies in a walk-in at 3am before an audit? '24/7 support' on a website means nothing to me. I've watched foreign vendors sell the kit and then disappear.",
+  "would_change_my_mind": "A named local technician with a written replacement time for dead sensors, plus two or three Doha central kitchens I can call who have used it through a real Ministry inspection, and a free one-month pilot on my cold rooms.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 750,
+  "price_too_expensive": 1300
+}

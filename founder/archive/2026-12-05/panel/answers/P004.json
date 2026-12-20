@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I've already lost a cold room of stock overnight and summer is when my fridges struggle, so QAR 399 a month is cheap next to one bad night or another write-up. No commitment means I can try it on my one kitchen and walk away if it doesn't work.",
+  "objection": "You're a small new local company. If you disappear in a year I'm left with sensors nobody supports and a gap in my inspection logs. And I need to see the alert reach a person at 3am, not just hear it will.",
+  "would_change_my_mind": "If the demo doesn't show a real WhatsApp alert escalating to my second person, or the monthly log isn't something an MoPH inspector would actually accept, I won't sign.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

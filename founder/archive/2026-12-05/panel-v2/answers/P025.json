@@ -1,0 +1,13 @@
+{
+  "id": "P025",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Summer is when my cold rooms struggle and our clients audit the logs, so a free install, first month free and no contract is a cheap pilot on one site. If the log holds up with an inspector and a client auditor, I keep it; if not, I cancel after a month like everything else.",
+  "objection": "The alert chain ends with my own people. If my night supervisor and I both sleep through WhatsApp at 2 a.m., nobody from natour picks up a phone, and I lose a cold room of stock anyway. And a central kitchen with big cold rooms will blow past 15 sensors, so 399 quickly becomes 700-plus.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

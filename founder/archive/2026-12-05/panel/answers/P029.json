@@ -1,0 +1,13 @@
+{
+  "id": "P029",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I've lost a cold room overnight and I've been written up, so a WhatsApp alert that escalates if my chef ignores it is exactly what I'd want. With zero commitment and free install I can put it in one branch as a pilot without a big fight with finance.",
+  "objection": "Will the MOPH inspector actually accept an app log instead of the signed paper sheet? If they still want the paper sheet, I'm paying for two systems, and finance will ask why.",
+  "would_change_my_mind": "If the demo couldn't show a kitchen in Doha whose inspector already accepted the natour log, I'd hold off and keep the paper sheets.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 850
+}

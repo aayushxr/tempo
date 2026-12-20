@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and we pass every inspection with it, so I don't see why I'd pay nearly 400 riyals a month for something paper already does for free. One restaurant, one kitchen, I can check the fridges myself.",
+  "objection": "Who gets woken up at 2 a.m.? If it's me, I don't want it, and if nobody answers the WhatsApp the food spoils anyway, so I'm paying for an alarm, not a fix. Also I don't know if the inspector will even accept their log instead of the Ministry sheet.",
+  "would_change_my_mind": "Losing a freezer full of stock overnight, or the Ministry starting to ask for digital logs. Then I'd call them, but I'd want the first month free to see it works.",
+  "price_too_cheap": 50,
+  "price_cheap": 120,
+  "price_expensive": 250,
+  "price_too_expensive": 400
+}

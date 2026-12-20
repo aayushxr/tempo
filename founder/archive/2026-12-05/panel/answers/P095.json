@@ -1,0 +1,13 @@
+{
+  "id": "P095",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We pass inspections with the Ministry paper sheet filled twice a day, and I have bigger fires with staff turnover than changing something that already works. I'd have to sell this to the owner as a new monthly cost for a problem he doesn't think we have.",
+  "objection": "Who gets the 2 a.m. WhatsApp, and what happens when my night staff don't read it or don't understand it? An alert nobody acts on is just a record that we knew and did nothing, which is worse in front of an inspector than a paper log.",
+  "would_change_my_mind": "A freezer failing overnight and us losing stock, or an inspector telling me the Ministry now prefers or accepts digital logs over paper, plus seeing exactly how the escalation works when nobody answers.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P054",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "The paper sheet works. We've passed every inspection with it and my team knows how to fill it in. Getting purchasing, engineering and IT to approve wireless kit on the hotel network for something that already works isn't a fight I'll pick this month.",
+  "objection": "Will a Ministry inspector actually accept an app printout instead of the signed sheet? If they still want the signature, I'm paying for sensors and still doing the paper, so I've doubled the work. And with my turnover, whoever gets the WhatsApp alerts at 3am will probably have left by next month.",
+  "would_change_my_mind": "Written confirmation from MoPH that the natour log replaces the signed temperature sheet, plus another Doha hotel group using it that passed an inspection with it.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 700,
+  "price_too_expensive": 1200
+}

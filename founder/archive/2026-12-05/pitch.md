@@ -1,0 +1,6 @@
+natour Inspector-Ready Kitchen: temperature monitoring by a Doha team (natour.tech).
+Wireless sensors in every fridge, freezer and cold room and one base station on your Wi-Fi, installed free by our Doha technician. If a unit goes out of range you get a WhatsApp alert in English or Arabic; if nobody acts, it moves to the next person on your list.
+Every month you get a signed temperature log laid out like the Ministry's chiller and freezer record sheets, ready to show an inspector. Before you sign, a free site survey quotes your whole kitchen.
+QAR 569 per month per kitchen: 1 base station + 15 sensors, extra sensors QAR 25 each. No contract, cancel any month. A formal quotation, company documents and a one-page IT sheet are sent within 24 hours of asking.
+Our promise: if a food-safety inspector refuses the natour log as your temperature record, we refund every month you have paid. If a sensor fails, we replace it the same working day (next morning if reported after 2pm), or that month is free.
+Founding Kitchens (owner-run kitchens): the first 20 kitchens signed by 31 March 2027 get their first month free and their price locked for 24 months, in return for agreeing to take a reference call from another kitchen.

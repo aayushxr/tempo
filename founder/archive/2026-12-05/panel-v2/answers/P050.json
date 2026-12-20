@@ -1,0 +1,13 @@
+{
+  "id": "P050",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I've passed every inspection with it, so paying QAR 399 a month to replace something that works and costs me nothing isn't a priority. I'm also not putting my one kitchen on a company I've never heard of.",
+  "objection": "A small new local company: will you still be here in a year, and who fixes my log problem if you disappear mid-inspection cycle?",
+  "would_change_my_mind": "An inspector or the Ministry telling me the paper sheets won't be accepted anymore, or losing a cold room full of stock overnight because nobody noticed.",
+  "price_too_cheap": 75,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

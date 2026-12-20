@@ -1,0 +1,13 @@
+{
+  "id": "P084",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is nothing for a central kitchen our size, but I can't put an unknown vendor in front of client auditors without a trade licence, references from kitchens like ours and proof the logs hold up. I'd book the demo, but nothing gets signed this month. It has to go through a quotation and the procurement form first.",
+  "objection": "My staff will mute the WhatsApp alerts after the first week. I also need to know these small sensors and one base station can actually cover large walk-in cold rooms, and that the log is something our client auditors accept, not just the Ministry.",
+  "would_change_my_mind": "Two or three references from Doha central kitchens or caterers that have used it through an audit, plus a free pilot on one cold room so I can show my manager real data before the procurement form.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1600
+}

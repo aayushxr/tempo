@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "The price is nothing for a hotel our size and I'd happily book the demo, but nothing gets signed in a month here: I need a quotation, a procurement form, a trade licence and references, and IT has to approve a base station on our network. A small new vendor goes through that chain slowly, so realistically it's a pilot in the main kitchen in two or three months, not this one.",
+  "objection": "My staff will ignore the WhatsApp alerts after the first week, and when the alert escalates to me at 2am I'm the one who has to act on it. I also don't know who natour are: no references from other hotels, and I need to know the sensors are calibrated so the inspector accepts the log.",
+  "would_change_my_mind": "A reference from another Doha hotel whose MoPH inspector accepted the natour log, plus a full vendor pack (trade licence, quotation, calibration certificates, IT data sheet) handed over at the demo so I can push it through procurement straight away.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 800,
+  "price_too_expensive": 1500
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P022",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Our paper sheets get filled twice a day and we pass inspections with them, so I have no problem to fix. Adding a base station to the hotel network also means purchasing, engineering and IT all get a say, and I won't start that fight for something that already works.",
+  "objection": "Who gets woken up at 2 a.m., and what if nobody answers? If the escalation ends with nobody picking up, I have spent money and still lost the stock, and now there's a digital record showing the alert was ignored.",
+  "would_change_my_mind": "The Ministry starting to ask for continuous digital logs, or losing a walk-in full of stock overnight. Either of those, plus a reference from another Doha hotel that IT already signed off on.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 700,
+  "price_too_expensive": 1200
+}

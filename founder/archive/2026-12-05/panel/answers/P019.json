@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Summer is when my fridges struggle and paper temperature logs are the first thing I'd like to get rid of, so with no commitment I'd put it in our worst-performing branch as a trial. QAR 399 is small enough that I can get the owner to sign off on one site without a fight.",
+  "objection": "Who actually shows up when a sensor dies or the base station drops in August? If there isn't a local technician who can replace hardware in Doha within a day, I'm left with gaps in my log right when the inspector walks in.",
+  "would_change_my_mind": "A written guarantee of on-site sensor replacement in Doha within 24 hours, plus a reference from another restaurant group here that has run it through a full summer, would get me to roll it out across all branches instead of one.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 850
+}

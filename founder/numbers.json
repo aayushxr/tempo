@@ -1,0 +1,54 @@
+{
+  "business": "natour: temperature monitoring per kitchen (website package: 1 base station + 15 sensors, QAR 399 a month)",
+  "unit": "kitchen-month",
+  "price": 399,
+  "variable": [
+    {
+      "label": "Hardware kit (1 base station @ $35 + 15 sensors @ $5.50, shipping, 5% customs and clearing) = QAR 449, natour keeps it, spread over 24 months",
+      "cost": 18.7
+    },
+    {
+      "label": "Batteries: replaced free when low, about once a year, ~QAR 3 per cell (estimate)",
+      "cost": 3.75
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Marketing: $1,000 a month (partnership proposal, 18 Dec 2026)",
+      "cost": 3640
+    },
+    {
+      "label": "Cloud hosting",
+      "cost": 300
+    },
+    {
+      "label": "Phone line",
+      "cost": 150
+    },
+    {
+      "label": "Salaries: none, partners are paid only through dividends",
+      "cost": 0
+    }
+  ],
+  "startup": [
+    {
+      "label": "First hardware order: 30 base stations + 350 sensors, incl. 5% import tax",
+      "cost": 11400
+    },
+    {
+      "label": "Clearing agent, first shipment",
+      "cost": 400
+    },
+    {
+      "label": "Company set-up with MOCI",
+      "cost": 3000
+    },
+    {
+      "label": "Reserve for ad hoc expenses",
+      "cost": 5250
+    }
+  ],
+  "days_per_month": 1,
+  "plan_per_day": 53,
+  "ramp_per_day": [0, 3, 8, 13, 18, 23, 28, 33, 38, 43, 48, 53]
+}

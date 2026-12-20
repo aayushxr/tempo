@@ -1,0 +1,13 @@
+{
+  "id": "P100",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "I want this; I've lost a cold room overnight and I know what that costs. But the base station sits on our Wi-Fi, which is weak in the kitchen and owned by an IT team that blocks new devices, so this month I'd ask for the survey and the IT sheet, not sign.",
+  "objection": "Kitchen Wi-Fi is bad and IT won't put an unknown device on the network. If the base station drops off, the alerts and the signed log I'm relying on just stop, and I find out when the inspector does.",
+  "would_change_my_mind": "A base station with its own SIM or 4G connection so it never touches our network, or IT approving the one-page sheet within the week.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 650,
+  "price_too_expensive": 1000
+}

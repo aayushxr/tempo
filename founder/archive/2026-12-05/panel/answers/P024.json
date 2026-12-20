@@ -1,0 +1,13 @@
+{
+  "id": "P024",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "I already run everything else from my phone, and I hate the paper temperature sheets the staff fill in badly. At 399 a month with no contract I can try it on my one kitchen and walk away if it's rubbish.",
+  "objection": "You're a small new local company. If you vanish in a year I'm left with dead sensors and a gap in my logs right when an inspector shows up, so I need to know the data is mine and I can export it.",
+  "would_change_my_mind": "If the demo showed the WhatsApp alerts were flaky or the monthly log wasn't something an MoPH inspector actually accepts, I'd stay on paper.",
+  "price_too_cheap": 99,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

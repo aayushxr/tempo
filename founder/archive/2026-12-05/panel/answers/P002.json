@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We pass every Ministry inspection and client audit with the paper sheet twice a day, so I don't need to fix this. And with the staff turnover I have, a WhatsApp alert going to someone who left last month doesn't help me.",
+  "objection": "My staff will ignore the alerts after the first week, and then I'm paying for a system nobody watches. I also don't know if the Ministry inspector or my auditing clients will accept this log in place of the sheet they already know.",
+  "would_change_my_mind": "Seeing it running in another central kitchen in Doha, with a Ministry inspector and a client auditor accepting its log in place of the paper sheet, plus a free trial on one of our big cold rooms.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 900
+}

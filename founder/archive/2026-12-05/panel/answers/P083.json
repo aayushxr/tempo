@@ -1,0 +1,13 @@
+{
+  "id": "P083",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and we pass inspections with it, so I don't have a problem that needs QAR 399 a kitchen every month. Summer is tough on the fridges, but my chefs already check them, and I'd have to talk the owner into a new monthly cost when nothing is broken.",
+  "objection": "Who comes out when a sensor dies in August? I've watched foreign vendors sell the kit and then disappear, and then I'm stuck with dead sensors and a log full of gaps right when the inspector shows up.",
+  "would_change_my_mind": "A free pilot in one branch over the summer, plus a named local technician who can be on site the same day, and written confirmation that the Ministry accepts the digital log in place of the paper sheet.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 350,
+  "price_too_expensive": 500
+}

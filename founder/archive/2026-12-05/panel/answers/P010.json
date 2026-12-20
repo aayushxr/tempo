@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My main kitchen alone has more than 30 fridges, freezers and hot-holds, so it isn't 399. It's closer to 800 a month for one kitchen, and I can't take that to purchasing on a new line item this month. I'd book the demo because the rating stickers have me worried, but signing anything has to go through purchasing, engineering and IT first, and that won't happen in four weeks.",
+  "objection": "With all our outlets the real monthly bill runs into thousands of riyals, and I already have staff writing temperatures on paper logs. Why pay a subscription for something my team does with a clipboard? Engineering will also ask whether these sensors clash with our BMS, and IT will ask about the base station on our network.",
+  "would_change_my_mind": "A flat price per kitchen that covers all its units, or a 30-day free pilot in one outlet so I can show purchasing the logs and an inspector's reaction before we pay anything.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 500,
+  "price_too_expensive": 900
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P060",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I don't pick food-safety kit off a website, my HACCP consultant tells me what records I need and my fridge guy tells me what equipment to put in. Until one of them says this is what the inspector wants, I'm not booking a demo.",
+  "objection": "I have more units than 15 sensors cover, so 399 isn't the real price, it's 399 plus 25 for every extra one, every month, forever. And I don't know whether the Ministry inspector accepts this log or still wants the paper sheet.",
+  "would_change_my_mind": "My HACCP consultant or refrigeration contractor recommending it and confirming the Ministry accepts the log in place of manual sheets.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 500,
+  "price_too_expensive": 750
+}

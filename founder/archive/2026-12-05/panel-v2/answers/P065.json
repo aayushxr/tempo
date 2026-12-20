@@ -1,0 +1,13 @@
+{
+  "id": "P065",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Our paper logs pass every inspection and our HACCP consultant has never told us we need sensors, so I can't take a monthly cost per outlet to the owner on my own say-so. No contract and the refund promise make it low-risk, but low-risk isn't the same as needed.",
+  "objection": "The paper log already passes the inspector. Across our branches this becomes thousands of riyals a month, and I'd be the one explaining to finance why we pay for something nobody required.",
+  "would_change_my_mind": "Our HACCP consultant or the Ministry telling us digital monitoring is expected, or a fridge failure that costs us stock and shows the paper log didn't catch it in time.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 400,
+  "price_too_expensive": 650
+}

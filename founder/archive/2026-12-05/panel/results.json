@@ -1,0 +1,246 @@
+{
+ "business": "Natour (natour.tech): wireless temperature monitoring for commercial kitchens in Qatar",
+ "seed": 245897,
+ "dealt": 100,
+ "answered": 100,
+ "skipped": [],
+ "buys": 30,
+ "passes": 70,
+ "buy_rate": 0.3,
+ "by_segment": [
+  [
+   "QA or operations manager at a central kitchen or catering company (high volume, large cold rooms, audited by clients)",
+   20,
+   0.45
+  ],
+  [
+   "Operations or QA/HSE manager at a multi-branch restaurant group (3 to 30 outlets; the owner or finance signs off)",
+   25,
+   0.4
+  ],
+  [
+   "Owner-operator of a single restaurant or cafe (you sign the cheques yourself)",
+   40,
+   0.275
+  ],
+  [
+   "Executive chef or hygiene manager at a hotel (several outlets; purchasing, engineering and IT must approve)",
+   15,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Burned before",
+   12,
+   0.9166666666666666
+  ],
+  [
+   "Tech-forward",
+   12,
+   0.9166666666666666
+  ],
+  [
+   "Price-squeezed",
+   18,
+   0.4444444444444444
+  ],
+  [
+   "Paper log is fine",
+   22,
+   0.0
+  ],
+  [
+   "Approval chain",
+   14,
+   0.0
+  ],
+  [
+   "Consultant decides",
+   12,
+   0.0
+  ],
+  [
+   "Already has a system",
+   10,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "under $238,000",
+   33,
+   0.36363636363636365
+  ],
+  [
+   "$238,000 to $335,000",
+   33,
+   0.30303030303030304
+  ],
+  [
+   "$335,000 and up",
+   34,
+   0.23529411764705882
+  ]
+ ],
+ "why_not": [
+  [
+   "habit",
+   37,
+   [
+    "My team fills the Ministry sheet twice a day and we pass inspections and client audits that way, so I don't see a reason to change it in an ordinary month. With our cold rooms, freezers and hot-holds I'd need far more than 15 sensors, which puts this at roughly a thousand riyals a month for something I already do on paper.",
+    "We pass every Ministry inspection and client audit with the paper sheet twice a day, so I don't need to fix this. And with the staff turnover I have, a WhatsApp alert going to someone who left last month doesn't help me."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "trust",
+   25,
+   [
+    "The log for the inspector is useful and 399 a month isn't the issue, but I don't buy anything without a quotation, a trade licence and references, and I've never heard of natour. I'll take the demo call, but nothing gets signed this month.",
+    "I've never heard of natour and I've been burned by vendors who vanish after the sale. My fridge guy comes next day when called and the inspector has been fine with my paper log, so 399 a month for something I'm not sure will be supported isn't going on my bills yet."
+   ],
+   [
+    "P006",
+    "P013"
+   ]
+  ],
+  [
+   "price",
+   5,
+   [
+    "My main kitchen alone has more than 30 fridges, freezers and hot-holds, so it isn't 399. It's closer to 800 a month for one kitchen, and I can't take that to purchasing on a new line item this month. I'd book the demo because the rating stickers have me worried, but signing anything has to go through purchasing, engineering and IT first, and that won't happen in four weeks.",
+    "Our bigger kitchens have more than 15 fridges, freezers and hot-holds, so it's really QAR 500+ per site, and across a dozen outlets that's a new monthly line the owner will cut on sight. My team already fills in paper temperature logs, and I can't justify paying monthly per kitchen just to replace a clipboard."
+   ],
+   [
+    "P010",
+    "P016"
+   ]
+  ],
+  [
+   "convenience",
+   2,
+   [
+    "I've lost a cold room overnight so I get the value, but nothing here tells me how the base station connects, and IT will not let a new box onto our network while the kitchen Wi-Fi barely works. I'd book the demo to ask, but I'm not signing a site up this month on what's written.",
+    "I can't sign this myself. Purchasing, engineering and IT all have to approve it, and IT will block any new box on the hotel network, so nothing goes live this month whatever the price. Across several outlets, QAR 399 a kitchen adds up fast against budgets that are already squeezed."
+   ],
+   [
+    "P047",
+    "P062"
+   ]
+  ],
+  [
+   "timing",
+   1,
+   [
+    "The price is nothing for a hotel our size and I'd happily book the demo, but nothing gets signed in a month here: I need a quotation, a procurement form, a trade licence and references, and IT has to approve a base station on our network. A small new vendor goes through that chain slowly, so realistically it's a pilot in the main kitchen in two or three months, not this one."
+   ],
+   [
+    "P011"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "need",
+   26,
+   [
+    "I've lost a cold room of stock overnight once and that cost me more than years of this would. No contract and no setup fee means I can try it on my one kitchen and walk away if it doesn't do the job.",
+    "I've already lost a cold room of stock overnight and summer is when my fridges struggle, so QAR 399 a month is cheap next to one bad night or another write-up. No commitment means I can try it on my one kitchen and walk away if it doesn't work."
+   ],
+   [
+    "P003",
+    "P004"
+   ]
+  ],
+  [
+   "convenience",
+   4,
+   [
+    "I already run everything else from my phone, and I hate the paper temperature sheets the staff fill in badly. At 399 a month with no contract I can try it on my one kitchen and walk away if it's rubbish.",
+    "I already run everything else from my phone, and filling paper temperature sheets is exactly the paperwork I want gone. No commitment and no setup fee means I can try it on my one kitchen and cancel if it's useless."
+   ],
+   [
+    "P024",
+    "P034"
+   ]
+  ]
+ ],
+ "flip": [
+  "A client auditor or the Ministry asking for continuous logging, or losing a cold room's stock during a summer night when nobody was there to read the thermometer.",
+  "Seeing it running in another central kitchen in Doha, with a Ministry inspector and a client auditor accepting its log in place of the paper sheet, plus a free trial on one of our big cold rooms.",
+  "Losing a freezer full of stock overnight, or the Ministry starting to ask for digital logs. Then I'd call them, but I'd want the first month free to see it works.",
+  "A formal quotation with their trade licence, plus two or three Doha kitchens I can call that have shown natour logs to a Ministry inspector with no problems.",
+  "My HACCP consultant telling me this is what the Ministry wants to see and that the monthly log replaces the paper sheets my staff keep forgetting, ideally with the extra sensors I need included in one flat price.",
+  "A flat price per kitchen that covers all its units, or a 30-day free pilot in one outlet so I can show purchasing the logs and an inspector's reaction before we pay anything.",
+  "A reference from another Doha hotel whose MoPH inspector accepted the natour log, plus a full vendor pack (trade licence, quotation, calibration certificates, IT data sheet) handed over at the demo so I can push it through procurement straight away.",
+  "My HACCP consultant telling me the monthly log is what the Ministry inspectors want to see and recommending it, plus a free month so I can see whether my team actually responds to the alerts.",
+  "Another restaurant owner in Doha I know telling me they've used it for months and natour sent someone the same day when a sensor failed, plus seeing an MoPH inspector actually accept their monthly log.",
+  "An inspector failing us on a temperature log, or the Ministry saying it wants digital logs, or a freezer failing overnight and costing us stock. Then I'd trial it free in one branch.",
+  "A local Qatari trade licence plus two or three Doha restaurants I can phone who say the sensors get swapped the same day when one fails.",
+  "A free first month on one pilot site plus a group price around QAR 250 per kitchen with the sensors we actually need included, so I can bring the owner proof it passed an inspection before he pays for the rest.",
+  "A named local technician with a written replacement time for dead sensors, plus two or three Doha central kitchens I can call who have used it through a real Ministry inspection, and a free one-month pilot on my cold rooms.",
+  "An inspector or one of our big catering clients saying a continuous digital log is required or preferred, or a spoiled cold-room load that paper didn't catch overnight.",
+  "References from two or three other high-volume kitchens or caterers in Qatar, plus a free one-month pilot in one of my cold rooms, with a formal quotation and trade licence I can attach to the procurement form.",
+  "If the inspector started demanding digital logs or fined me over paper records, or if the price covered all my units for around QAR 250 a month.",
+  "The Ministry starting to ask for continuous digital logs, or losing a walk-in full of stock overnight. Either of those, plus a reference from another Doha hotel that IT already signed off on.",
+  "The Ministry requiring continuous digital temperature records, or an inspector writing us up for a gap in the paper log.",
+  "Losing a full fridge of stock overnight, or the Ministry telling me paper logs are no longer accepted and I need digital records.",
+  "A free pilot in one outlet run alongside our current system through a June-to-September summer, with IT security answers in writing and a reference from another Doha hotel group whose MoPH inspection logs came from natour without any trouble.",
+  "A base station with its own SIM that needs nothing from my network, plus a free first summer month so I can see if it actually catches a fridge going warm before I lose stock.",
+  "My HACCP consultant or refrigeration contractor recommending it, plus a phone-call fallback when nobody acknowledges the WhatsApp alert, and a sample log that an auditor has already accepted.",
+  "If our current contract was ending, or they showed me it works alongside the BMS with calibration certificates and audit-ready reports that a big catering client has already accepted, I'd try it on one site.",
+  "Two or three Doha restaurants I can call as references, plus a formal quotation and trade licence I can put straight into the procurement form, ideally with the first month free so sign-off is easy.",
+  "Our current system failing an MOPH inspection or losing us stock, plus a free pilot in one outlet with pricing for all our units and an IT security pack ready for my engineering and IT teams.",
+  "References from two or three central kitchens or caterers in Qatar already using it, plus a free trial on one cold room so I can show my manager the alerts and escalation actually get acted on.",
+  "A formal quotation with my real sensor count and the total monthly figure, plus their trade licence and two or three Doha restaurants already using it that I can phone.",
+  "If my current system failed an inspection or I lost a fridge of stock, and natour would cover the cost of getting out of my existing contract with all my units included at around 399.",
+  "A base station that runs on its own SIM and never touches our network, plus a formal quotation, trade licence and two Doha hotel references I can forward to purchasing.",
+  "My HACCP consultant or refrigeration contractor recommending it, ideally saying a Ministry inspector accepts these logs, and it catching a fridge struggling in July before I lose stock.",
+  "If the Ministry started asking for digital temperature records in a format my current system can't give, or the new rating sticker depended on it, and natour covered the switch so I'm not paying twice.",
+  "A free one-branch trial running next to our current system for a month, plus a written support SLA with a local technician on site within a set number of hours and named Doha groups I can call as references.",
+  "My HACCP consultant or refrigeration contractor telling me the Ministry now expects continuous digital logs, or that sensors would have saved stock the last time a fridge failed overnight.",
+  "A base station with its own SIM or 4G backhaul that never touches our network, plus proof the sensors reach through walk-in cold room walls.",
+  "An inspector or the new rating scheme saying digital logs get a better grade, or proof the alert escalates to a phone call that actually wakes someone up.",
+  "If the Ministry started requiring or clearly preferring automatic digital logs, or if I lost a fridge full of stock overnight because nobody noticed until morning.",
+  "A pilot in one branch run side by side with our current system for three months, plus references from other restaurant groups in Doha and proof the logs are accepted by MoPH inspectors.",
+  "References from two hotels in Doha I can call, plus a local trade licence and a written replacement time for dead sensors, so I could run a free pilot in one outlet over the summer before procurement signs.",
+  "A first month free plus a smaller starter pack around QAR 199 for the few units I actually have, and proof that an MOPH inspector accepted these logs in another Doha kitchen.",
+  "Written confirmation from MoPH that the natour log replaces the signed temperature sheet, plus another Doha hotel group using it that passed an inspection with it.",
+  "My HACCP consultant or refrigeration contractor recommending it, plus proof of a local team in Doha that replaces dead sensors on site within a day.",
+  "A free one-month pilot at one branch that shows it caught a real failure, plus a group price well under QAR 250 per kitchen once we roll it out to all sites.",
+  "The Ministry starting to require or clearly favour continuous digital logs, or losing a cold room of stock overnight that a WhatsApp alert would have saved.",
+  "My HACCP consultant or refrigeration contractor recommending it and confirming the Ministry accepts the log in place of manual sheets.",
+  "A free pilot in one branch running alongside our current system for two to three months, plus references from another restaurant group in Doha that has used it for over a year.",
+  "A base station with its own SIM that never touches the hotel network, plus a free one-month trial in one outlet over the summer, so I can show purchasing and engineering real logs before anyone signs.",
+  "If the Ministry started requiring continuous digital logs, or if I lost a full fridge of stock overnight and the numbers showed it would have paid for itself.",
+  "Our HACCP consultant or refrigeration contractor telling me it is accepted by MoPH inspectors, ideally with another Doha hotel already using it, plus a document I can hand to IT about the network and data.",
+  "My HACCP consultant or refrigeration contractor recommending it, or proof that MoPH accepts these digital logs, plus a free pilot at one branch where it catches a real fridge failure before we lose stock.",
+  "My HACCP consultant or refrigeration contractor recommending it, plus proof that Ministry inspectors have already accepted their logs at kitchens I know.",
+  "Our HACCP consultant or refrigeration contractor recommending it, ideally with proof that other Doha kitchens have passed inspections using these logs, then I'd pilot one site before summer.",
+  "If my current system failed me, like a lost freezer load or a bad inspection, or if they offered to run it free alongside my system for a month so I can see it catch something mine misses.",
+  "An inspector telling me the Ministry wants digital logs, or a fridge failing overnight and costing me a full load of stock.",
+  "A local company with a Qatar CR and trade licence, a written quotation I can file, and references from two Doha restaurants that passed an MOPH inspection using it, plus a written promise to replace a dead sensor on site within 24 to 48 hours.",
+  "My HACCP consultant or refrigeration contractor recommending it, plus a local Doha team that swaps a dead sensor within a day, written into the agreement.",
+  "A reference from another Doha hotel group that has used it through an MOPH inspection, plus a local trade licence and a technician who can be on site the same day.",
+  "A free pilot in one outlet for a month or two that catches a real fridge failure before we lose stock, plus the inspector or our group's hygiene audit saying they prefer digital logs.",
+  "A free 30-day pilot in one outlet, plus two other Doha hotels I can call as references, and a written same-day sensor replacement promise from a team based in Qatar.",
+  "An inspector telling me the paper log won't be accepted anymore, or a fridge failing overnight and costing me a full load of stock.",
+  "A free pilot in one branch over the summer, plus a named local technician who can be on site the same day, and written confirmation that the Ministry accepts the digital log in place of the paper sheet.",
+  "Two or three references from Doha central kitchens or caterers that have used it through an audit, plus a free pilot on one cold room so I can show my manager real data before the procurement form.",
+  "A free one-outlet pilot through the summer with references from other Doha hotels, plus a security and data sheet IT can approve, so I'm not personally on the hook if they disappear.",
+  "Two or three references from restaurant groups in Qatar that have run it through a summer, plus a free pilot at one branch with a proper quotation and trade licence I can attach to the procurement form.",
+  "A free 30-day pilot in one of our kitchens, plus a couple of Doha restaurant groups I can actually call who've used it through a real MOPH inspection.",
+  "A paid pilot at one site with a formal quotation, their trade licence, and two references from Doha central kitchens or caterers I can call, plus a sample monthly log that a client auditor or inspector has already accepted.",
+  "If the new food-safety rating started marking down paper logs or an inspector told us digital monitoring is expected, or we lost a cold room of stock overnight; then I'd pilot one branch since there's no commitment.",
+  "A written statement or circular from the Ministry of Public Health saying they accept this log in place of the signed sheet, or losing a fridge full of stock overnight because nobody noticed.",
+  "A freezer failing overnight and us losing stock, or an inspector telling me the Ministry now prefers or accepts digital logs over paper, plus seeing exactly how the escalation works when nobody answers.",
+  "Written confirmation, or a fellow restaurant owner telling me, that MoPH inspectors accepted the natour monthly log in place of the signed sheets, plus them handling the switch off my current system for me.",
+  "The Ministry starting to require continuous digital temperature records, or losing a cold room full of stock overnight because nobody noticed until morning."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 100
+}

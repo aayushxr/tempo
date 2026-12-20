@@ -1,0 +1,13 @@
+{
+  "id": "P062",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "I can't sign this myself. Purchasing, engineering and IT all have to approve it, and IT will block any new box on the hotel network, so nothing goes live this month whatever the price. Across several outlets, QAR 399 a kitchen adds up fast against budgets that are already squeezed.",
+  "objection": "Our kitchen Wi-Fi is bad and IT won't let a new device onto the network. If the base station needs our network, it's dead before the demo, and the ad doesn't say whether it does.",
+  "would_change_my_mind": "A base station with its own SIM that never touches the hotel network, plus a free one-month trial in one outlet over the summer, so I can show purchasing and engineering real logs before anyone signs.",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

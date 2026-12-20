@@ -1,0 +1,13 @@
+{
+  "id": "P061",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "We already have sensors and the BMS alarms across our outlets, and they work well enough for the inspectors. I'm not going to unwind a contract and retrain branch staff for a startup I've never heard of just to save a bit per month.",
+  "objection": "A small new local company: will you still be here in a year, and if you vanish, where do my temperature logs go when the Ministry inspector asks for them?",
+  "would_change_my_mind": "A free pilot in one branch running alongside our current system for two to three months, plus references from another restaurant group in Doha that has used it for over a year.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P095",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We pass inspections with the Ministry paper sheet filled twice a day, and I'd have to convince finance to pay 399 a month per kitchen to fix something that isn't broken. The refund promise is nice, but the inspector has never complained about our paper.",
+  "objection": "Who gets the 2 a.m. WhatsApp? My night staff turn over every few months, half won't read English or Arabic alerts properly, and if the escalation list is out of date the alert just goes nowhere while I still carry the blame.",
+  "would_change_my_mind": "An inspector actually flagging one of our paper logs, or a fridge failure overnight that costs us stock. Short of that, a free trial in one branch where you keep the escalation list current yourselves and call a manager if nobody answers WhatsApp.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 350,
+  "price_too_expensive": 500
+}

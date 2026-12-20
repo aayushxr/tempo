@@ -1,0 +1,13 @@
+{
+  "id": "P049",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I've passed every inspection that way, so I don't have a problem that needs QAR 399 a month to fix. If the new rating stickers start costing me points for paper logs I'll look again.",
+  "objection": "Who actually gets the 2 a.m. WhatsApp? In a one-site place that's me, and if I'm asleep and my manager ignores it, the fish is still spoiled. I'd be paying for alerts nobody acts on.",
+  "would_change_my_mind": "An inspector or the new rating scheme saying digital logs get a better grade, or proof the alert escalates to a phone call that actually wakes someone up.",
+  "price_too_cheap": 75,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

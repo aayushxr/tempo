@@ -1,0 +1,13 @@
+{
+  "id": "P030",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "Paper chiller logs are exactly the kind of paperwork I want gone, and with no contract and the first month free I can put it in one branch without a big fight with finance. One kitchen as a pilot, not the group, until I see how they behave after the install.",
+  "objection": "A team I've never heard of saying 'we replace sensors same day' is easy on a website. If they go quiet in month four I'm left with dead sensors, a gap in my log and an inspector asking where the records are. I also need to see that inspectors actually accept their log before I drop the paper sheets.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 650,
+  "price_too_expensive": 1000
+}

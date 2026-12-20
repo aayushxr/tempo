@@ -1,0 +1,13 @@
+{
+  "id": "P093",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Our staff fill the Ministry sheet twice a day and we pass inspections with it, so I can't walk into the owner's office asking for a monthly fee per branch to fix something that isn't broken. Across our outlets that's a real line on the P&L, and with more than 15 units in our bigger kitchens it's above 399 anyway.",
+  "objection": "The paper log already satisfies the inspector, and 15 sensors doesn't cover a full kitchen, so the real cost per branch is more like 500-600 a month times every outlet, for a problem I don't feel today.",
+  "would_change_my_mind": "If the new food-safety rating started marking down paper logs or an inspector told us digital monitoring is expected, or we lost a cold room of stock overnight; then I'd pilot one branch since there's no commitment.",
+  "price_too_cheap": 75,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 500
+}

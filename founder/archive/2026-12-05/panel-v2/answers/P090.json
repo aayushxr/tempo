@@ -1,0 +1,13 @@
+{
+  "id": "P090",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is not the problem and I like that the quotation and company documents come fast, but our procurement needs references, and you are asking me to be the reference. I would book the free site survey and take the quote, but I would not get a new vendor with no client list through sign-off in a month.",
+  "objection": "My staff will ignore the alerts after the first week, and my clients' auditors care whether someone acted, not that a WhatsApp went to the next person on a list. A cold room with dozens of opened-door spikes a day will flood the groups, and then nobody reads them.",
+  "would_change_my_mind": "A reference from another central kitchen or catering company in Doha that has run it for a few months through a client audit, plus a trial on one cold room showing the alerts do not turn into noise.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1500
+}

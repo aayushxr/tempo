@@ -1,0 +1,13 @@
+{
+  "id": "P060",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I don't buy food-safety kit off an ad; my HACCP consultant and my fridge contractor tell me what I need, and neither has mentioned this. Add the extra sensors past 15 and it's more than 399 for one place that already passes inspection with paper sheets.",
+  "objection": "The 399 isn't the real price once every unit has a sensor, and I don't know if the inspector or my consultant will accept this log instead of what we already do.",
+  "would_change_my_mind": "My HACCP consultant telling me to put it in, with a survey quote that shows the full monthly cost for my kitchen.",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 399,
+  "price_too_expensive": 600
+}

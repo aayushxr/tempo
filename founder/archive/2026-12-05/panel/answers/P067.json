@@ -1,0 +1,13 @@
+{
+  "id": "P067",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is fine for a group like ours, but I don't change our food-safety records because an ad says so. Our HACCP consultant has to tell me the Ministry inspector accepts these logs instead of the signed sheets, and the owner won't approve anything until he does.",
+  "objection": "Will the MoPH inspector actually accept an app-generated log in place of the signed paper sheets, or do my staff end up doing both and I pay for nothing?",
+  "would_change_my_mind": "Our HACCP consultant or refrigeration contractor recommending it, ideally with proof that other Doha kitchens have passed inspections using these logs, then I'd pilot one site before summer.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 650,
+  "price_too_expensive": 1000
+}

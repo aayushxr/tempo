@@ -1,0 +1,13 @@
+{
+  "id": "P092",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Paper temperature logs are where we get caught out with MoPH inspectors, and with no commitment and free installation I can pilot one branch without a fight with finance. If it doesn't earn its keep in a couple of months I cancel it, like everything else.",
+  "objection": "My staff will ignore the WhatsApp alerts after the first week, and if the escalation just ends up pinging me at 2am for every door left open, I'll be the one muting it. Then at 399 times every branch, the owner will ask why we're paying for something nobody reacts to.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 449,
+  "price_too_expensive": 650
+}

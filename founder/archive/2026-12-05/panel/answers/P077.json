@@ -1,0 +1,13 @@
+{
+  "id": "P077",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is nothing for a hotel, but I don't know who natour is, and I can't put an unknown vendor's hardware on IT's network without a trade licence, references and a quotation going through procurement. I might book the demo, but nothing gets signed this month.",
+  "objection": "Who comes to the kitchen when a sensor dies at 2am before an inspection? I've seen foreign vendors sell the kit and disappear. I need a local team in Doha, not a support email.",
+  "would_change_my_mind": "A reference from another Doha hotel group that has used it through an MOPH inspection, plus a local trade licence and a technician who can be on site the same day.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1500
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P096",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I already have sensors and the building BMS alarms on my fridges, and the inspector has never failed me on them. Ripping that out and retraining staff who leave every few months is effort I don't need for one kitchen.",
+  "objection": "Will the Ministry inspector actually accept an app log instead of the signed paper sheet my staff fill in? If not, I'm paying 399 a month and still doing the sheets.",
+  "would_change_my_mind": "Written confirmation, or a fellow restaurant owner telling me, that MoPH inspectors accepted the natour monthly log in place of the signed sheets, plus them handling the switch off my current system for me.",
+  "price_too_cheap": 80,
+  "price_cheap": 200,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

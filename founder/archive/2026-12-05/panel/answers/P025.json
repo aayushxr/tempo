@@ -1,0 +1,13 @@
+{
+  "id": "P025",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "One cold room failing on an August night costs me far more than QAR 399, and my clients audit my logs, so an automatic monthly record is worth it. With no commitment and free install I'll put it on our main site through the summer and cancel if it doesn't earn its keep.",
+  "objection": "The alert chain ends with my list of people. If my night supervisor and I both sleep through WhatsApp at 2 a.m., nobody's there, and does '24/7 support' mean a human actually calls someone? Also, will my clients' auditors accept these logs without calibration certificates for the sensors?",
+  "would_change_my_mind": "",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

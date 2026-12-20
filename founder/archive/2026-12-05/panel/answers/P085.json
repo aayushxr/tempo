@@ -1,0 +1,13 @@
+{
+  "id": "P085",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I like the idea and QAR 399 is nothing against my budget, but I can't put a brand-new local company's sensors on a hotel network without purchasing, engineering and IT signing off, and that won't happen in a month. I'd book the demo and maybe push for a trial in one outlet, but not a signed kitchen yet.",
+  "objection": "A small new company I've never heard of: will they still be here in a year to support it, and will my IT team accept their base station and data handling on the hotel network?",
+  "would_change_my_mind": "A free one-outlet pilot through the summer with references from other Doha hotels, plus a security and data sheet IT can approve, so I'm not personally on the hook if they disappear.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 800,
+  "price_too_expensive": 1500
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P043",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I already have sensors with alarms in my place and the paper log passes the inspector. I'm not unwinding a contract and paying QAR 399 a month on top for the same job.",
+  "objection": "It does what my current setup already does. Switching means hassle, a second bill while I get out of the old contract, and a new company I've never heard of looking after my fridges.",
+  "would_change_my_mind": "If the Ministry started asking for digital temperature records in a format my current system can't give, or the new rating sticker depended on it, and natour covered the switch so I'm not paying twice.",
+  "price_too_cheap": 80,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

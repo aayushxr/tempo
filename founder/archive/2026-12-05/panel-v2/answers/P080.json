@@ -1,0 +1,13 @@
+{
+  "id": "P080",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The offer reads well, but natour is a brand-new name and I cannot put an unknown company's sensors on hotel Wi-Fi without engineering and IT signing off, and that does not happen in a month. I'd take the free site survey and the IT sheet, but I'm not signing anything until I've seen it running in a kitchen I know.",
+  "objection": "Who are these people and will they still be here in two years? 'Same working day replacement' is easy to promise with 20 customers. And at QAR 399 per outlet, across all our outlets it becomes a real monthly line that purchasing will question every quarter.",
+  "would_change_my_mind": "A reference from another Doha hotel kitchen that has run it through an actual municipality inspection, plus a group price for all our outlets on one invoice so purchasing approves it once.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 400,
+  "price_too_expensive": 600
+}

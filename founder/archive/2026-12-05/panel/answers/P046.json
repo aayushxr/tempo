@@ -1,0 +1,13 @@
+{
+  "id": "P046",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Summer is when our fridges struggle and an inspector finding a gap in our logs costs me far more than 399 a month, and with no commitment and no setup fee I can put it in our worst kitchen as a trial without a fight with finance. It's one kitchen only, though. Rolling it out to the group depends on it actually saving my team the manual logging.",
+  "objection": "Who actually comes to the kitchen when a sensor dies or the base station drops in August? '24/7 support' could just be a WhatsApp number to someone abroad. If nobody local swaps hardware the same day, the gap shows up in my inspector log and that's on me.",
+  "would_change_my_mind": "A written promise of a local Doha technician who replaces a failed sensor within 24 hours, plus a group rate under about QAR 300 per kitchen once we go past 5 sites.",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 449,
+  "price_too_expensive": 650
+}

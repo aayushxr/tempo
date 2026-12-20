@@ -1,0 +1,13 @@
+{
+  "id": "P055",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I don't sign up for kitchen equipment off a website. My HACCP consultant and my fridge guy tell me what the inspector needs, and until one of them says natour is the right thing, I'm not booking anything, even with zero commitment.",
+  "objection": "Who fixes it when a sensor dies? Foreign vendors disappear after the sale, and '24/7 support' on a webpage doesn't tell me there's a technician in Doha who will actually come to my kitchen.",
+  "would_change_my_mind": "My HACCP consultant or refrigeration contractor recommending it, plus proof of a local team in Doha that replaces dead sensors on site within a day.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 450,
+  "price_too_expensive": 700
+}

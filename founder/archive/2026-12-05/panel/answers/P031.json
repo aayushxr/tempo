@@ -1,0 +1,13 @@
+{
+  "id": "P031",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd book the demo, but I don't sign anything for our cold rooms until my HACCP consultant or refrigeration contractor says this setup is sound, and that won't happen inside a month. Client auditors look at our records, so an unknown name on a WhatsApp alert isn't enough for me to switch on my own.",
+  "objection": "Who actually gets woken at 2 a.m. when a walk-in cold room drifts, and what happens if the whole escalation list sleeps through WhatsApp? I need proof the alerts work and that the logs hold up to MoPH and client auditors, not just a promise on a website.",
+  "would_change_my_mind": "My HACCP consultant or refrigeration contractor recommending it, plus a phone-call fallback when nobody acknowledges the WhatsApp alert, and a sample log that an auditor has already accepted.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1500
+}

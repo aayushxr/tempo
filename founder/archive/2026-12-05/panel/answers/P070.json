@@ -1,0 +1,13 @@
+{
+  "id": "P070",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Inspectors have been in twice this year and I'm still chasing paper logs across branches, so a ready-made monthly log plus alerts that escalate is worth trying. With no commitment I'd put it in one kitchen, show the owner the numbers, and cancel if nobody uses it.",
+  "objection": "The escalation list only helps if someone picks up. If the alert goes off at 2 a.m. and the whole list sleeps through WhatsApp, I still lose the freezer. I also need to know the MoPH inspector will actually accept their log, not just look at it.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 499,
+  "price_too_expensive": 750
+}

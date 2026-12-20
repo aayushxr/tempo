@@ -1,0 +1,13 @@
+{
+  "id": "P075",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Two inspector visits this year and I'm still chasing paper temperature logs across branches, so WhatsApp alerts plus an inspector-ready log is exactly the paperwork I want gone. No commitment means I can pilot it at our busiest kitchen and take numbers to the owner before rolling out.",
+  "objection": "Our main kitchen has more than 15 fridges, freezers and hot-holds, so with extra sensors at 25 each the real bill is closer to 550-650 a kitchen, and across the group that adds up fast before finance will sign.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

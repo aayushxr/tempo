@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "The twice-a-day Ministry sheet has got us through two inspections this year and our client audits, so I don't have a problem that needs a subscription. With our cold rooms, freezers and hot-holds we're well past 15 units, so for me this is really QAR 700 to 900 a month, not 399.",
+  "objection": "I'd be paying every month for something paper already does for free, and I'm not sure a wireless sensor stays reliable inside big walk-in cold rooms. If WhatsApp alerts go off at 2am, my staff will start ignoring them.",
+  "would_change_my_mind": "An inspector or one of our big catering clients saying a continuous digital log is required or preferred, or a spoiled cold-room load that paper didn't catch overnight.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 500,
+  "price_too_expensive": 800
+}

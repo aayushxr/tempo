@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My team fills the Ministry sheet twice a day and we pass inspections and client audits that way, so I don't see a reason to change it in an ordinary month. With our cold rooms, freezers and hot-holds I'd need far more than 15 sensors, which puts this at roughly a thousand riyals a month for something I already do on paper.",
+  "objection": "The 399 headline isn't my real price. Once I add sensors for every unit in a central kitchen it's closer to QAR 1,000 a month, and I don't know this company or whether the inspector and my clients' auditors will actually prefer their log over our paper sheet.",
+  "would_change_my_mind": "A client auditor or the Ministry asking for continuous logging, or losing a cold room's stock during a summer night when nobody was there to read the thermometer.",
+  "price_too_cheap": 150,
+  "price_cheap": 500,
+  "price_expensive": 1200,
+  "price_too_expensive": 2000
+}

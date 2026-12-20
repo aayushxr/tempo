@@ -1,3 +1,19 @@
+# natour
+
+## What natour is
+
+natour (ناطور, natour.tech) sells wireless temperature monitoring to commercial kitchens in Qatar, starting with Doha. A small sensor sits inside each fridge, freezer and cold room (cold units only, never hot-holding). One base station per kitchen sends the readings to a live dashboard. Alerts go out by WhatsApp, SMS and phone call, and natour signs off a monthly inspection log for MOPH inspectors. The price is QAR 399 a month per kitchen for 1 base station and 15 sensors, with extra sensors at QAR 25 a month, no commitment and no setup fee. The team is Salim (sales, marketing, finance), Aayush (platform, hardware supply) and Abir (installation, support).
+
+**The website is final and is the source of truth** for the product, the offer and the price. Business documents follow it, not the other way round.
+
+## Where things are
+
+- `founder/`: the business files. Start with `founder/README.md`, then `idea.md` (what natour is), `pitch.md`, `product-facts.md` (what we may and may not claim in public), `pricing.md` and `competitors.md`. The founder skills in `.claude/skills/` read and write these by name, so keep the names.
+- `founder/business-plan.md`: ownership, budget and cash plan. Private and in `.gitignore`: never commit it, and never copy partner shares or investment figures into a tracked file.
+- `founder/archive/`: superseded work (the old QAR 569 offer, board vote, buyer panels). Don't treat it as current.
+- `docs/brand-guidelines.md`: the brand. `docs/research/`: competitor research.
+- `src/`: the website (Next.js). Its rules are below.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
@@ -15,6 +31,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Website
 
 ## Landing page layout rules
 

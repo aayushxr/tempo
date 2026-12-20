@@ -1,0 +1,13 @@
+{
+  "id": "P078",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My paper logs already pass the MOPH inspector, and to add a monthly fee per outlet I'd have to get it through purchasing, engineering and IT, which is weeks of meetings for something that isn't failing me today. With several outlets that's a few thousand riyals a month I'd have to defend every budget review.",
+  "objection": "I'm paying every month per kitchen to replace a clipboard that costs me nothing, and my rotating staff will just ignore the WhatsApp alerts the same way they skip a log entry. I also don't know this company, and IT will ask what that base station is doing on the hotel network.",
+  "would_change_my_mind": "A free pilot in one outlet for a month or two that catches a real fridge failure before we lose stock, plus the inspector or our group's hygiene audit saying they prefer digital logs.",
+  "price_too_cheap": 80,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

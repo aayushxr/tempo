@@ -1,0 +1,13 @@
+{
+  "id": "P064",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price isn't the problem for a hotel. I don't change how we keep HACCP records unless our consultant says so, and I won't push a new vendor through purchasing, engineering and IT in a month just because it appeared on my feed. I might book a demo, but I wouldn't sign anything this month.",
+  "objection": "Will the Ministry inspector actually accept an app log instead of the signed sheets my staff fill in? I also need to know if our IT will let a base station onto the hotel network, and whether engineering will accept outside sensors in their cold rooms.",
+  "would_change_my_mind": "Our HACCP consultant or refrigeration contractor telling me it is accepted by MoPH inspectors, ideally with another Doha hotel already using it, plus a document I can hand to IT about the network and data.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 800,
+  "price_too_expensive": 1500
+}

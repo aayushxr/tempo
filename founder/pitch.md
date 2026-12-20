@@ -1,0 +1,6 @@
+natour: temperature monitoring for commercial kitchens in Qatar (natour.tech). "Watching every fridge and freezer in your kitchen, at 3am."
+A small wireless sensor sits inside each fridge, freezer and cold room and checks the temperature every 5 minutes. One base station sends every reading to a live dashboard. Nothing is wired into your equipment, and we install everything in one visit.
+If a unit goes out of range, you get an alert straight away by WhatsApp, SMS or phone call. You decide who gets each alert, and if nobody acts on it, it moves to the next person on your list.
+Every month natour signs off your inspection log, recognised by MOPH as a valid temperature record and ready to show an inspector. Most kitchens still log temperatures by hand; natour does it for you and saves your team about 15 hours a month. If the power or internet goes out, the sensors keep recording and every reading is uploaded once the connection is back.
+QAR 399 per month per kitchen: 1 base station + 15 wireless sensors, same-day installation and 24/7 customer support. Extra sensors are QAR 25 a month each. Zero commitment, zero setup fees. Batteries last over a year and are replaced free. Several kitchens show on one dashboard, each with its own package.
+Book a demo at natour.tech, or message us on WhatsApp.

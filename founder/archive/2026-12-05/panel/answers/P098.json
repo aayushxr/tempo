@@ -1,0 +1,13 @@
+{
+  "id": "P098",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Our staff fill the Ministry sheet twice a day and we pass inspections that way, so I have no problem this solves that I'd take to the owner for sign-off. On top of that, I'm not putting sensors in every unit across our branches from a company I've never heard of.",
+  "objection": "A small new local company: will you still be here in a year? If you fold, I'm left with dead sensors and a gap in my logs right before an inspection.",
+  "would_change_my_mind": "The Ministry starting to require continuous digital temperature records, or losing a cold room full of stock overnight because nobody noticed until morning.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 350,
+  "price_too_expensive": 550
+}

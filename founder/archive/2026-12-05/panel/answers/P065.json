@@ -1,0 +1,13 @@
+{
+  "id": "P065",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Our paper logs pass MoPH inspections at every branch, and my HACCP consultant hasn't told us we need anything more. I'm not adding a monthly bill across the group on the strength of an ad.",
+  "objection": "The paper log already passes the inspector, so why pay every month? Also, I've never heard of natour. If the sensors fail or the company disappears, I'm the one explaining missing records to an inspector.",
+  "would_change_my_mind": "My HACCP consultant or refrigeration contractor recommending it, or proof that MoPH accepts these digital logs, plus a free pilot at one branch where it catches a real fridge failure before we lose stock.",
+  "price_too_cheap": 100,
+  "price_cheap": 200,
+  "price_expensive": 400,
+  "price_too_expensive": 600
+}

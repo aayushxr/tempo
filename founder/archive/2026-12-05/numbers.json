@@ -1,0 +1,79 @@
+{
+  "business": "natour: temperature monitoring per kitchen (Kitchen plan, 15 sensors + 1 base station)",
+  "unit": "kitchen-month",
+  "price": 569,
+  "variable": [
+    {
+      "label": "Hardware kit amortised over 24 months: 15 x S05T @ USD 5.5 + 1 x MKGW3 @ USD 35 = USD 117.50 = QAR 428, +15% shipping & customs (estimate) = QAR 492 / 24",
+      "cost": 20.5
+    },
+    {
+      "label": "WhatsApp alerts via wacli (founder: free)",
+      "cost": 0
+    },
+    {
+      "label": "Cloud / software (founder: none)",
+      "cost": 0
+    },
+    {
+      "label": "Batteries: 15 sensors re-batteried every 12 months (worst case per founder), ~QAR 3 per cell (estimate)",
+      "cost": 3.75
+    },
+    {
+      "label": "Sensor failures (founder: zero); connectivity: kitchen Wi-Fi (founder: no 4G)",
+      "cost": 0
+    },
+    {
+      "label": "Guarantee reserve: 5% of kitchens claim a full refund of 6 months (QAR 3,414) once, spread over 24 months (assumption)",
+      "cost": 7.1
+    },
+    {
+      "label": "Same-day replacement stock: 1 spare sensor + 1 spare gateway per 10 kitchens, amortised",
+      "cost": 1.0
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Tech-ops installer salary (founder)",
+      "cost": 7000
+    },
+    {
+      "label": "Founder salary (founder: none, decided 2026-12-05)",
+      "cost": 0
+    },
+    {
+      "label": "Marketing budget (founder, 2026-12-05)",
+      "cost": 3000
+    }
+  ],
+  "startup": [
+    {
+      "label": "Sample kit: 15 x S05T @ USD 8 + 1 x MKGW3 @ USD 35 = USD 155, +15% shipping/customs (estimate)",
+      "cost": 649
+    },
+    {
+      "label": "First bulk order to reach the 100-unit sensor price: 105 S05T @ 5.5 + 7 MKGW3 @ 35 = USD 822.50, +15% (estimate) = 7 kitchen kits",
+      "cost": 3443
+    },
+    {
+      "label": "Company set-up: commercial registration + trade licence (founder estimate)",
+      "cost": 2000
+    }
+  ],
+  "days_per_month": 1,
+  "plan_per_day": 50,
+  "ramp_per_day": [
+    2,
+    4,
+    7,
+    10,
+    14,
+    18,
+    23,
+    28,
+    33,
+    38,
+    44,
+    50
+  ]
+}

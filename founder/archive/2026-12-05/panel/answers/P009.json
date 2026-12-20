@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I don't pick food-safety kit off a website, my HACCP consultant and my refrigeration guy tell me what the inspector wants and I do that. Nobody I trust has mentioned natour, and I have more units than 15 sensors cover, so the real bill is more than 399 every month on top of what I already pay.",
+  "objection": "Is a log from some new company's sensors actually accepted by the Ministry inspector, and who reads the WhatsApp alert at 2am when half my staff are new every few months and the manager is the one who has to act?",
+  "would_change_my_mind": "My HACCP consultant telling me this is what the Ministry wants to see and that the monthly log replaces the paper sheets my staff keep forgetting, ideally with the extra sensors I need included in one flat price.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

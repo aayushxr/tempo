@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Those rating stickers are going up on every door around me and I hate paper temperature logs, so a monthly inspector-ready log plus WhatsApp alerts is exactly the kind of paperwork-killer I already run my place on. With no commitment and no setup fee I'd book the demo and try it in my one kitchen, but only once they show me the base station works with my kitchen setup.",
+  "objection": "My Wi-Fi in the kitchen is bad and IT won't let a new device on the network. The page says it keeps recording when internet drops, but it never says how the base station actually connects. If it needs my Wi-Fi, it's dead on arrival.",
+  "would_change_my_mind": "If the demo call can't confirm the base station runs on its own SIM/cellular connection without touching my network, I walk away.",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 549,
+  "price_too_expensive": 899
+}

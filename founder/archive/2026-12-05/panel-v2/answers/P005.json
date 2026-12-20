@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I have never failed an inspection with it, so paying almost 400 a month to fix something that is not broken does not make sense for one small kitchen. A free first month is nice, but after that it is another bill every month for a log I already have.",
+  "objection": "Who actually gets the 2 a.m. WhatsApp? It will be me or my chef, and if we are asleep the alert just moves down a list of the same tired people, so I pay for a message nobody acts on and still lose the stock.",
+  "would_change_my_mind": "If an inspector or the Ministry started asking for continuous electronic records, or if I lost a freezer full of stock overnight, I would sign up the same week.",
+  "price_too_cheap": 60,
+  "price_cheap": 120,
+  "price_expensive": 220,
+  "price_too_expensive": 350
+}

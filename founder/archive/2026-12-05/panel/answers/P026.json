@@ -1,0 +1,13 @@
+{
+  "id": "P026",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I have passed every inspection that way. I am not paying 399 a month, almost 4,800 a year, to fix something that is not broken.",
+  "objection": "The paper log already passes the inspector, so why pay every month? And a WhatsApp alert at 2am does not help much when my technician only comes the next day anyway.",
+  "would_change_my_mind": "Losing a full fridge of stock overnight, or the Ministry telling me paper logs are no longer accepted and I need digital records.",
+  "price_too_cheap": 50,
+  "price_cheap": 100,
+  "price_expensive": 200,
+  "price_too_expensive": 300
+}

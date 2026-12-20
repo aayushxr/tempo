@@ -1,0 +1,13 @@
+{
+  "id": "P082",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I've lost a cold room overnight before, and a WhatsApp alert that escalates if nobody acts is exactly what was missing that night. With no commitment and no setup fee, I'd put it on one site as a pilot next to our current loggers well before summer, but I wouldn't roll it out group-wide yet.",
+  "objection": "You're a small new local outfit. If you fold in a year, my audit trail and my alerts go with you, and a client auditor will ask who's behind the data. I'd also want proof that 15 sensors and one base station actually reach through big walk-in cold rooms.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1800
+}

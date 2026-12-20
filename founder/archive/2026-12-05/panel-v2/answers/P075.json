@@ -1,0 +1,13 @@
+{
+  "id": "P075",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "We've had inspectors in twice this year and the paper chiller sheets are the thing my team fills in badly, so a WhatsApp alert plus a log I can hand over is exactly what I want. With no contract and a founding first month free, I can get the owner to sign off one branch as a pilot without much fight.",
+  "objection": "Our bigger kitchens have more than 15 units, so the real bill is more like 500-600 a month per site, and across the whole group that adds up fast. I also need to see an inspector actually accept the log before I push it to every branch.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 850
+}

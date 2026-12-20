@@ -1,0 +1,13 @@
+{
+  "id": "P071",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I have passed every inspection that way. I don't see why I should pay QAR 399 a month to fix something that isn't broken.",
+  "objection": "My staff will ignore the WhatsApp alerts after the first week, and with the turnover I have, every new person has to learn it again. Then I'm paying for alerts nobody reads.",
+  "would_change_my_mind": "An inspector telling me the Ministry wants digital logs, or a fridge failing overnight and costing me a full load of stock.",
+  "price_too_cheap": 80,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

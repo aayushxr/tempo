@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Our bigger kitchens have more than 15 fridges, freezers and hot-holds, so it's really QAR 500+ per site, and across a dozen outlets that's a new monthly line the owner will cut on sight. My team already fills in paper temperature logs, and I can't justify paying monthly per kitchen just to replace a clipboard.",
+  "objection": "It's priced per kitchen with no group rate, and the extra sensors push it well past 399 for a real site. Multiplied across the group it's a big bill every month for something we sort of already do by hand.",
+  "would_change_my_mind": "A free first month on one pilot site plus a group price around QAR 250 per kitchen with the sensors we actually need included, so I can bring the owner proof it passed an inspection before he pays for the rest.",
+  "price_too_cheap": 80,
+  "price_cheap": 200,
+  "price_expensive": 350,
+  "price_too_expensive": 550
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P044",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We already have a sensor system across our branches that the inspectors accept, and replacing it means re-mounting sensors, retraining shift staff and going to the owner and finance for something that isn't broken. QAR 399 looks reasonable, but a cheaper price alone doesn't justify the disruption.",
+  "objection": "Who comes out when a sensor dies or the base station drops at 2am on a Friday? This is a new name, and I've seen vendors vanish after the sale. If logs go missing before an inspection, I'm the one who answers for it.",
+  "would_change_my_mind": "A free one-branch trial running next to our current system for a month, plus a written support SLA with a local technician on site within a set number of hours and named Doha groups I can call as references.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 650,
+  "price_too_expensive": 950
+}

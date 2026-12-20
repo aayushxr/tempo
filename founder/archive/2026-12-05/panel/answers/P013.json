@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've never heard of natour and I've been burned by vendors who vanish after the sale. My fridge guy comes next day when called and the inspector has been fine with my paper log, so 399 a month for something I'm not sure will be supported isn't going on my bills yet.",
+  "objection": "Who actually comes to my kitchen when a sensor dies or the base station stops talking? '24/7 support' on a website means nothing if it's a WhatsApp number that stops answering in six months.",
+  "would_change_my_mind": "Another restaurant owner in Doha I know telling me they've used it for months and natour sent someone the same day when a sensor failed, plus seeing an MoPH inspector actually accept their monthly log.",
+  "price_too_cheap": 80,
+  "price_cheap": 175,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

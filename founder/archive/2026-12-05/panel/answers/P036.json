@@ -1,0 +1,13 @@
+{
+  "id": "P036",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is nothing for a central kitchen our size, but I can't put an unknown vendor in front of client auditors without a trade licence, references from other kitchens in Doha and a proper quotation going through procurement. I'd book the demo, but nothing gets signed this month.",
+  "objection": "My staff will ignore the alerts after the first week, and I've never heard of natour, so I don't know if the sensors hold up in big walk-in cold rooms or if the logs will satisfy our clients' auditors as well as the Ministry.",
+  "would_change_my_mind": "References from two or three central kitchens or caterers in Qatar already using it, plus a free trial on one cold room so I can show my manager the alerts and escalation actually get acted on.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 750,
+  "price_too_expensive": 1300
+}

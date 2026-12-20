@@ -1,0 +1,13 @@
+{
+  "id": "P055",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I don't pick food-safety kit off a flyer. My HACCP consultant and my fridge contractor tell me what I need, and neither has mentioned natour, so this month I'd pass it to them and wait to hear what they say.",
+  "objection": "Who are these people? A new name with a WhatsApp alert is easy to sell. I want to know they'll still be in Doha in two years when a sensor dies on a Friday night, and that the inspector will actually accept their log.",
+  "would_change_my_mind": "My HACCP consultant telling me the natour log is accepted and recommending it, or a cafe owner I know in Doha showing me it working after an inspection.",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 450,
+  "price_too_expensive": 700
+}

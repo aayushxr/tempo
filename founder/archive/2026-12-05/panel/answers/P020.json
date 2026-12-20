@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The price is nothing next to losing a cold room of stock, so I would book the demo, but I can't sign an unknown vendor in a month. Procurement will want a quotation, a trade licence and references from other central kitchens, and right now I have a website and a promise.",
+  "objection": "Who actually gets woken at 2 a.m. when a cold room fails, and what happens when nobody on my list picks up? I need proof the escalation works, that the sensors hold up in big walk-in rooms through a Doha summer, and that the logs pass the MoPH inspector and my clients' auditors.",
+  "would_change_my_mind": "References from two or three other high-volume kitchens or caterers in Qatar, plus a free one-month pilot in one of my cold rooms, with a formal quotation and trade licence I can attach to the procurement form.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 900,
+  "price_too_expensive": 1600
+}

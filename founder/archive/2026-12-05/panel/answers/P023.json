@@ -1,0 +1,13 @@
+{
+  "id": "P023",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We pass Ministry inspections with the paper sheet my team fills twice a day, so this is a nice-to-have, not a problem I need solved. And with several outlets I'd need purchasing, engineering and IT to sign off on wireless gear and WhatsApp alerts, which is months of meetings for something that already works.",
+  "objection": "Across all our outlets I have far more units than 15 sensors cover, so the real bill is well above 399 per kitchen, and I'd still have IT asking where the data goes and who these people are.",
+  "would_change_my_mind": "The Ministry requiring continuous digital temperature records, or an inspector writing us up for a gap in the paper log.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 900
+}

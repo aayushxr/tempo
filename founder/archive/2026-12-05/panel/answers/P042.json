@@ -1,0 +1,13 @@
+{
+  "id": "P042",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "I already run everything else from my phone, and the temperature log is still clipboard paperwork my staff fudge. With the new rating stickers on every door, 399 a month with no commitment and free install is an easy trial for my one kitchen.",
+  "objection": "My kitchen Wi-Fi is terrible and the network guy won't let a new box on it. If that base station needs our Wi-Fi to work, it's dead on arrival and I'm stuck with alerts that never arrive.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

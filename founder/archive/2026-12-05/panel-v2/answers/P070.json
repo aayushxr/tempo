@@ -1,0 +1,13 @@
+{
+  "id": "P070",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Inspectors have been in twice this year and our paper chiller logs are the weak spot, so a free first month with no contract on one pilot kitchen is something I can get the owner to sign without a fight. Rolling it out to the other branches is a separate decision, and that depends on whether the alerts actually reach someone at 2 a.m.",
+  "objection": "At 399 a month per kitchen, across all our outlets this becomes a real line on the P&L, and you're a new local outfit. If the escalation chain breaks some night, or you disappear in a year, I'm the one explaining a spoiled cold room to the owner and the inspector.",
+  "would_change_my_mind": "A group rate for 5 or more kitchens, plus a reference from another Doha kitchen whose log an inspector has actually accepted.",
+  "price_too_cheap": 100,
+  "price_cheap": 220,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

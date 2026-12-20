@@ -1,0 +1,13 @@
+{
+  "id": "P073",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "One failed walk-in overnight costs me more stock than years of this, and my clients' auditors ask for continuous logs I currently fake together from paper sheets. With zero commitment and an escalation chain on WhatsApp, I'd put it on one site for a month and see if it earns its place.",
+  "objection": "Will wireless sensors actually reach the base station through steel cold-room walls in a big central kitchen, and if the alert escalates at 2 a.m. and my night porter and sous chef both sleep through it, I still lose the stock. Fifteen sensors also won't cover all our units, so the QAR 25 extras will creep the bill up.",
+  "would_change_my_mind": "If the demo or first week shows dropouts from the cold rooms or alerts that nobody can act on, I cancel; a written guarantee on signal coverage in walk-ins would make me roll it out to the other sites faster.",
+  "price_too_cheap": 99,
+  "price_cheap": 200,
+  "price_expensive": 600,
+  "price_too_expensive": 950
+}

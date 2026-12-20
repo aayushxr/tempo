@@ -1,0 +1,13 @@
+{
+  "id": "P021",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My guys already write temperatures on a paper sheet twice a day and the inspector has accepted it both visits this year. With more units than 15 sensors cover, I'm looking at close to QAR 500 a month forever for something I mostly get for free now, and my margins can't carry another subscription like that.",
+  "objection": "The real price is not 399, it's 399 plus 25 for every extra unit, every month, with no end. Over a year that's around QAR 5,500-6,000 for one small place, and I'm not sure it saves me that much in spoiled stock or fines.",
+  "would_change_my_mind": "If the inspector started demanding digital logs or fined me over paper records, or if the price covered all my units for around QAR 250 a month.",
+  "price_too_cheap": 80,
+  "price_cheap": 200,
+  "price_expensive": 320,
+  "price_too_expensive": 450
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P063",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My staff fill the Ministry sheet twice a day and I've passed every inspection with it. Paying 399 a month to replace something that already works doesn't make sense for one restaurant.",
+  "objection": "The paper log already passes the inspector, so this is a monthly bill for a problem I don't have. And if a fridge dies at night, I still have to wait for my technician the next day anyway.",
+  "would_change_my_mind": "If the Ministry started requiring continuous digital logs, or if I lost a full fridge of stock overnight and the numbers showed it would have paid for itself.",
+  "price_too_cheap": 50,
+  "price_cheap": 120,
+  "price_expensive": 250,
+  "price_too_expensive": 400
+}

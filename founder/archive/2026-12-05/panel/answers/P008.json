@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "One failed cold room overnight costs me far more than 399 a month, and my client auditors already want continuous records, not a guy with a clipboard twice a shift. With no commitment I'd put it in our main production site for a month and cancel fast if it doesn't hold up.",
+  "objection": "Will the MOPH inspector and my client auditors actually accept the app log instead of the signed sheet, and are 15 sensors really enough once you count our walk-ins, blast chillers and hot-hold lines, because at 25 each the extras add up quickly.",
+  "would_change_my_mind": "If the inspector or a client auditor rejects the digital log and I still have to keep the paper sheets, I'm out, because then it's just a second system to pay for.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

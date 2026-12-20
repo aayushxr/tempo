@@ -1,0 +1,13 @@
+{
+  "id": "P032",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We already have sensors on the cold rooms and BMS alarms, and our client audits are built around that setup. Ripping it out or running two systems side by side for QAR 399 a month gives me more work and not much more safety.",
+  "objection": "Fifteen small wireless sensors and WhatsApp alerts sound like they're made for a restaurant, not a central kitchen with walk-in cold rooms and blast chillers. I don't see anything about whether the logs and calibration hold up when a client's auditor checks them, not just the MoPH inspector.",
+  "would_change_my_mind": "If our current contract was ending, or they showed me it works alongside the BMS with calibration certificates and audit-ready reports that a big catering client has already accepted, I'd try it on one site.",
+  "price_too_cheap": 120,
+  "price_cheap": 250,
+  "price_expensive": 600,
+  "price_too_expensive": 1000
+}

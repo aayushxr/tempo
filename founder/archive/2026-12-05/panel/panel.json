@@ -1,0 +1,103 @@
+{
+ "n": 100,
+ "seed": 245897,
+ "customer": {
+  "business": "Natour (natour.tech): wireless temperature monitoring for commercial kitchens in Qatar",
+  "target": "The person who decides or recommends buying food-safety equipment for a commercial kitchen in Doha, Qatar, and who answers to food-safety inspectors. All money here is in Qatari riyals (QAR): the $ sign on your card means QAR, and every price you give must be in QAR per kitchen per month. 'Buys' means you would sign up at least one kitchen (or a first site for your group); purchases_first_month means how many kitchens you would sign up in the first month.",
+  "where": "Doha, Qatar",
+  "age": [
+   27,
+   58
+  ],
+  "segments": [
+   {
+    "name": "Owner-operator of a single restaurant or cafe (you sign the cheques yourself)",
+    "share": 0.4,
+    "income": [
+     120000,
+     420000
+    ]
+   },
+   {
+    "name": "Operations or QA/HSE manager at a multi-branch restaurant group (3 to 30 outlets; the owner or finance signs off)",
+    "share": 0.25,
+    "income": [
+     180000,
+     420000
+    ]
+   },
+   {
+    "name": "QA or operations manager at a central kitchen or catering company (high volume, large cold rooms, audited by clients)",
+    "share": 0.2,
+    "income": [
+     150000,
+     380000
+    ]
+   },
+   {
+    "name": "Executive chef or hygiene manager at a hotel (several outlets; purchasing, engineering and IT must approve)",
+    "share": 0.15,
+    "income": [
+     200000,
+     480000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Paper log is fine",
+    "share": 0.22,
+    "how": "Staff fill the Ministry's temperature sheet twice a day; you have passed inspections that way and see no reason to change."
+   },
+   {
+    "name": "Price-squeezed",
+    "share": 0.18,
+    "how": "Margins are thin, rent is high; every monthly subscription gets questioned and you cancel what you do not use."
+   },
+   {
+    "name": "Approval chain",
+    "share": 0.14,
+    "how": "Nothing gets bought without a quotation, a procurement form and sign-off from someone above you; new vendors need a trade licence and references."
+   },
+   {
+    "name": "Burned before",
+    "share": 0.12,
+    "how": "You have lost a cold room of stock overnight or been written up by an inspector, and you remember the cost."
+   },
+   {
+    "name": "Tech-forward",
+    "share": 0.12,
+    "how": "Already run the POS, delivery apps and staff scheduling on your phone; you like tools that remove paperwork."
+   },
+   {
+    "name": "Consultant decides",
+    "share": 0.12,
+    "how": "A HACCP consultant or your refrigeration contractor tells you what records and equipment you need, and you follow their advice."
+   },
+   {
+    "name": "Already has a system",
+    "share": 0.1,
+    "how": "You already use a foreign sensor system or the building's BMS alarms, and switching means effort and a contract to unwind."
+   }
+  ],
+  "objections": [
+   "The paper log already passes the inspector, so why pay every month?",
+   "Who fixes it when a sensor dies? Foreign vendors disappear after the sale.",
+   "Will the inspector actually accept an app record instead of the signed sheet?",
+   "A small new local company: will you still be here in a year?",
+   "Who gets woken up at 2 a.m., and what if nobody answers?",
+   "I have more units than 15 sensors cover, so the real price is higher.",
+   "My Wi-Fi in the kitchen is bad and IT will not let a new device on the network.",
+   "My staff will ignore the alerts after the first week."
+  ],
+  "habits": [
+   "you are in the kitchen by 7am for deliveries and the inspectors have visited twice this year",
+   "you run your day on WhatsApp groups with your chefs and suppliers",
+   "your refrigeration technician comes when called, usually the next day",
+   "you have seen the new food-safety rating stickers on restaurant doors around Doha",
+   "your staff are mostly from South Asia and the Philippines and turnover is high",
+   "summer kitchen temperatures push your fridges hard from June to September"
+  ]
+ },
+ "pitch": "natour: temperature monitoring for kitchens in Qatar (natour.tech).\nWireless sensors inside every fridge, freezer and hot-hold, and one base station. If a unit goes out of range you get a WhatsApp alert; if nobody acts, it moves to the next person on your list.\nEach month you get a temperature log ready to show a Ministry of Public Health inspector. If the power or internet drops, sensors keep recording and upload when it is back.\nQAR 399 per month per kitchen: 1 base station + 15 wireless sensors, free installation, 24/7 support. Extra sensors QAR 25 per month each.\nZero commitment, zero setup fees. Book a demo on natour.tech and they call you within 24 hours."
+}
