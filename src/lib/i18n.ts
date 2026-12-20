@@ -109,7 +109,7 @@ const AR: Record<string, string> = {
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
   "MOPH compliant": "مطابق لاشتراطات MOPH",
-  "Certified · 8 pages · 151 KB": "معتمد · 8 صفحات · 170 كيلوبايت",
+  "Certified · 8 pages · 161 KB": "معتمد · 8 صفحات · 180 كيلوبايت",
   "Download a sample inspection log (PDF)": "تنزيل نموذج لسجل التفتيش بصيغة PDF",
   "Certificate of": "شهادة",
   "Temperature Compliance": "مطابقة درجات الحرارة",
