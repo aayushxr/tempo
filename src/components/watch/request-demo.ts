@@ -22,6 +22,10 @@ export async function requestDemo(_previous: DemoRequestState, formData: FormDat
 
   // A box people never see. Only a script fills it in, and it is told the request went through so it does not try again.
   if (field("referral_code", 200)) return { status: "sent", at: Date.now() };
+  // Scripts that skip the hidden box give themselves away in what they type: a link where a name goes
+  // ("Hello http://natour.tech/… Admin"), or an address made to look like ours (domains@search-natour.tech).
+  // Treated the same way: told it went through, and nothing is sent.
+  if (isSpam(values)) return { status: "sent", at: Date.now() };
 
   // The country code comes from the dropdown (Qatar by default), unless the number was typed with its own.
   const country = values.country.replace(/\D/g, "") || "974";
@@ -56,6 +60,16 @@ export async function requestDemo(_previous: DemoRequestState, formData: FormDat
   }
   if (!delivered) return { status: "failed", values };
   return { status: "sent", at: Date.now() };
+}
+
+/** A link or web address: "http", "www." or a word.word ending such as natour.tech or indexdomain.pro. */
+const LINK = /https?:|www\.|\b[a-z0-9-]+\.(com|net|org|pro|io|co|tech|xyz|info|biz|site|online|top|ru)\b/i;
+
+function isSpam(values: DemoValues) {
+  if (LINK.test(values.name) || LINK.test(values.restaurant)) return true;
+  // Only natour itself writes from natour.tech, and nobody else's address has "natour" in its domain.
+  const domain = values.email.split("@")[1]?.toLowerCase() ?? "";
+  return domain.includes("natour");
 }
 
 type DemoRequest = DemoValues & { receivedAt: string };
