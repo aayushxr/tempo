@@ -7,7 +7,7 @@ The website (www.natour.tech) is final and is the source of truth for the produc
 | [idea.md](idea.md) | What natour is, who it's for, what it sells and how. Start here |
 | [pitch.md](pitch.md) | The pitch in a few lines, matching the website |
 | [product-facts.md](product-facts.md) | The claims we're allowed to make in public, and the ones we aren't |
-| [pricing.md](pricing.md) | The public price, the internal Large package, and what a kit costs natour |
+| [pricing.md](pricing.md) | The standard (QAR 399) and premium (QAR 599) packages, and what a kit costs natour |
 | [numbers.json](numbers.json) | Unit economics input for the founder-cfo skill |
 | business-plan.md | Ownership, roles, start-up budget, cash plan and partner rules. **Private: not in git** |
 | [competitors.md](competitors.md), [competitors.csv](competitors.csv), [monitorly.md](monitorly.md) | Who a Doha kitchen buys from today (checked 5 Dec 2026) |
