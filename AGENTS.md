@@ -56,3 +56,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Layout there is a 12-column grid up to 1560px** (`wide` in `new/ui.ts`), with the features as tiles: the dashboard across the top, alerts and the inspection log under it, then three light tiles. The device rules above still hold inside the tiles. The words and a minimum height set a tile's size, the phone fills its box down to the tile's bottom edge, and the certificate is positioned so it never sets the height.
 - **The kitchen sits beside its two cards, and the three light tiles go three across, only from 1280px.** Below that they stack. Check 1440, 1024, 760 and 390 px, in both languages.
 - The hero's strip of four facts carries `data-whatsapp-clear`: the round WhatsApp button hides while anything with that attribute is on screen.
+
+## Markdown copies for AI tools
+
+- **Every public page has a Markdown copy** at its address plus `.md` (`/privacy.md`, `/ar/privacy.md`, `/index.md` and `/ar/index.md` for the home pages), also served when a page is asked for with `Accept: text/markdown`. `/llms.txt` lists them all. Each HTML page names its copy with `<link rel="alternate" type="text/markdown">` (set in `src/lib/meta.ts`).
+- **The copy is built in `src/lib/markdown.ts`.** Privacy and the temperature rules read their copy objects, so they follow on their own. The home page's lines are repeated there and run through `t()`: **when you change, add or remove home-page copy, change `markdown.ts` in the same commit.** Mock-ups (phone messages, dashboard readings, the sample log, the kitchen) stay out: their names and numbers are examples, not facts.
+- **The public pages are listed once, in `src/lib/pages.ts`** (the sitemap, `/llms.txt` and the `.md` routes read it). A new public page also needs a builder in `markdown.ts`, its addresses in the matcher in `src/proxy.ts`, and the `Vary` list in `next.config.ts`.
+- **Check with `node scripts/check-markdown.mjs [base URL]`** against a running server after any copy change: it fails when a line in a `.md` is no longer on its page, a heading on the page is missing from the `.md`, or a mock-up value slipped in.

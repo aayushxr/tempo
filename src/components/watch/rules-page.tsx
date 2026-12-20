@@ -5,9 +5,9 @@ import { buttons } from "./ui";
 import { type Locale, localePath } from "@/lib/i18n";
 
 /** The Ministry of Public Health's code this page summarises. Every figure below is taken from it. */
-const CODE_URL =
+export const CODE_URL =
   "https://www.moph.gov.qa/_layouts/15/download.aspx?SourceUrl=%2FAdmin%2FLists%2FPublicationsAttachments%2FAttachments%2F140%2FFood-service-establishment-Guidelines-English.pdf";
-const AUTHORITY_URL =
+export const AUTHORITY_URL =
   "https://qna.org.qa/en/News-Area/News/2026-11/4/hh-the-amir-issues-amiri-decision-establishing-general-authority-for-food-safety";
 
 type Copy = {

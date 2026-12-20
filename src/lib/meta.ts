@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { type Locale, localePath } from "@/lib/i18n";
+import { markdownPath } from "@/lib/pages";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = {
@@ -11,6 +12,9 @@ const DESCRIPTION = {
   en: "A wireless sensor in every fridge and freezer. A WhatsApp alert the moment one goes out of range, and a temperature log ready for MOPH.",
   ar: "حساس لاسلكي في كل ثلاجة وفريزر. تنبيه على واتساب لحظة خروج أي منها عن نطاقه، وسجل حرارة جاهز لوزارة الصحة العامة.",
 };
+
+/** The site's one-line description in each language, as search results show it. */
+export const siteDescription = (locale: Locale) => DESCRIPTION[locale];
 
 /** The picture a shared link shows, in WhatsApp, LinkedIn, iMessage and the rest. */
 const SHARE_IMAGE = {
@@ -27,6 +31,11 @@ export const languages = (path: string) => ({
   "x-default": localePath("en", path),
 });
 
+/** The page's Markdown copy, for AI tools: `<link rel="alternate" type="text/markdown">`. */
+const markdown = (locale: Locale, path: string) => ({
+  "text/markdown": markdownPath(locale, path),
+});
+
 /** What every page of one language shares: the site name, the share card, the home page's own title. */
 export function siteMetadata(locale: Locale): Metadata {
   return {
@@ -36,6 +45,7 @@ export function siteMetadata(locale: Locale): Metadata {
     alternates: {
       canonical: localePath(locale, "/"),
       languages: languages("/"),
+      types: markdown(locale, "/"),
     },
     openGraph: {
       type: "website",
@@ -68,6 +78,7 @@ export function pageMetadata(
     alternates: {
       canonical: localePath(locale, path),
       languages: languages(path),
+      types: markdown(locale, path),
     },
     openGraph: {
       type: "article",

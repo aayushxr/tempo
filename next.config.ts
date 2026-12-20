@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
+      // A page's address also serves its Markdown copy to AI tools that ask for it (see src/proxy.ts), so caches
+      // must keep the two apart.
+      ...["/", "/privacy", "/food-temperature-rules", "/ar", "/ar/privacy", "/ar/food-temperature-rules"].map(
+        (source) => ({ source, headers: [{ key: "Vary", value: "Accept" }] }),
+      ),
       ...["video", "photos", "flags", "brand"].map((folder) => ({
         source: `/${folder}/:file*`,
         headers: longLived,
