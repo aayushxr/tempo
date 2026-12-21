@@ -22,7 +22,7 @@ function about(locale: Locale, path: PagePath) {
  * the questions, the features); keep them in step with it and with founder/product-facts.md.
  */
 const KEY_FACTS = [
-  "Serves commercial kitchens in Qatar.",
+  "Serves commercial kitchens in Doha, Qatar: fridges, freezers and cold rooms (cold units only).",
   "A wireless sensor sits inside each fridge and freezer and checks the temperature every 5 minutes. One base station per kitchen sends the readings to a live dashboard.",
   "Alerts go out by WhatsApp, SMS and phone call the minute a unit goes out of range.",
   "Each month natour signs off the kitchen's temperature inspection log, ready to show an MOPH (Ministry of Public Health) inspector.",

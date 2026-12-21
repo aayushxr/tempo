@@ -40,8 +40,8 @@ export const RULES: Record<Locale, Copy> = {
       "The temperatures Qatar’s Ministry of Public Health asks restaurants to keep: chilled and frozen food, how often to check, and when food has to be thrown away.",
     note: "Last checked 9 December 2026",
     intro:
-      "The temperatures Qatar’s Ministry of Public Health asks restaurants and other food businesses to keep, in one place.",
-    limitsTitle: "The limits",
+      "In Qatar, the Ministry of Public Health (MOPH) asks restaurants and other food businesses to keep chilled food at 4°C or colder and frozen food at −18°C or colder. This page puts its temperature rules in one place.",
+    limitsTitle: "What temperatures must food be kept at in Qatar?",
     limits: [
       ["Chilled food", "4°C or colder"],
       ["Frozen food", "−18°C or colder"],
@@ -49,7 +49,7 @@ export const RULES: Record<Locale, Copy> = {
     ],
     sections: [
       {
-        title: "How often to check",
+        title: "How often must fridges and freezers be checked?",
         items: [
           "Fridges: check and record the temperature at least twice a day.",
           "Freezers: at least once a day.",
@@ -59,13 +59,13 @@ export const RULES: Record<Locale, Copy> = {
         ],
       },
       {
-        title: "When food has to go",
+        title: "When does food have to be thrown away?",
         items: [
           "Food displayed at room temperature is thrown away after 4 hours.",
         ],
       },
       {
-        title: "On delivery",
+        title: "What temperature must food arrive at?",
         items: [
           "Chilled food arrives below 4°C.",
           "Frozen food arrives colder than −18°C.",
@@ -94,8 +94,8 @@ export const RULES: Record<Locale, Copy> = {
       "درجات الحرارة التي تطلب وزارة الصحة العامة في قطر من المطاعم الالتزام بها: الأغذية المبرّدة والمجمّدة، وعدد مرات الفحص، ومتى يجب التخلص من الطعام.",
     note: "آخر مراجعة: 9 ديسمبر 2026",
     intro:
-      "درجات الحرارة التي تطلب وزارة الصحة العامة في قطر من المطاعم والمنشآت الغذائية الأخرى الالتزام بها، في صفحة واحدة.",
-    limitsTitle: "الحدود المسموح بها",
+      "تطلب وزارة الصحة العامة في قطر (MOPH) من المطاعم والمنشآت الغذائية الأخرى حفظ الأغذية المبرّدة عند 4°C أو أقل، والأغذية المجمّدة عند −18°C أو أقل. وتجمع هذه الصفحة اشتراطاتها لدرجات الحرارة في مكان واحد.",
+    limitsTitle: "ما درجات الحرارة المطلوبة لحفظ الغذاء في قطر؟",
     limits: [
       ["الأغذية المبرّدة", "4°C أو أقل"],
       ["الأغذية المجمّدة", "−18°C أو أقل"],
@@ -103,7 +103,7 @@ export const RULES: Record<Locale, Copy> = {
     ],
     sections: [
       {
-        title: "عدد مرات الفحص",
+        title: "كم مرة يجب فحص الثلاجات والفريزرات؟",
         items: [
           "الثلاجات: فحص درجة الحرارة وتسجيلها مرتين يوميًا على الأقل.",
           "الفريزرات: مرة يوميًا على الأقل.",
@@ -113,13 +113,13 @@ export const RULES: Record<Locale, Copy> = {
         ],
       },
       {
-        title: "متى يجب التخلص من الطعام",
+        title: "متى يجب التخلص من الطعام؟",
         items: [
           "يُتخلص من الطعام المعروض في درجة حرارة الغرفة بعد 4 ساعات.",
         ],
       },
       {
-        title: "عند الاستلام",
+        title: "ما درجة حرارة الأغذية المطلوبة عند الاستلام؟",
         items: [
           "تصل الأغذية المبرّدة بدرجة أقل من 4°C.",
           "تصل الأغذية المجمّدة بدرجة أقل من −18°C.",
@@ -175,7 +175,7 @@ export function RulesPage({ locale }: { locale: Locale }) {
       modified={pageModified("/food-temperature-rules")}
       article
     >
-      <p className="mt-8 text-lg leading-relaxed text-ink">{copy.intro}</p>
+      <p className="mt-8 text-lg leading-relaxed text-ink">{withTemps(copy.intro)}</p>
 
       <ArticleSection title={copy.limitsTitle}>
         <dl className="mt-4 divide-y divide-line">

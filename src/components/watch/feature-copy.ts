@@ -20,7 +20,7 @@ export const ALERT_CHANNELS = [
 
 /** Two questions an owner worries about, each answered straight away. */
 export const ALERT_LINES: [string, string][] = [
-  ["Fridge door left open?", "Instant SMS."],
+  ["Fridge running warm?", "Instant SMS."],
   ["No reply?", "natour calls you."],
 ];
 
@@ -29,3 +29,7 @@ export const DASHBOARD_CHIPS = [
   { icon: RefreshCwIcon, name: "Syncs every 5 minutes" },
   { icon: MailIcon, name: "Scheduled reports to your inbox" },
 ];
+
+/** Where natour works, in the home page's footer (so not in its Markdown copy, which leaves footers out; llms.txt says it). */
+export const SERVES =
+  "Temperature monitoring for fridges, freezers and cold rooms in commercial kitchens in Doha, Qatar.";

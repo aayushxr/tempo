@@ -17,7 +17,7 @@ import { AUTHORITY_URL, CODE_URL, RULES } from "@/components/watch/rules-page";
 import { type Locale, localePath, translator } from "@/lib/i18n";
 import { siteDescription } from "@/lib/meta";
 import type { PagePath } from "@/lib/pages";
-import { PHONE, SITE_URL, whatsappUrl } from "@/lib/site";
+import { EMAIL, PHONE, SITE_URL, whatsappUrl } from "@/lib/site";
 
 /** The facts strip under the hero. A copy of `FACTS` in `new/hero.tsx`, which is a client module. */
 const HERO_FACTS = [
@@ -88,7 +88,7 @@ function home(locale: Locale) {
     `## ${t("Save your team 15 hours a month.")} ${t("Book a demo now.")}`,
     `[${t("Book a demo")}](${page}#demo)`,
     `${t("Prefer to talk?")}`,
-    `- ${PHONE}\n- [${t("WhatsApp")}](${whatsappUrl(locale)})`,
+    `- ${PHONE}\n- [${t("WhatsApp")}](${whatsappUrl(locale)})\n- [${EMAIL}](mailto:${EMAIL})`,
   ]);
 }
 

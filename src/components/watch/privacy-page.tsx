@@ -1,6 +1,6 @@
 import { Article, ArticleSection } from "./article";
 import type { Locale } from "@/lib/i18n";
-import { PHONE } from "@/lib/site";
+import { EMAIL, PHONE } from "@/lib/site";
 import { pageModified } from "@/lib/pages";
 
 type Copy = {
@@ -60,7 +60,7 @@ export const PRIVACY: Record<Locale, Copy> = {
       {
         title: "Contact",
         body: [
-          `To ask about your data, call or WhatsApp us on ${PHONE}, or use the form on our home page.`,
+          `To ask about your data, call or WhatsApp us on ${PHONE}, email ${EMAIL}, or use the form on our home page.`,
         ],
       },
     ],
@@ -109,7 +109,7 @@ export const PRIVACY: Record<Locale, Copy> = {
       {
         title: "تواصل معنا",
         body: [
-          `للاستفسار عن بياناتك، اتصل بنا أو راسلنا عبر واتساب على الرقم ${PHONE_LTR}، أو استخدم النموذج في صفحتنا الرئيسية.`,
+          `للاستفسار عن بياناتك، اتصل بنا أو راسلنا عبر واتساب على الرقم ${PHONE_LTR}، أو بالبريد الإلكتروني على ⁦${EMAIL}⁩، أو استخدم النموذج في صفحتنا الرئيسية.`,
         ],
       },
     ],

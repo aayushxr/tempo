@@ -54,7 +54,7 @@ const AR: Record<string, string> = {
 
   // Alerts
   "Real-time alerts": "تنبيهات فورية",
-  "Fridge door left open?": "باب الثلاجة مفتوح؟",
+  "Fridge running warm?": "حرارة الثلاجة ترتفع؟",
   "Instant SMS.": "رسالة نصية فورية.",
   "No reply?": "لم يرد أحد؟",
   "natour calls you.": "natour يتصل بك.",
@@ -240,6 +240,8 @@ const AR: Record<string, string> = {
   "Details received": "وصلتنا بياناتك",
   "We’ll be in touch within 24 hours.": "سنتواصل معك خلال 24 ساعة.",
   Done: "تم",
+  "Temperature monitoring for fridges, freezers and cold rooms in commercial kitchens in Doha, Qatar.":
+    "مراقبة درجات الحرارة للثلاجات والفريزرات وغرف التبريد في المطابخ التجارية في الدوحة، قطر.",
   "Prefer to talk?": "هل تفضّل التحدث معنا؟",
   Close: "إغلاق",
   "Enter your name.": "أدخل اسمك.",

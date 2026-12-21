@@ -3,6 +3,7 @@ export const SITE_URL = "https://www.natour.tech";
 
 export const PHONE = "+974 6685 0961";
 export const PHONE_HREF = "tel:+97466850961";
+export const EMAIL = "info@natour.tech";
 
 const WHATSAPP_MESSAGE = {
   en: "Hello, I'm interested in natour. Please can we set up a meeting?",

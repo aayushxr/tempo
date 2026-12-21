@@ -1,12 +1,13 @@
-import { PhoneIcon } from "lucide-react";
+import { MailIcon, PhoneIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { type Locale, localePath, translator } from "@/lib/i18n";
-import { PHONE, PHONE_HREF } from "@/lib/site";
+import { EMAIL, PHONE, PHONE_HREF } from "@/lib/site";
 
 import { WhatsAppGlyph, WhatsAppLink } from "../contact";
 import { DemoForm } from "../demo-form";
+import { SERVES } from "../feature-copy";
 import { SECTIONS, wide } from "./ui";
 
 /** The phone and WhatsApp links in the line under the form. Tall enough to tap. */
@@ -55,19 +56,26 @@ export function Demo({
           <div className="mx-auto mt-10 max-w-[45rem] rounded-3xl bg-paper p-5 text-ink shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:mt-12 sm:p-8">
             <DemoForm locale={locale} submit={t("Request my demo")} />
           </div>
-          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[15px] text-violet-200 sm:mt-9">
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-x-2 text-center text-[15px] text-violet-200 sm:mt-9">
             <span className="w-full sm:w-auto">{t("Prefer to talk?")}</span>
             <a href={PHONE_HREF} className={`${REACH} tabular`}>
               <PhoneIcon aria-hidden className="size-4" strokeWidth={2.25} />
               <bdi dir="ltr">{PHONE}</bdi>
             </a>
-            <span aria-hidden className="text-white/30">
+            <span aria-hidden className="text-white/30 max-sm:hidden">
               ·
             </span>
             <WhatsAppLink locale={locale} className={REACH}>
               <WhatsAppGlyph className="size-4" />
               {t("WhatsApp")}
             </WhatsAppLink>
+            <span aria-hidden className="text-white/30 max-sm:hidden">
+              ·
+            </span>
+            <a href={`mailto:${EMAIL}`} className={REACH}>
+              <MailIcon aria-hidden className="size-4" strokeWidth={2.25} />
+              <bdi dir="ltr">{EMAIL}</bdi>
+            </a>
           </p>
         </div>
       </section>
@@ -112,9 +120,12 @@ export function Demo({
               {languageLink("max-sm:hidden")}
             </nav>
           </div>
-          <div className="mt-5 flex items-center justify-between">
-            <p className="text-[13.5px] text-white/55">
+          {/* Where natour works, said in plain words: search engines and AI tools read it as the page's location. */}
+          <div className="mt-5 flex items-start justify-between gap-4">
+            <p className="text-[13.5px] leading-relaxed text-white/55">
               <bdi dir="ltr">© 2026 natour</bdi>
+              <span aria-hidden className="max-sm:hidden"> · </span>
+              <span className="max-sm:block">{t(SERVES)}</span>
             </p>
             {languageLink("-me-2 sm:hidden")}
           </div>
