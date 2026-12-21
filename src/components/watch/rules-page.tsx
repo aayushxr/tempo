@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Article, ArticleSection } from "./article";
 import { buttons } from "./ui";
 import { type Locale, localePath } from "@/lib/i18n";
+import { pageModified } from "@/lib/pages";
 
 /** The Ministry of Public Health's code this page summarises. Every figure below is taken from it. */
 export const CODE_URL =
@@ -169,7 +170,10 @@ export function RulesPage({ locale }: { locale: Locale }) {
       locale={locale}
       path="/food-temperature-rules"
       title={copy.title}
+      description={copy.description}
       note={copy.note}
+      modified={pageModified("/food-temperature-rules")}
+      article
     >
       <p className="mt-8 text-lg leading-relaxed text-ink">{copy.intro}</p>
 

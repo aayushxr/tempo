@@ -1,6 +1,7 @@
 import { Article, ArticleSection } from "./article";
 import type { Locale } from "@/lib/i18n";
 import { PHONE } from "@/lib/site";
+import { pageModified } from "@/lib/pages";
 
 type Copy = {
   title: string;
@@ -122,7 +123,9 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
       locale={locale}
       path="/privacy"
       title={copy.title}
+      description={copy.description}
       note={copy.note}
+      modified={pageModified("/privacy")}
     >
       {copy.sections.map((section) => (
         <ArticleSection key={section.title} title={section.title}>

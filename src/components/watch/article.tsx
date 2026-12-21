@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { type Locale, localePath, translator } from "@/lib/i18n";
+import { pageData } from "@/lib/structured-data";
 
 /**
  * The frame of a plain reading page (privacy policy, temperature rules): the logo bar, one narrow column and a
@@ -12,20 +13,38 @@ export function Article({
   locale,
   path,
   title,
+  description,
   note,
+  modified,
+  article,
   children,
 }: {
   locale: Locale;
   path: string;
   title: string;
+  /** The page's one-line summary, as in its meta description. */
+  description: string;
   /** The small line under the title, such as when the page was last updated. */
   note: string;
+  /** The date in `note`, as YYYY-MM-DD, for search engines. */
+  modified: string;
+  /** A page written to be read and cited (the rules), rather than a plain page (privacy). */
+  article?: boolean;
   children: ReactNode;
 }) {
   const other: Locale = locale === "ar" ? "en" : "ar";
   const t = translator(locale);
   return (
     <div className="flex min-h-full flex-1 flex-col bg-paper">
+      <script
+        type="application/ld+json"
+        // `<` is escaped so no text in the data can close the script tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            pageData({ locale, path, title, description, modified, article }),
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="bg-violet-950">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link

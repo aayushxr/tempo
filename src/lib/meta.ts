@@ -17,12 +17,21 @@ const DESCRIPTION = {
 export const siteDescription = (locale: Locale) => DESCRIPTION[locale];
 
 /** The picture a shared link shows, in WhatsApp, LinkedIn, iMessage and the rest. */
-const SHARE_IMAGE = {
+const SHARE_ALT: Record<Locale, string> = {
+  en: "natour: watching your walk-in chiller at 3am. Temperature monitoring for kitchens in Qatar, with the natour sensors and base station.",
+  ar: "ناطور: يراقب غرفة التبريد عندك في الثالثة فجرًا. مراقبة درجات الحرارة للمطابخ في قطر، مع حساسات natour والمحطة الأساسية.",
+};
+const shareImage = (locale: Locale) => ({
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "natour: watching your walk-in chiller at 3am. Temperature monitoring for kitchens in Qatar, with the natour sensors and base station.",
-};
+  alt: SHARE_ALT[locale],
+});
+/** The share card's language, and the other one the page also comes in. */
+const ogLocale = (locale: Locale) => ({
+  locale: locale === "ar" ? "ar_QA" : "en_QA",
+  alternateLocale: locale === "ar" ? "en_QA" : "ar_QA",
+});
 
 /** The same page in each language, so search engines show the right one. */
 export const languages = (path: string) => ({
@@ -53,14 +62,14 @@ export function siteMetadata(locale: Locale): Metadata {
       title: TITLE[locale],
       description: DESCRIPTION[locale],
       url: localePath(locale, "/"),
-      locale: locale === "ar" ? "ar_QA" : "en_QA",
-      images: [SHARE_IMAGE],
+      ...ogLocale(locale),
+      images: [shareImage(locale)],
     },
     twitter: {
       card: "summary_large_image",
       title: TITLE[locale],
       description: DESCRIPTION[locale],
-      images: [SHARE_IMAGE],
+      images: [shareImage(locale)],
     },
   };
 }
@@ -86,14 +95,14 @@ export function pageMetadata(
       title: `${title} | natour`,
       description,
       url: localePath(locale, path),
-      locale: locale === "ar" ? "ar_QA" : "en_QA",
-      images: [SHARE_IMAGE],
+      ...ogLocale(locale),
+      images: [shareImage(locale)],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | natour`,
       description,
-      images: [SHARE_IMAGE],
+      images: [shareImage(locale)],
     },
   };
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { type Locale, translator } from "@/lib/i18n";
 
 import { KitchenSensors } from "../kitchen-sensors";
-import { TurningSensor } from "../no-more-logs";
+import { TurningSensor } from "../turning-sensor";
 import { Wordmark } from "../ui";
 import { wide } from "./ui";
 

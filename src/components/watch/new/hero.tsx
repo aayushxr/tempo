@@ -8,6 +8,8 @@ import {
   WrenchIcon,
 } from "lucide-react";
 
+import { preload } from "react-dom";
+
 import { type Locale, translator } from "@/lib/i18n";
 
 import { SignalVideo } from "../signal-video";
@@ -50,6 +52,9 @@ const FACTS = [
  */
 export function Hero({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
+  // The clip's still frame is the first large picture on the page: ask for it straight away, not when the video
+  // element gets round to it.
+  preload("/video/kitchen-hero.webp", { as: "image", fetchPriority: "high" });
   const tick = useTick(2800);
   const word = WORDS[tick % WORDS.length];
 

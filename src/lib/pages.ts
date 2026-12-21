@@ -7,11 +7,18 @@ import { SITE_URL } from "@/lib/site";
  */
 export const PAGES = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
-  { path: "/food-temperature-rules", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  // `modified`: the date the page itself shows ("Last checked", "Last updated"). Change both together.
+  { path: "/food-temperature-rules", changeFrequency: "monthly", priority: 0.7, modified: "2026-12-09" },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3, modified: "2026-12-05" },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]["path"];
+
+/** The date a page shows as last updated or checked, YYYY-MM-DD. */
+export const pageModified = (path: PagePath) => {
+  const page = PAGES.find((p) => p.path === path);
+  return page && "modified" in page ? page.modified : "";
+};
 
 /** A page's full address. */
 export const absoluteUrl = (path: string) =>

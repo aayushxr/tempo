@@ -19,7 +19,6 @@ const AR: Record<string, string> = {
   "Temperature rules": "اشتراطات درجات الحرارة",
   WhatsApp: "واتساب",
   "Message us on WhatsApp": "راسلنا على واتساب",
-  "Scroll to the next section": "الانتقال إلى القسم التالي",
 
   // Hero
   "Watching every fridge and freezer in your kitchen, at 3am.":
@@ -28,7 +27,6 @@ const AR: Record<string, string> = {
   ",": "،",
   "at 3am.": "حتى في الثالثة فجرًا.",
   "walk-in chiller": "غرفة التبريد",
-  "hot-hold": "خزانة التسخين",
   "main fridge": "الثلاجة الرئيسية",
   freezer: "الفريزر",
   "prep fridge": "ثلاجة التحضير",
@@ -38,8 +36,6 @@ const AR: Record<string, string> = {
     "معظم المطابخ ما زالت تسجّل درجات الحرارة يدويًا.",
   "does it for you.": "يسجّلها عنك.",
   "Wireless sensor": "حساس لاسلكي",
-  "Fits in any fridge, freezer or hot-hold":
-    "يناسب أي ثلاجة أو فريزر أو خزانة تسخين",
   "and checks the temperature every 5 minutes": "ويقيس درجة الحرارة كل 5 دقائق",
   "A small round white natour sensor.": "حساس natour صغير، أبيض ومستدير.",
   "Hover over a sensor to test an alert": "مرّر المؤشر فوق أي حساس لتجربة التنبيه",
@@ -47,14 +43,11 @@ const AR: Record<string, string> = {
   "WhatsApp alert sent": "أُرسل تنبيه عبر واتساب",
   "SMS alert sent": "أُرسل تنبيه برسالة نصية",
   "Temperature restored": "عادت الحرارة إلى نطاقها",
-  "too warm": "أدفأ من اللازم",
-  "too cold": "أبرد من اللازم",
   "Walk-in chiller": "غرفة التبريد",
   "Cold room": "المخزن المبرّد",
   "Main fridge": "الثلاجة الرئيسية",
   Freezer: "الفريزر",
   "Prep fridge": "ثلاجة التحضير",
-  "Hot-hold": "خزانة التسخين",
   "Upright fridge": "الثلاجة العمودية",
   "A commercial kitchen with a wireless natour sensor in every unit.":
     "مطبخ تجاري فيه حساس natour لاسلكي داخل كل جهاز.",
@@ -132,15 +125,12 @@ const AR: Record<string, string> = {
   "/month": "شهريًا",
   "Zero commitment. Zero setup fees.": "بلا التزام. بلا رسوم تركيب.",
   "1 base station + 15 wireless sensors": "محطة أساسية واحدة + 15 حساسًا لاسلكيًا",
-  "Free installation": "تركيب مجاني",
   "Same-day installation": "التركيب في اليوم نفسه",
   "24/7 customer support": "دعم العملاء على مدار الساعة",
   "Additional sensors are QAR 25 per month each":
     "كل حساس إضافي بسعر 25 ر.ق شهريًا",
   "Wireless sensors": "حساسات لاسلكية",
   "Base station": "محطة أساسية",
-  "The natour kit on a steel prep table in a commercial kitchen: round white sensors marked with the natour n, beside a white base station with a short antenna.":
-    "أجهزة natour على طاولة تحضير معدنية في مطبخ تجاري: حساسات بيضاء دائرية عليها حرف n من شعار natour، بجانب محطة أساسية بيضاء بهوائي قصير.",
 
   // Questions
   "Commonly asked questions": "الأسئلة الشائعة",
@@ -174,10 +164,7 @@ const AR: Record<string, string> = {
   Pricing: "الأسعار",
   Questions: "الأسئلة",
   Sections: "أقسام الصفحة",
-  "Wireless sensors in every fridge, freezer and hot-hold. An alert the minute one goes out of range, and a signed temperature log ready for MOPH.":
-    "حساسات لاسلكية في كل ثلاجة وفريزر وخزانة تسخين. تنبيه فوري لحظة خروج أي منها عن نطاقه، وسجل حرارة موقّع جاهز لوزارة الصحة العامة.",
   "See how it works": "تعرّف على طريقة العمل",
-  "Recognised by MOPH": "معتمد لدى وزارة الصحة العامة",
   "audited logs ready for inspection": "سجلات مدققة جاهزة للتفتيش",
   "Real-time monitoring": "مراقبة لحظية",
   "Easy installation": "تركيب سهل",
@@ -191,8 +178,6 @@ const AR: Record<string, string> = {
     "يناسب أي ثلاجة أو فريزر، ويقيس درجة الحرارة كل 5 دقائق.",
   "Sends real-time readings from every sensor to your dashboard.":
     "ترسل قراءات كل حساس إلى لوحة المتابعة لحظة بلحظة.",
-  "One per kitchen. It sends every reading to your dashboard.":
-    "واحدة لكل مطبخ. ترسل كل قراءة إلى لوحة المتابعة.",
   "A white natour base station with a short antenna.":
     "محطة أساسية بيضاء من natour بهوائي قصير.",
   "See what’s in the package": "اطّلع على محتويات الباقة",
@@ -226,7 +211,6 @@ const AR: Record<string, string> = {
   "Something we haven’t covered? Ask us.": "لم تجد سؤالك؟ اسألنا.",
   "Always on watch.": "عين لا تنام.",
   Product: "المنتج",
-  Reference: "المراجع",
   "Talk to us": "تواصل معنا",
 
   // Details form
@@ -256,7 +240,6 @@ const AR: Record<string, string> = {
   "Details received": "وصلتنا بياناتك",
   "We’ll be in touch within 24 hours.": "سنتواصل معك خلال 24 ساعة.",
   Done: "تم",
-  "We’ll call you within 24 hours.": "سنتصل بك خلال 24 ساعة.",
   "Prefer to talk?": "هل تفضّل التحدث معنا؟",
   Close: "إغلاق",
   "Enter your name.": "أدخل اسمك.",
