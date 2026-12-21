@@ -51,7 +51,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## The home page (the wide design)
 
-- **The wide design is the home page at `/` and `/ar`** (chosen by the user on 9 Dec 2026). It was previewed at `/new`; `/new` and `/ar/new` now redirect home (`next.config.ts`). The first home page (`src/components/watch/home.tsx` and the sections only it uses) is no longer routed; keep it until the user says it can go.
+- **The wide design is the home page at `/` and `/ar`** (chosen by the user on 9 Dec 2026). It was previewed at `/new`; `/new` and `/ar/new` now redirect home (`next.config.ts`). The first home page and the sections only it used were deleted on 21 Dec 2026 (the user asked); its search data lives in `src/lib/structured-data.ts`.
 - **Its sections live in `src/components/watch/new/`.** It reuses pieces of the first page: the phone (`AlertsPhone`), the dashboard screen (`DashboardScreen`), the certificate and PDF card, the kitchen (`KitchenSensors`), the details form, and the alerts and dashboard copy in `feature-copy.ts`. A change to any of those also shows in the demo pop-up and other pages that use them.
 - **Layout there is a 12-column grid up to 1560px** (`wide` in `new/ui.ts`), with the features as tiles: the dashboard across the top, alerts and the inspection log under it, then three light tiles. The device rules above still hold inside the tiles. The words and a minimum height set a tile's size, the phone fills its box down to the tile's bottom edge, and the certificate is positioned so it never sets the height.
 - **The kitchen sits beside its two cards, and the three light tiles go three across, only from 1280px.** Below that they stack. Check 1440, 1024, 760 and 390 px, in both languages.

@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 import { WhatsAppButton } from "../contact";
 import { DemoDialog } from "../demo-dialog";
-import { structured } from "../home";
+import { structured } from "@/lib/structured-data";
 import { Demo } from "./demo";
 import { Features } from "./features";
 import { Hero } from "./hero";
@@ -15,7 +15,7 @@ const HOME = "/";
 
 /**
  * The home page, in English or Arabic: a 12-column grid up to 1560px, with the three features as tiles.
- * It replaced the first home page (`../home.tsx`) on 9 Dec 2026; that one's search data is reused here.
+ * It replaced the first home page on 9 Dec 2026; the search data is in `src/lib/structured-data.ts`.
  */
 export function HomeNew({ locale }: { locale: Locale }) {
   return (

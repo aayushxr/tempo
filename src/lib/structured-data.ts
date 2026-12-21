@@ -1,17 +1,6 @@
+import { QUESTIONS } from "@/components/watch/questions";
 import { type Locale, localePath, tr } from "@/lib/i18n";
 import { PHONE, SITE_URL } from "@/lib/site";
-
-import { WhatsAppButton } from "./contact";
-import { Demo } from "./demo";
-import { DemoDialog } from "./demo-dialog";
-import { LogSection } from "./log-section";
-import { NoMoreLogs } from "./no-more-logs";
-import { Package } from "./package";
-import { QUESTIONS, Questions } from "./questions";
-import { Reports } from "./reports";
-import { TopBar } from "./top-bar";
-import { VideoHero } from "./video-hero";
-import { WhatsAppAlerts } from "./whatsapp-alerts";
 
 /** What search engines read about natour: the company, the package and its price, and the questions. */
 export const structured = (locale: Locale) => ({
@@ -64,30 +53,3 @@ export const structured = (locale: Locale) => ({
     },
   ],
 });
-
-/** The home page, in English or Arabic. */
-export function Home({ locale }: { locale: Locale }) {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structured(locale)).replace(/</g, "\\u003c"),
-        }}
-      />
-      <TopBar locale={locale} />
-      <main className="flex-1">
-        <VideoHero locale={locale} />
-        <NoMoreLogs locale={locale} />
-        <WhatsAppAlerts locale={locale} />
-        <Reports locale={locale} />
-        <LogSection locale={locale} />
-        <Package locale={locale} />
-        <Questions locale={locale} />
-        <Demo locale={locale} />
-      </main>
-      <DemoDialog locale={locale} />
-      <WhatsAppButton locale={locale} />
-    </>
-  );
-}
