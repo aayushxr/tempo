@@ -29,3 +29,10 @@ export const DASHBOARD_CHIPS = [
   { icon: RefreshCwIcon, name: "Syncs every 5 minutes" },
   { icon: MailIcon, name: "Scheduled reports to your inbox" },
 ];
+
+/** What happens after the details form is sent, beside the form at the foot of the home page. Every step is a claim the site already makes. */
+export const DEMO_STEPS = [
+  "Send your details.",
+  "We’ll call you within 24 hours.",
+  "We fit the sensors in one visit.",
+];

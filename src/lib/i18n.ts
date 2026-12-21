@@ -258,6 +258,8 @@ const AR: Record<string, string> = {
   Done: "تم",
   "We’ll call you within 24 hours.": "سنتصل بك خلال 24 ساعة.",
   "Prefer to talk?": "هل تفضّل التحدث معنا؟",
+  "Send your details.": "أرسل بياناتك.",
+  "We fit the sensors in one visit.": "نركّب الحساسات في زيارة واحدة.",
   Close: "إغلاق",
   "Enter your name.": "أدخل اسمك.",
   "Enter your restaurant name.": "أدخل اسم المطعم.",
