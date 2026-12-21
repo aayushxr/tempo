@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import type { Locale } from "@/lib/i18n";
 
 import { WhatsAppButton } from "../contact";
@@ -29,12 +31,25 @@ export function HomeNew({ locale }: { locale: Locale }) {
       <Nav locale={locale} home={HOME} />
       <main id="main" className="flex-1">
         <Hero locale={locale} />
-        <Kitchen locale={locale} />
-        <Features locale={locale} />
-        <Package locale={locale} />
-        <Questions locale={locale} />
-        <Demo locale={locale} home={HOME} />
+        {/*
+         * Nothing below waits for data, so these never show a fallback. Each boundary lets the browser bring one
+         * part of the page to life at a time, and take a tap in between, instead of the whole page in one long task.
+         */}
+        <Suspense>
+          <Kitchen locale={locale} />
+        </Suspense>
+        <Suspense>
+          <Features locale={locale} />
+        </Suspense>
+        <Suspense>
+          <Package locale={locale} />
+          <Questions locale={locale} />
+        </Suspense>
+        <Suspense>
+          <Demo locale={locale} home={HOME} />
+        </Suspense>
       </main>
+      {/* Outside the boundaries above, so the pop-up is ready as soon as the first link can be tapped. */}
       <DemoDialog locale={locale} />
       <WhatsAppButton locale={locale} />
     </>

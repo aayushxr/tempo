@@ -1,7 +1,8 @@
 "use client";
 
 import { XIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,16 @@ import { DemoForm } from "./demo-form";
 import { type Locale, translator } from "@/lib/i18n";
 
 const DIALOG = "demo-dialog";
+/**
+ * Whether the pop-up has been asked for yet. It is kept here, not in the pop-up, so a tap that lands before the
+ * pop-up has come to life is not lost: the pop-up reads it when it does.
+ */
+let asked = false;
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
 
 /** The background videos the pop-up paused, so closing it starts the same ones again. */
 const paused = new Set<HTMLVideoElement>();
@@ -47,6 +58,13 @@ export function openDemo(event: {
     (event.button ?? 0) !== 0
   )
     return;
+  // Until the pop-up has come to life (a tap in the page's first moments), the link scrolls to the form instead.
+  if (listeners.size === 0) return;
+  if (!asked) {
+    asked = true;
+    // Build the form before the pop-up shows, so it never opens empty.
+    flushSync(() => listeners.forEach((listener) => listener()));
+  }
   const dialog = document.getElementById(DIALOG);
   if (!(dialog instanceof HTMLDialogElement)) return;
   event.preventDefault();
@@ -62,9 +80,12 @@ function Sheet({
   title,
   note,
   close,
+  ready,
   children,
 }: {
   id: string;
+  /** Whether the pop-up has been opened once: until then it is an empty, closed dialog. */
+  ready: boolean;
   title: ReactNode;
   note?: ReactNode;
   /** The name of the close button, for screen readers. */
@@ -84,36 +105,55 @@ function Sheet({
         "w-[min(48rem,calc(100vw-2rem))]",
       )}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-line px-6 pt-6 pb-5">
-        <div>
-          <h2
-            id={`${id}-title`}
-            // Tight tracking only on the English: on Arabic it crushes the joined letters.
-            className="text-2xl leading-tight font-extrabold tracking-[-0.03em] text-balance rtl:leading-snug rtl:tracking-normal"
-          >
-            {title}
-          </h2>
-          {note && <p className="mt-1 text-[15px] text-ink-muted">{note}</p>}
-        </div>
-        <button
-          type="button"
-          aria-label={close}
-          onClick={(event) => event.currentTarget.closest("dialog")?.close()}
-          className="-me-2.5 -mt-1.5 grid size-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600"
-        >
-          <XIcon aria-hidden className="size-5" strokeWidth={2.25} />
-        </button>
-      </div>
-      <div className="px-6 pt-5 pb-6">{children}</div>
+      {ready && (
+        <>
+          <div className="flex items-start justify-between gap-4 border-b border-line px-6 pt-6 pb-5">
+            <div>
+              <h2
+                id={`${id}-title`}
+                // Tight tracking only on the English: on Arabic it crushes the joined letters.
+                className="text-2xl leading-tight font-extrabold tracking-[-0.03em] text-balance rtl:leading-snug rtl:tracking-normal"
+              >
+                {title}
+              </h2>
+              {note && (
+                <p className="mt-1 text-[15px] text-ink-muted">{note}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label={close}
+              onClick={(event) =>
+                event.currentTarget.closest("dialog")?.close()
+              }
+              className="-me-2.5 -mt-1.5 grid size-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600"
+            >
+              <XIcon aria-hidden className="size-5" strokeWidth={2.25} />
+            </button>
+          </div>
+          <div className="px-6 pt-5 pb-6">{children}</div>
+        </>
+      )}
     </dialog>
   );
 }
 
+/**
+ * The pop-up stays empty until it is first opened: most visits never open it, and building a second copy of the
+ * form (with its list of every country) with the page held up the phone's first seconds. It is built in the same
+ * moment it opens, so nobody sees it empty.
+ */
 export function DemoDialog({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => asked,
+    () => false,
+  );
   return (
     <Sheet
       id={DIALOG}
+      ready={ready}
       close={t("Close")}
       title={
         // The same promise as the heading of the section at the foot of the page.
