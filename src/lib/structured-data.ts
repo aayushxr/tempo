@@ -1,7 +1,7 @@
 import { QUESTIONS } from "@/components/watch/questions";
 import { type Locale, localePath, tr } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/pages";
-import { PHONE, SITE_URL } from "@/lib/site";
+import { EMAIL, PHONE, SITE_URL } from "@/lib/site";
 
 /** One id per thing, so every page's data points at the same company and site. */
 const ORG = `${SITE_URL}/#org`;
@@ -22,11 +22,13 @@ const organization = {
   url: SITE_URL,
   logo: `${SITE_URL}/brand/natour-logo.svg`,
   telephone: PHONE,
+  email: EMAIL,
   areaServed: AREA,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     telephone: PHONE,
+    email: EMAIL,
     areaServed: "QA",
     availableLanguage: ["English", "Arabic"],
   },
