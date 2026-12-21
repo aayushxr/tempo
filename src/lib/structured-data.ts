@@ -20,7 +20,13 @@ const organization = {
   name: "natour",
   alternateName: "ناطور",
   url: SITE_URL,
-  logo: `${SITE_URL}/brand/natour-logo.svg`,
+  // A square PNG: Google's logo guidelines ask for a raster image of at least 112×112, not an SVG.
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/brand/natour-logo-512.png`,
+    width: 512,
+    height: 512,
+  },
   telephone: PHONE,
   email: EMAIL,
   areaServed: AREA,

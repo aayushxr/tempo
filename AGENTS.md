@@ -63,3 +63,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **The copy is built in `src/lib/markdown.ts`.** Privacy and the temperature rules read their copy objects, so they follow on their own. The home page's lines are repeated there and run through `t()`: **when you change, add or remove home-page copy, change `markdown.ts` in the same commit.** Mock-ups (phone messages, dashboard readings, the sample log, the kitchen) stay out: their names and numbers are examples, not facts.
 - **The public pages are listed once, in `src/lib/pages.ts`** (the sitemap, `/llms.txt` and the `.md` routes read it). A new public page also needs a builder in `markdown.ts`, its addresses in the matcher in `src/proxy.ts`, and the `Vary` list in `next.config.ts`.
 - **Check with `node scripts/check-markdown.mjs [base URL]`** against a running server after any copy change: it fails when a line in a `.md` is no longer on its page, a heading on the page is missing from the `.md`, or a mock-up value slipped in.
+
+## Search engines
+
+- **Search data (JSON-LD) is in `src/lib/structured-data.ts`**: the company, the site, the package and the questions on the home page, and a dated page with breadcrumbs on the rules and privacy pages. The dates come from `modified` in `src/lib/pages.ts`, which must match the date each page shows.
+- **Share cards:** `src/app/opengraph-image.png` for English and `public/opengraph-image-ar.png` for Arabic (chosen in `src/lib/meta.ts`). If the headline or the kit picture changes, redo both.
+- **After a deploy that changes copy, run `node scripts/indexnow.mjs`** so Bing (and through it ChatGPT search and Copilot) recrawls the pages. The key file in `public/` must stay.
+- **`Vary: Accept` does not reach the HTML pages:** Next.js replaces the header, from `next.config.ts` and from the proxy alike. Vercel's own cache keeps HTML and Markdown apart, so this is known and left.
+

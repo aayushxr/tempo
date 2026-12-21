@@ -21,8 +21,9 @@ const SHARE_ALT: Record<Locale, string> = {
   en: "natour: watching your walk-in chiller at 3am. Temperature monitoring for kitchens in Qatar, with the natour sensors and base station.",
   ar: "ناطور: يراقب غرفة التبريد عندك في الثالثة فجرًا. مراقبة درجات الحرارة للمطابخ في قطر، مع حساسات natour والمحطة الأساسية.",
 };
+/** The share card: the English one, or the Arabic one (same picture, the words in Arabic and on the right). */
 const shareImage = (locale: Locale) => ({
-  url: "/opengraph-image.png",
+  url: locale === "ar" ? "/opengraph-image-ar.png" : "/opengraph-image.png",
   width: 1200,
   height: 630,
   alt: SHARE_ALT[locale],
