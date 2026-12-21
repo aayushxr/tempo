@@ -10,7 +10,7 @@
  * When the home page's copy changes, change it here too. `node scripts/check-markdown.mjs` fails when a line here is
  * no longer on the page, or a heading on the page is missing here.
  */
-import { ALERT_CHANNELS, ALERT_LINES, DASHBOARD_CHIPS, DEMO_STEPS } from "@/components/watch/feature-copy";
+import { ALERT_CHANNELS, ALERT_LINES, DASHBOARD_CHIPS } from "@/components/watch/feature-copy";
 import { PRIVACY } from "@/components/watch/privacy-page";
 import { QUESTIONS } from "@/components/watch/questions";
 import { AUTHORITY_URL, CODE_URL, RULES } from "@/components/watch/rules-page";
@@ -87,7 +87,6 @@ function home(locale: Locale) {
 
     `## ${t("Save your team 15 hours a month.")} ${t("Book a demo now.")}`,
     `[${t("Book a demo")}](${page}#demo)`,
-    DEMO_STEPS.map((step) => `- ${t(step)}`).join("\n"),
     `${t("Prefer to talk?")}`,
     `- ${PHONE}\n- [${t("WhatsApp")}](${whatsappUrl(locale)})`,
   ]);

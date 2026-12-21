@@ -7,12 +7,11 @@ import { PHONE, PHONE_HREF } from "@/lib/site";
 
 import { WhatsAppGlyph, WhatsAppLink } from "../contact";
 import { DemoForm } from "../demo-form";
-import { DEMO_STEPS } from "../feature-copy";
 import { SECTIONS, wide } from "./ui";
 
-/** The phone and WhatsApp links under the steps. Tall enough to tap. */
+/** The phone and WhatsApp links in the line under the form. Tall enough to tap. */
 const REACH =
-  "inline-flex min-h-11 items-center gap-2 rounded font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex min-h-11 items-center gap-1.5 rounded px-1 font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 /** Footer links: each is tall enough to tap (44px). */
 const FOOT_LINK =
   "inline-flex min-h-11 items-center rounded px-2 font-medium text-white/85 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -41,62 +40,35 @@ export function Demo({
     </a>
   );
   return (
-    <div className="bg-violet-950 bg-[radial-gradient(70%_50%_at_20%_0%,rgb(102_52_238/0.28),transparent_70%)] text-white rtl:bg-[radial-gradient(70%_50%_at_80%_0%,rgb(102_52_238/0.28),transparent_70%)]">
-      {/* No card: the words and the three steps on one side, the form straight on the dark ground on the other.
-          On a phone the steps come first, then the form. */}
+    <div className="bg-violet-950 bg-[radial-gradient(60%_45%_at_50%_30%,rgb(102_52_238/0.32),transparent_70%)] text-white">
+      {/* Centred and form-first: the headline on one line across the top (on a laptop), the form under it, and
+          the phone and WhatsApp as one quiet line for those who would rather talk. */}
       <section id="demo" aria-labelledby="demo-title" className="scroll-mt-16">
         {/* Less room at the foot than the top: the footer brings its own, and the two stacked looked empty. */}
-        <div
-          className={`${wide.wrap} pt-16 pb-12 sm:pt-20 sm:pb-16 lg:pt-28 lg:pb-24`}
-        >
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 [&>*]:min-w-0">
-            <div className="lg:col-span-5">
-              <h2 id="demo-title" className={`${wide.title} xl:text-[3.25rem]`}>
-                {t("Save your team 15 hours a month.")}{" "}
-                <span className="block text-mint-400">
-                  {t("Book a demo now.")}
-                </span>
-              </h2>
-              <ol className="mt-10 border-t border-white/10">
-                {DEMO_STEPS.map((step, i) => (
-                  <li
-                    key={step}
-                    className="flex items-baseline gap-5 border-b border-white/10 py-5"
-                  >
-                    <span
-                      dir="ltr"
-                      className="tabular font-mono text-sm text-mint-400"
-                    >
-                      0{i + 1}
-                    </span>
-                    <span className="text-lg font-semibold">{t(step)}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-violet-200">
-                <span className="w-full">{t("Prefer to talk?")}</span>
-                <a href={PHONE_HREF} className={`${REACH} tabular`}>
-                  <PhoneIcon
-                    aria-hidden
-                    className="size-4"
-                    strokeWidth={2.25}
-                  />
-                  <bdi dir="ltr">{PHONE}</bdi>
-                </a>
-                <WhatsAppLink locale={locale} className={REACH}>
-                  <WhatsAppGlyph className="size-4" />
-                  {t("WhatsApp")}
-                </WhatsAppLink>
-              </p>
-            </div>
-            <div className="lg:col-span-7 lg:pt-3">
-              <DemoForm
-                locale={locale}
-                look="dark"
-                submit={t("Request my demo")}
-              />
-            </div>
+        <div className={`${wide.wrap} pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-28 lg:pb-16`}>
+          <h2 id="demo-title" className={`${wide.title} text-center`}>
+            <span className="block lg:whitespace-nowrap">
+              {t("Save your team 15 hours a month.")}
+            </span>{" "}
+            <span className="block text-mint-400">{t("Book a demo now.")}</span>
+          </h2>
+          <div className="mx-auto mt-10 max-w-[45rem] rounded-3xl bg-paper p-5 text-ink shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:mt-12 sm:p-8">
+            <DemoForm locale={locale} submit={t("Request my demo")} />
           </div>
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[15px] text-violet-200 sm:mt-9">
+            <span className="w-full sm:w-auto">{t("Prefer to talk?")}</span>
+            <a href={PHONE_HREF} className={`${REACH} tabular`}>
+              <PhoneIcon aria-hidden className="size-4" strokeWidth={2.25} />
+              <bdi dir="ltr">{PHONE}</bdi>
+            </a>
+            <span aria-hidden className="text-white/30">
+              ·
+            </span>
+            <WhatsAppLink locale={locale} className={REACH}>
+              <WhatsAppGlyph className="size-4" />
+              {t("WhatsApp")}
+            </WhatsAppLink>
+          </p>
         </div>
       </section>
 

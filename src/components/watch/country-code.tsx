@@ -48,7 +48,6 @@ export function CountryCode({
   defaultValue,
   label,
   bare,
-  dark,
   locale = "en",
 }: {
   name: string;
@@ -58,8 +57,6 @@ export function CountryCode({
   locale?: Locale;
   /** No border of its own: it sits inside a box shared with the number. */
   bare?: boolean;
-  /** Light text, for a box on the dark ground. */
-  dark?: boolean;
 }) {
   const uid = useId();
   const t = translator(locale);
@@ -185,14 +182,12 @@ export function CountryCode({
             ? "h-[3rem] rounded-l-lg focus-visible:bg-violet-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-600"
             : "h-12 rounded-lg border border-line bg-paper hover:border-ink/25 focus-visible:border-violet-600 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-violet-600/20",
           open && (bare ? "bg-violet-50" : "border-violet-600"),
-          dark && "text-white focus-visible:bg-white/10 focus-visible:outline-mint-400",
-          dark && open && "bg-white/10",
         )}
       >
         <Flag iso={country.iso} className="size-5" />+{country.code}
         <ChevronDownIcon
           aria-hidden
-          className={cn("size-4 transition-transform", dark ? "text-white/60" : "text-ink-muted", open && "rotate-180")}
+          className={cn("size-4 text-ink-muted transition-transform", open && "rotate-180")}
           strokeWidth={2.25}
         />
       </button>
