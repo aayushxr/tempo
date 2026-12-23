@@ -25,7 +25,7 @@ const KEY_FACTS = [
   "Serves commercial kitchens in Doha, Qatar: fridges, freezers and cold rooms (cold units only).",
   "A wireless sensor sits inside each fridge and freezer and checks the temperature every 5 minutes. One base station per kitchen sends the readings to a live dashboard.",
   "Alerts go out by WhatsApp, SMS and phone call the minute a unit goes out of range.",
-  "Each month natour signs off the kitchen's temperature inspection log, ready to show an MOPH (Ministry of Public Health) inspector.",
+  "Each month natour signs off the kitchen's temperature inspection log, ready to show a General Authority for Food Safety inspector.",
   "Price: QAR 399 per month per kitchen, for 1 base station and 15 wireless sensors. Additional sensors are QAR 25 per month each.",
   "No commitment and no setup fees. Everything is installed in one visit; nothing is wired into the fridges or freezers.",
 ];

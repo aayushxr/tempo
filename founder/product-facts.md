@@ -14,7 +14,7 @@ What we can say in public, in English and Arabic. Confirmed by Salim on 9 Dec 20
 - Don't disclose how alerts are decided in public material: no excursion definitions or timings.
 
 ## Records
-- natour signs off the inspection log each month, ready to show an inspector. The website says MOPH recognises natour as a valid temperature record.
+- natour signs off the inspection log each month, ready to show an inspector. The website says the General Authority for Food Safety (GAFS), which took over food safety from MOPH in Nov 2026, recognises natour as a valid temperature record.
 - In a power or internet cut, the sensors keep recording on their own. The customer is told straight away that the connection is lost, and every missed reading is uploaded once it is back.
 - The dashboard syncs every 5 minutes, sends scheduled reports by email, and shows all of a customer's kitchens in one place.
 

@@ -9,8 +9,8 @@ const TITLE = {
   ar: "natour | مراقبة درجات الحرارة لمطابخ المطاعم في قطر",
 };
 const DESCRIPTION = {
-  en: "A wireless sensor in every fridge and freezer. A WhatsApp alert the moment one goes out of range, and a temperature log ready for MOPH.",
-  ar: "حساس لاسلكي في كل ثلاجة وفريزر. تنبيه على واتساب لحظة خروج أي منها عن نطاقه، وسجل حرارة جاهز لوزارة الصحة العامة.",
+  en: "A wireless sensor in every fridge and freezer. A WhatsApp alert the moment one goes out of range, and a temperature log ready for the General Authority for Food Safety.",
+  ar: "حساس لاسلكي في كل ثلاجة وفريزر. تنبيه على واتساب لحظة خروج أي منها عن نطاقه، وسجل حرارة جاهز للهيئة العامة لسلامة الغذاء.",
 };
 
 /** The site's one-line description in each language, as search results show it. */

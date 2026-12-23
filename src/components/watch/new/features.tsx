@@ -225,7 +225,7 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
                     className="size-4 text-violet-200"
                     strokeWidth={2.25}
                   />
-                  {t("MOPH compliant")}
+                  {t("GAFS compliant")}
                 </p>
               </div>
             </div>

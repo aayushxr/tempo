@@ -64,8 +64,8 @@ export const structured = (locale: Locale) => ({
           : "natour temperature monitoring",
       description:
         locale === "ar"
-          ? "حساس لاسلكي في كل ثلاجة وفريزر، وتنبيه على واتساب عند خروج أي منها عن نطاقه، وسجل حرارة شهري جاهز لوزارة الصحة العامة."
-          : "Wireless sensors in every fridge and freezer, WhatsApp alerts when one goes out of range, and a monthly temperature log ready for MOPH.",
+          ? "حساس لاسلكي في كل ثلاجة وفريزر، وتنبيه على واتساب عند خروج أي منها عن نطاقه، وسجل حرارة شهري جاهز للهيئة العامة لسلامة الغذاء."
+          : "Wireless sensors in every fridge and freezer, WhatsApp alerts when one goes out of range, and a monthly temperature log ready for the General Authority for Food Safety.",
       url: absoluteUrl(localePath(locale, "/")),
       brand: { "@id": ORG },
       image: `${SITE_URL}/photos/kit.png`,

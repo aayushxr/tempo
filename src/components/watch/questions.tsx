@@ -5,8 +5,8 @@ import { type Locale, translator } from "@/lib/i18n";
 
 export const QUESTIONS = [
   {
-    q: "Is natour recognised by MOPH?",
-    a: "Yes. MOPH recognises natour as a valid temperature record. Each month natour signs off your inspection log, ready to show an inspector.",
+    q: "Is natour recognised by the General Authority for Food Safety?",
+    a: "Yes. The General Authority for Food Safety recognises natour as a valid temperature record. Each month natour signs off your inspection log, ready to show an inspector.",
   },
   {
     q: "Do we need to change our equipment?",

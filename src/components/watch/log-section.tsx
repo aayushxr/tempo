@@ -348,7 +348,7 @@ export function LogSection({ locale = "en" }: { locale?: Locale }) {
               {t("Every reading,")}{" "}
               <span className="text-mint-400">{t("certified by natour.")}</span>
             </p>
-            {/* The log file first, flush with the heading, and the MOPH tag under it. */}
+            {/* The log file first, flush with the heading, and the GAFS tag under it. */}
             <div className="mt-3.5 flex flex-col items-start gap-3 sm:mt-7">
               <PdfCard locale={locale} />
               <p className="inline-flex items-center gap-2 rounded-lg bg-white/10 py-2 ps-3 pe-3.5 text-sm font-semibold">
@@ -357,7 +357,7 @@ export function LogSection({ locale = "en" }: { locale?: Locale }) {
                   className="size-4 text-violet-200"
                   strokeWidth={2.25}
                 />
-                {t("MOPH compliant")}
+                {t("GAFS compliant")}
               </p>
             </div>
           </div>

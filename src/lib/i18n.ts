@@ -101,7 +101,7 @@ const AR: Record<string, string> = {
   "inspection log": "معتمد",
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
-  "MOPH compliant": "مطابق لاشتراطات MOPH",
+  "GAFS compliant": "مطابق لاشتراطات الهيئة العامة لسلامة الغذاء",
   "Certified · 8 pages · 161 KB": "معتمد · 8 صفحات · 180 كيلوبايت",
   "Download a sample inspection log (PDF)": "تنزيل نموذج لسجل التفتيش بصيغة PDF",
   "Certificate of": "شهادة",
@@ -134,9 +134,9 @@ const AR: Record<string, string> = {
 
   // Questions
   "Commonly asked questions": "الأسئلة الشائعة",
-  "Is natour recognised by MOPH?": "هل natour معتمد لدى وزارة الصحة العامة؟",
-  "Yes. MOPH recognises natour as a valid temperature record. Each month natour signs off your inspection log, ready to show an inspector.":
-    "نعم. تعتمد وزارة الصحة العامة natour سجلًا صالحًا لدرجات الحرارة. ويوقّع natour سجل التفتيش لمطبخك كل شهر، ليكون جاهزًا للعرض على المفتش.",
+  "Is natour recognised by the General Authority for Food Safety?": "هل natour معتمد لدى الهيئة العامة لسلامة الغذاء؟",
+  "Yes. The General Authority for Food Safety recognises natour as a valid temperature record. Each month natour signs off your inspection log, ready to show an inspector.":
+    "نعم. تعتمد الهيئة العامة لسلامة الغذاء natour سجلًا صالحًا لدرجات الحرارة. ويوقّع natour سجل التفتيش لمطبخك كل شهر، ليكون جاهزًا للعرض على المفتش.",
   "Do we need to change our equipment?": "هل نحتاج إلى تغيير أجهزتنا؟",
   "No. The sensors are wireless and sit inside each unit. We install everything in one visit, and nothing is wired into your fridges or freezers.":
     "لا. الحساسات لاسلكية وتوضع داخل كل جهاز. نركّب كل شيء في زيارة واحدة، ولا نوصل أي أسلاك بثلاجاتك أو فريزراتك.",
