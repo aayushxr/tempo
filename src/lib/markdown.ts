@@ -21,7 +21,7 @@ import { EMAIL, PHONE, SITE_URL, whatsappUrl } from "@/lib/site";
 
 /** The facts strip under the hero. A copy of `FACTS` in `new/hero.tsx`, which is a client module. */
 const HERO_FACTS = [
-  ["GAFS compliant", "audited logs ready for inspection"],
+  ["Food Safety Authority compliant", "audited logs ready for inspection"],
   ["Real-time monitoring", "from every unit, day and night"],
   ["Easy installation", "nothing wired into your equipment"],
   ["24/7 support", "included in every package"],
@@ -68,7 +68,7 @@ function home(locale: Locale) {
     `${t("Alerts are sent by")}:\n${ALERT_CHANNELS.map((c) => `- ${t(c.name)}`).join("\n")}`,
     `### ${t("Certified")} ${t("inspection log")}`,
     `${t("Every reading,")} ${t("certified by natour.")}`,
-    `- ${t("GAFS compliant")}`,
+    `- ${t("Food Safety Authority compliant")}`,
     `### ${t("No reply? It moves up your list.")}`,
     t("You decide who gets each alert. If nobody acts on it, it goes to the next person."),
     `### ${t("Power cut? Still recording.")}`,

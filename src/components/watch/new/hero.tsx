@@ -24,7 +24,7 @@ const WORDS = ["walk-in chiller", "main fridge", "freezer", "prep fridge"];
 const FACTS = [
   {
     icon: ShieldCheckIcon,
-    title: "GAFS compliant",
+    title: "Food Safety Authority compliant",
     note: "audited logs ready for inspection",
   },
   {
