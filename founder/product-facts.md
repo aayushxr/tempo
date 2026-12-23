@@ -20,4 +20,5 @@ What we can say in public, in English and Arabic. Confirmed by Salim on 9 Dec 20
 
 ## Service
 - 24/7 customer support is included in every package.
+- Support is in Arabic and English, from a local team in Doha (confirmed by Salim on 21 Dec 2026).
 - Price and package: see pricing.md.

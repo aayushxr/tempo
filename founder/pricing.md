@@ -21,6 +21,15 @@ A kitchen that needs 2 base stations + 20 sensors takes the **premium package at
 
 The business plan assumes half of restaurants take standard and half premium, so the average restaurant pays QAR 499 a month.
 
+## Add-ons (confirmed by Salim, 22 Dec 2026)
+
+| Add-on | Price |
+|---|---|
+| Extra sensor | QAR 25 per sensor per month |
+| Extra base station, without moving to premium | QAR 150 per base station per month |
+
+**What to say where.** Marketing and the website show only the standard package. In public copy, say that additional base stations and sensors are chargeable, without prices. Premium (QAR 599) and the base-station add-on (QAR 150) are not advertised: give them only when a customer asks, for example in a DM. Use all three prices (standard, premium, add-ons) in any financial model.
+
 ## What a kit costs natour
 
 natour keeps ownership of the hardware. Supplier: MOKO.
@@ -43,6 +52,6 @@ At QAR 399 a month, a standard kit pays for itself in a little over a month.
 | Marketing ($1,000) | 3,640 |
 | Cloud hosting | 300 |
 | Phone line | 150 |
-| Salaries | 0. Partners are paid only through dividends |
+| Salaries | 0. Annual dividend payments, depending on the ownership structure |
 
 Not yet in the figures: replacement batteries from year 2, insurance, calibration certificates, year-end accounts, and 10% corporate tax on profit.
