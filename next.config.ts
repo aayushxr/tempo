@@ -66,6 +66,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/new", destination: "/", permanent: true },
       { source: "/ar/new", destination: "/ar", permanent: true },
+      // Short link in the Instagram bio; keeps the visit tagged as coming from Instagram.
+      { source: "/ig", destination: "/?utm_source=instagram&utm_medium=bio", permanent: false },
     ];
   },
   // The old address shows a plain black page: every path on natour.jix.es is answered with public/black.html.
