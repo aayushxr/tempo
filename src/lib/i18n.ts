@@ -102,7 +102,7 @@ const AR: Record<string, string> = {
   "Every reading,": "كل قراءة،",
   "certified by natour.": "معتمدة من natour.",
   "Food Safety Authority compliant": "مطابق لاشتراطات هيئة سلامة الغذاء",
-  "Certified · 8 pages · 161 KB": "معتمد · 8 صفحات · 180 كيلوبايت",
+  "Sample · 5 pages · 203 KB": "نموذج · 5 صفحات · 99 كيلوبايت",
   "Download a sample inspection log (PDF)": "تنزيل نموذج لسجل التفتيش بصيغة PDF",
   "Certificate of": "شهادة",
   "Temperature Compliance": "مطابقة درجات الحرارة",

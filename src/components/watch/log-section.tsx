@@ -317,7 +317,7 @@ export function PdfCard({ locale }: { locale: Locale }) {
           {file.label}
         </bdi>
         <span className="block text-xs text-ink-muted">
-          {t("Certified · 8 pages · 161 KB")}
+          {t("Sample · 5 pages · 203 KB")}
         </span>
       </span>
       <DownloadIcon
