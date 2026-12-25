@@ -9,7 +9,7 @@ The website (www.natour.tech) is final and is the source of truth for the produc
 | [product-facts.md](product-facts.md) | The claims we're allowed to make in public, and the ones we aren't |
 | [pricing.md](pricing.md) | The standard (QAR 399) and premium (QAR 599) packages, and what a kit costs natour |
 | [numbers.json](numbers.json) | Unit economics input for the founder-cfo skill |
-| business-plan.md | Ownership, roles, start-up budget, cash plan and partner rules. **Private: not in git** |
+| business-plan.md | Who does what, start-up budget and cash plan. Ownership is still to be discussed. **Private: not in git** |
 | [competitors.md](competitors.md), [competitors.csv](competitors.csv), [monitorly.md](monitorly.md) | Who a Doha kitchen buys from today (checked 5 Dec 2026) |
 | [customer.json](customer.json) | The buyer profile for the consumer-panel skill |
 | research/ | Raw competitor notes with links |

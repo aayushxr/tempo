@@ -31,7 +31,7 @@
 
 | English | Arabic |
 |---------|--------|
-| Always on watch. | دايمًا على الحراسة. |
+| Always on watch. | عين لا تنام. |
 | Your kitchen's watchman, day and night. | ناطور مطبخك، ليل نهار. |
 
 ---

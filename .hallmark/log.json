@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "narrative-workflow",
+  "theme": "ultraviolet",
+  "axes": "dark/geometric-sans/cool",
+  "hero": "ledge",
+  "nav": "masthead",
+  "footer": "index columns",
+  "imagery": "product built",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "night chart hero, pinned alert run, kit split with hairline router, units table, record split, faq rows, violet form band",
+  "sections": [
+   "hero:night-chart",
+   "pinned:alert-run",
+   "split:kit",
+   "table:units",
+   "split:record",
+   "rows:faq",
+   "band:form",
+   "footer"
+  ],
+  "signature": "one example night in a walk-in chiller, scrubbable, alert at 02:05 against the 06:00 check",
+  "waived": [
+   "80",
+   "82"
+  ],
+  "prompt": "natour landing page, food-safety temperature monitoring for Qatar, book a demo",
+  "date": "2026-12-03",
+  "mode": "build"
+ }
+]

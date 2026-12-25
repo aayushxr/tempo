@@ -2,14 +2,16 @@
 
 ## What natour is
 
-natour (ناطور, natour.tech) sells wireless temperature monitoring to commercial kitchens in Qatar, starting with Doha. A small sensor sits inside each fridge, freezer and cold room (cold units only, never hot-holding). One base station per kitchen sends the readings to a live dashboard. Alerts go out by WhatsApp, SMS and phone call, and natour signs off a monthly inspection log for MOPH inspectors. The price is QAR 399 a month per kitchen for 1 base station and 15 sensors, with extra sensors at QAR 25 a month (a premium package, 2 base stations and 20 sensors, is QAR 599 but is not on the website), no commitment and no setup fee. The team is Salim (sales, marketing, finance), Aayush (platform, hardware supply) and Abir (installation, support).
+natour (ناطور, natour.tech) sells wireless temperature monitoring to commercial kitchens in Qatar, starting with Doha. A small sensor sits inside each fridge, freezer and cold room (cold units only, never hot-holding). One base station per kitchen sends the readings to a live dashboard. Alerts go out by WhatsApp, SMS and phone call, and natour signs off a monthly inspection log for food safety inspectors (the General Authority for Food Safety, GAFS). The price is QAR 399 a month per kitchen for 1 base station and 15 sensors, with extra sensors at QAR 25 a month (a premium package, 2 base stations and 20 sensors, is QAR 599 but is not on the website), no commitment and no setup fee. The team is Salim (sales, marketing, finance), Rory (closing deals, account management, hardware ordering, finance), Aayush (platform, hardware supply) and Abir (installation, support).
+
+**Why it matters: natour turns a very manual job into a fully digital one.** Restaurants usually have staff walk round, read each fridge and freezer, and write the temperature on a paper sheet. natour does it automatically: the sensors take the readings, the log fills itself in, and the right person is told when something is wrong. Lead with this in sales, outreach and marketing.
 
 **The website is final and is the source of truth** for the product, the offer and the price. Business documents follow it, not the other way round.
 
 ## Where things are
 
 - `founder/`: the business files. Start with `founder/README.md`, then `idea.md` (what natour is), `pitch.md`, `product-facts.md` (what we may and may not claim in public), `pricing.md` and `competitors.md`. The founder skills in `.claude/skills/` read and write these by name, so keep the names.
-- `founder/business-plan.md`: ownership, budget and cash plan. Private and in `.gitignore`: never commit it, and never copy partner shares or investment figures into a tracked file.
+- `founder/business-plan.md`: who does what, budget and cash plan (ownership is still to be discussed). Private and in `.gitignore`: never commit it, and never copy partner shares or investment figures into a tracked file.
 - `founder/archive/`: superseded work (the old QAR 569 offer, board vote, buyer panels). Don't treat it as current.
 - `docs/brand-guidelines.md`: the brand. `docs/research/`: competitor research.
 - `src/`: the website (Next.js). Its rules are below.
@@ -32,6 +34,50 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Working with Salim
+
+- **Keep replies short and in plain words.** Do what is clear and say what was done. Don't re-argue a decision Salim has made or ask again about something already answered.
+- **Go above and beyond on the work, not on the explanation.** Do the research first (real examples, the experts in that field, top-rated tools), then build.
+- **Keep it simple.** When unsure, take things out. The usual feedback is that something is too complicated or says more than we know.
+- **Nothing should look or read like AI made it.** Use realistic sample data with a few real-looking flags, and plain wording.
+- **Show the actual thing before it goes out**: the real email, WhatsApp, post or page, with a link or a test send. Sending to customers, approving drafts and posting wait for Salim's yes.
+- **Everything runs on the server**, not Salim's Mac. Leave finished files there and give a link.
+- When asking questions to test a plan, ask one at a time.
+
+# Sales and outreach
+
+## Messages
+
+- **The first email is chosen; use it word for word**, changing only the business name: "Does {name} still write down fridge temperatures by hand? We make that automatic…". It offers a free sample log with their name on it.
+- **Name only WhatsApp as the alert channel** in emails and WhatsApp messages. SMS and phone calls are real and stay on the website; leaving them out keeps the message simple.
+- Say "as soon as something's wrong, even at 3am". Never write "out of range" in outreach, and never say how alerts are decided.
+- No price in the first message. The follow-up gives it: QAR 399 a month per kitchen, 15 sensors, no commitment, no setup fee.
+- Use the short everyday business name, in English letters inside an English email.
+- Never claim to know how a restaurant works today, never invent customers, numbers, fines or incidents, and never say where a contact came from.
+
+## Follow-ups: a long, polite funnel
+
+- **Keep following up, one short idea per email.** The plan is 8 emails over about 3 months, and it stops at any reply, booking or opt-out.
+- **Days 0, 3, 10 and 21, from Salim:** the first email; the backup person and the price; "now or not right now?"; "I may have missed the mark" with four numbered answers to pick from.
+- **Days 45, 52, 66 and 90, from Rory:** a different person takes over ("Salim wrote to you a few weeks ago, I'm checking in"), with a QAR 100 Carrefour gift card for a 15-minute demo. Not live until Rory agrees, has a natour.tech mailbox, and the gift card budget is set.
+- The second sender is always a real person on the team. Never write "this isn't automated" or "sent from my iPhone" on an automated email.
+
+## Volume and channels
+
+- Start at 5 a day and add 1 a day, up to 50. Every email waits for approval. One person per business at a time, and only checked addresses.
+- WhatsApp goes through Kapso (the official API), not wacli. WhatsApp allows a business to message only people who have agreed to it.
+- Outreach is managed from the Outreach page in admin.natour.tech.
+
+# Reports, sample logs and videos
+
+- **Reports show data only.** Unit, limit, lowest, highest, average, when it was above the limit and for how long. No causes, actions, food checks or staff names: we don't know the reason or the context.
+- Look at real temperature reports from the industry before designing one, and keep ours as simple.
+- A sample says SAMPLE on every page. Never say its readings are the restaurant's own.
+- When the report changes, update the website's sample PDFs in English and Arabic too, and any video or mock-up that shows it.
+- **Videos have real background music**, a recorded track from the first second, not generated tones. Use tracks that are free for commercial use and keep the licence note with the files.
+- **What Salim likes in our videos** (25 Dec 2026): the pen-and-paper log turning automatic, the 3am freezer with the WhatsApp messages, and the sensor going on the shelf and the door closing. **Make it clear what natour is, and don't end abruptly.** **End on just the natour logo on a full violet screen**: no phone number, no offer line. For the inspector scene, use the website's certificate, with its CERTIFIED stamp. Captions are plain, everyday English ("It's 3 am. The kitchen is closed.").
+- Product videos may be sent to restaurants by email and WhatsApp once Salim has approved them.
 
 # Website
 
