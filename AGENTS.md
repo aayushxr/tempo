@@ -13,6 +13,7 @@ natour (ناطور, natour.tech) sells wireless temperature monitoring to commer
 - `founder/archive/`: superseded work (the old QAR 569 offer, board vote, buyer panels). Don't treat it as current.
 - `docs/brand-guidelines.md`: the brand. `docs/research/`: competitor research.
 - `src/`: the website (Next.js). Its rules are below.
+- **Older videos, images and documents are on OneDrive**, in `Archive/natour-vps/`. A daily job moves anything in `~/Downloads`, `~/android-lab` and the video folders of `~/natour-workspace` there once nothing in it has changed for 30 days. **If a file isn't where it used to be, look there before saying it's gone:** `onedrive-archive list <words>` finds it and `onedrive-archive get <words>` puts it back in its old place. `onedrive-archive plan` shows what moves next and what never moves.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
