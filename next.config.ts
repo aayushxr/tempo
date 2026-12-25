@@ -55,7 +55,7 @@ const nextConfig: NextConfig = {
       ...["/", "/privacy", "/food-temperature-rules", "/ar", "/ar/privacy", "/ar/food-temperature-rules"].map(
         (source) => ({ source, headers: [{ key: "Vary", value: "Accept" }] }),
       ),
-      ...["video", "photos", "flags", "brand"].map((folder) => ({
+      ...["video", "photos", "flags", "brand", "signature"].map((folder) => ({
         source: `/${folder}/:file*`,
         headers: longLived,
       })),

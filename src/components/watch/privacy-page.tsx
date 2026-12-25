@@ -19,7 +19,7 @@ export const PRIVACY: Record<Locale, Copy> = {
     title: "Privacy policy",
     description:
       "What natour collects, why, and what you can ask us to do with it.",
-    note: "Last updated 5 December 2026",
+    note: "Last updated 23 December 2026",
     sections: [
       {
         title: "What we collect",
@@ -27,6 +27,7 @@ export const PRIVACY: Record<Locale, Copy> = {
           "When you request a demo: your name, your restaurant, your mobile number with its country code, how many branches you have and, if you add them, your email address and a message.",
           "When you call us or message us on WhatsApp: your number and what you tell us.",
           "When you visit this site: anonymous counts of which pages are opened, from which country and kind of device, and whether the form or the WhatsApp button was used. We set no cookies and the counts do not identify you.",
+          "When you type a question on a team member’s page: the question itself, without your name or contact details.",
           "When you use natour: the temperature readings from your sensors, the alerts they raise, and the names and phone numbers of the people you choose to receive those alerts.",
         ],
       },
@@ -34,6 +35,7 @@ export const PRIVACY: Record<Locale, Copy> = {
         title: "Why we collect it",
         body: [
           "We use your demo request, call or message only to contact you about natour.",
+          "We use the questions asked on team pages to see what people want to know about natour.",
           "We use the visit counts to see which parts of the site are useful.",
           "We use sensor readings to show your dashboard, send alerts and produce your monthly temperature log. We use alert contacts only to send alerts by WhatsApp, SMS or phone call.",
         ],
@@ -68,7 +70,7 @@ export const PRIVACY: Record<Locale, Copy> = {
   ar: {
     title: "سياسة الخصوصية",
     description: "ما البيانات التي يجمعها natour، ولماذا، وما الذي يمكنك أن تطلبه منا بشأنها.",
-    note: "آخر تحديث: 5 ديسمبر 2026",
+    note: "آخر تحديث: 23 ديسمبر 2026",
     sections: [
       {
         title: "البيانات التي نجمعها",
@@ -76,6 +78,7 @@ export const PRIVACY: Record<Locale, Copy> = {
           "عند طلب عرض توضيحي: اسمك، واسم مطعمك، ورقم جوالك مع رمز الدولة، وعدد فروعك، وبريدك الإلكتروني ورسالتك إن أضفتهما.",
           "عند الاتصال بنا أو مراسلتنا على واتساب: رقمك وما تخبرنا به.",
           "عند زيارة هذا الموقع: إحصاءات مجهولة الهوية عن الصفحات التي تُفتح، والدولة ونوع الجهاز الذي تُفتح منه، وما إذا استُخدم النموذج أو زر واتساب. لا نضع ملفات تعريف الارتباط، ولا تكشف هذه الإحصاءات هويتك.",
+          "عند كتابة سؤال في صفحة أحد أفراد الفريق: نص السؤال فقط، دون اسمك أو بيانات التواصل معك.",
           "عند استخدام natour: قراءات درجات الحرارة من حساساتك، والتنبيهات التي تصدرها، وأسماء الأشخاص الذين تختارهم لاستلام هذه التنبيهات وأرقام هواتفهم.",
         ],
       },
@@ -83,6 +86,7 @@ export const PRIVACY: Record<Locale, Copy> = {
         title: "سبب جمعها",
         body: [
           "نستخدم طلب العرض التوضيحي أو المكالمة أو الرسالة للتواصل معك بشأن natour فقط.",
+          "نستخدم الأسئلة المطروحة في صفحات الفريق لمعرفة ما يهم الناس بشأن natour.",
           "نستخدم إحصاءات الزيارات لمعرفة أجزاء الموقع المفيدة.",
           "نستخدم قراءات الحساسات لعرض لوحة المتابعة وإرسال التنبيهات وإعداد سجل درجات الحرارة الشهري. ونستخدم جهات اتصال التنبيهات لإرسال التنبيهات فقط، عبر واتساب أو رسالة نصية أو مكالمة هاتفية.",
         ],

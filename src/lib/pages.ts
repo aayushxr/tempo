@@ -9,7 +9,7 @@ export const PAGES = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
   // `modified`: the date the page itself shows ("Last checked", "Last updated"). Change both together.
   { path: "/food-temperature-rules", changeFrequency: "monthly", priority: 0.7, modified: "2026-12-09" },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.3, modified: "2026-12-05" },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3, modified: "2026-12-23" },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]["path"];

@@ -250,6 +250,47 @@ const AR: Record<string, string> = {
     "أدخل رقم جوال يمكننا الاتصال به أو مراسلته على واتساب.",
   "Enter an email address, like name@business.com.":
     `أدخل بريدًا إلكترونيًا صحيحًا، مثل ${ltr("name@business.com")}.`,
+
+  // Profile pages (/team/…): the page a signature links to, and its automatic answers
+  "Sales and marketing": "المبيعات والتسويق",
+  "Client accounts": "حسابات العملاء",
+  Platform: "المنصة",
+  "Installation and support": "التركيب والدعم",
+  Call: "اتصل",
+  Ask: "اسأل",
+  "What would you like to know?": "ماذا تود أن تعرف؟",
+  "Ask anything about natour": "اسأل ما تريد عن natour",
+  "One moment…": "لحظة من فضلك…",
+  "That didn’t go through. Ask us on WhatsApp instead.": "تعذّر إرسال سؤالك. اسألنا على واتساب.",
+  "I don’t have a confirmed answer to that. Ask us on WhatsApp and a person will reply.":
+    "ليست لدينا إجابة مؤكدة عن هذا السؤال هنا. اسألنا على واتساب وسيرد عليك أحد أفراد الفريق.",
+  "Send this question": "أرسل هذا السؤال",
+  "Automatic answers, from facts natour has confirmed. The team sees the questions but not who asked, so please leave out personal details.":
+    "الإجابات آلية ومبنية على معلومات أكدها natour. يرى الفريق الأسئلة دون أن يعرف من طرحها، لذا نرجو عدم كتابة بيانات شخصية.",
+  "What does natour do?": "ما هو natour؟",
+  "How much does it cost?": "كم السعر؟",
+  "How are we alerted?": "كيف تصلنا التنبيهات؟",
+  "No. natour watches cold units only: fridges, freezers and cold rooms.":
+    "لا. يراقب natour وحدات التبريد فقط: الثلاجات والفريزرات وغرف التبريد.",
+  "Yes. You can add sensors and base stations to the package at an extra charge. Tell us how many units you have and we will give you a price.":
+    "نعم. يمكنك إضافة حساسات ومحطات أساسية إلى الباقة مقابل رسوم إضافية. أخبرنا بعدد وحدات التبريد لديك وسنعطيك السعر.",
+  "There is no commitment and no setup fee. You pay by the month.": "بلا التزام وبلا رسوم تركيب. الدفع شهري.",
+  "The moment a unit goes out of range, by WhatsApp, SMS or phone call. You decide who gets each alert. If nobody acts on it, it moves up to the next person on your list.":
+    "لحظة خروج أي وحدة عن نطاقها، عبر واتساب أو رسالة نصية أو مكالمة هاتفية. أنت تحدد من يستلم كل تنبيه. وإذا لم يتعامل معه أحد، ينتقل إلى الشخص التالي في قائمتك.",
+  "Each kitchen gets one base station. It connects to your Wi-Fi and sends the sensor readings to your dashboard.":
+    "لكل مطبخ محطة أساسية واحدة. تتصل بشبكة الواي فاي لديك وترسل قراءات الحساسات إلى لوحة المتابعة.",
+  "You see every unit on one live dashboard. It syncs every 5 minutes and can email you reports on a schedule.":
+    "ترى كل الوحدات في لوحة متابعة مباشرة واحدة. تتحدّث كل 5 دقائق، ويمكنها إرسال تقارير مجدولة إلى بريدك الإلكتروني.",
+  "QAR 399 a month per kitchen. That includes 1 base station, 15 wireless sensors, same-day installation and 24/7 customer support, with no setup fee.":
+    "399 ر.ق شهريًا لكل مطبخ. يشمل ذلك محطة أساسية واحدة و15 حساسًا لاسلكيًا والتركيب في اليوم نفسه ودعم العملاء على مدار الساعة، بلا رسوم تركيب.",
+  "We install everything in one visit, the same day. The sensors are wireless and sit inside each unit, and nothing is wired into your fridges or freezers.":
+    "نركّب كل شيء في زيارة واحدة وفي اليوم نفسه. الحساسات لاسلكية وتوضع داخل كل وحدة، ولا نوصل أي شيء بأسلاك الثلاجات أو الفريزرات.",
+  "Support is included 24/7, in Arabic and English, from a local team in Doha.":
+    "الدعم مشمول على مدار الساعة، بالعربية والإنجليزية، من فريق محلي في الدوحة.",
+  "You can book a demo on our home page, or message us on WhatsApp and we will arrange a time.":
+    "يمكنك حجز عرض توضيحي من صفحتنا الرئيسية، أو مراسلتنا على واتساب لنحدد موعدًا.",
+  "natour puts a wireless sensor in every fridge, freezer and cold room in your kitchen and checks the temperature every 5 minutes. If a unit goes out of range, you are told straight away.":
+    "يضع natour حساسًا لاسلكيًا في كل ثلاجة وفريزر وغرفة تبريد في مطبخك، ويقيس درجة الحرارة كل 5 دقائق. وإذا خرجت أي وحدة عن نطاقها، نبلغك على الفور.",
 };
 
 /** A line of copy in the given language. */
