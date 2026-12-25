@@ -195,7 +195,7 @@ export function CountryCode({
       {open && (
         <div
           onKeyDown={onKeyDown}
-          className="absolute top-full left-0 z-20 mt-1.5 w-[min(20rem,calc(100vw-4rem))] overflow-hidden rounded-xl border border-line bg-paper shadow-[0_20px_50px_-20px_rgb(20_10_40/0.35)]"
+          className="absolute top-full left-0 z-20 mt-1.5 w-[min(20rem,calc(100vw-5rem))] overflow-hidden rounded-xl border border-line bg-paper shadow-[0_20px_50px_-20px_rgb(20_10_40/0.35)]"
         >
           <div className="border-b border-line bg-surface p-2.5">
             <div className="relative">

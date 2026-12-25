@@ -213,22 +213,26 @@ const AR: Record<string, string> = {
   Product: "المنتج",
   "Talk to us": "تواصل معنا",
 
-  // Details form
+  // Details form: three questions, one at a time
+  "Question 1 of 3": "السؤال 1 من 3",
+  "Question 2 of 3": "السؤال 2 من 3",
+  "Question 3 of 3": "السؤال 3 من 3",
+  "How many branches do you have?": "كم فرعًا لديك؟",
+  "What’s your restaurant called?": "ما اسم مطعمك؟",
+  "Who should we contact?": "مع من نتواصل؟",
+  Continue: "متابعة",
+  Back: "رجوع",
   "Your name": "الاسم",
   "Restaurant name": "اسم المطعم",
   Mobile: "رقم الجوال",
   " number": "",
   "Mobile number": "رقم الجوال",
-  Email: "البريد الإلكتروني",
-  " (optional)": " (اختياري)",
   "2 to 5": "من 2 إلى 5",
   "6 or more": "6 أو أكثر",
-  "Leave us a message": "اترك لنا رسالة",
   "Country code": "رمز الدولة",
   "No country matches": "لا توجد دولة تطابق",
   "Skip to content": "الانتقال إلى المحتوى",
   "Site links": "روابط الموقع",
-  "Number of branches": "عدد الفروع",
   "CERT. NO.": "رقم الشهادة:",
   "Search countries…": "ابحث عن دولة…",
   "Search countries": "البحث عن دولة",
@@ -248,8 +252,6 @@ const AR: Record<string, string> = {
   "Enter your restaurant name.": "أدخل اسم المطعم.",
   "Enter a mobile number we can call or WhatsApp.":
     "أدخل رقم جوال يمكننا الاتصال به أو مراسلته على واتساب.",
-  "Enter an email address, like name@business.com.":
-    `أدخل بريدًا إلكترونيًا صحيحًا، مثل ${ltr("name@business.com")}.`,
 };
 
 /** A line of copy in the given language. */

@@ -19,12 +19,12 @@ export const PRIVACY: Record<Locale, Copy> = {
     title: "Privacy policy",
     description:
       "What natour collects, why, and what you can ask us to do with it.",
-    note: "Last updated 5 December 2026",
+    note: "Last updated 25 December 2026",
     sections: [
       {
         title: "What we collect",
         body: [
-          "When you request a demo: your name, your restaurant, your mobile number with its country code, how many branches you have and, if you add them, your email address and a message.",
+          "When you request a demo: your name, your restaurant, your mobile number with its country code, how many branches you have, the language you used and, if you followed one of our links, where it was posted (Instagram, for example).",
           "When you call us or message us on WhatsApp: your number and what you tell us.",
           "When you visit this site: anonymous counts of which pages are opened, from which country and kind of device, and whether the form or the WhatsApp button was used. We set no cookies and the counts do not identify you.",
           "When you use natour: the temperature readings from your sensors, the alerts they raise, and the names and phone numbers of the people you choose to receive those alerts.",
@@ -60,7 +60,7 @@ export const PRIVACY: Record<Locale, Copy> = {
       {
         title: "Contact",
         body: [
-          `To ask about your data, call or WhatsApp us on ${PHONE}, email ${EMAIL}, or use the form on our home page.`,
+          `To ask about your data, call or WhatsApp us on ${PHONE} or email ${EMAIL}.`,
         ],
       },
     ],
@@ -68,12 +68,12 @@ export const PRIVACY: Record<Locale, Copy> = {
   ar: {
     title: "سياسة الخصوصية",
     description: "ما البيانات التي يجمعها natour، ولماذا، وما الذي يمكنك أن تطلبه منا بشأنها.",
-    note: "آخر تحديث: 5 ديسمبر 2026",
+    note: "آخر تحديث: 25 ديسمبر 2026",
     sections: [
       {
         title: "البيانات التي نجمعها",
         body: [
-          "عند طلب عرض توضيحي: اسمك، واسم مطعمك، ورقم جوالك مع رمز الدولة، وعدد فروعك، وبريدك الإلكتروني ورسالتك إن أضفتهما.",
+          "عند طلب عرض توضيحي: اسمك، واسم مطعمك، ورقم جوالك مع رمز الدولة، وعدد فروعك، واللغة التي استخدمتها، والمكان الذي نُشر فيه الرابط (مثل إنستغرام) إن وصلت إلينا عبر أحد روابطنا.",
           "عند الاتصال بنا أو مراسلتنا على واتساب: رقمك وما تخبرنا به.",
           "عند زيارة هذا الموقع: إحصاءات مجهولة الهوية عن الصفحات التي تُفتح، والدولة ونوع الجهاز الذي تُفتح منه، وما إذا استُخدم النموذج أو زر واتساب. لا نضع ملفات تعريف الارتباط، ولا تكشف هذه الإحصاءات هويتك.",
           "عند استخدام natour: قراءات درجات الحرارة من حساساتك، والتنبيهات التي تصدرها، وأسماء الأشخاص الذين تختارهم لاستلام هذه التنبيهات وأرقام هواتفهم.",
@@ -109,7 +109,7 @@ export const PRIVACY: Record<Locale, Copy> = {
       {
         title: "تواصل معنا",
         body: [
-          `للاستفسار عن بياناتك، اتصل بنا أو راسلنا عبر واتساب على الرقم ${PHONE_LTR}، أو بالبريد الإلكتروني على ⁦${EMAIL}⁩، أو استخدم النموذج في صفحتنا الرئيسية.`,
+          `للاستفسار عن بياناتك، اتصل بنا أو راسلنا عبر واتساب على الرقم ${PHONE_LTR}، أو بالبريد الإلكتروني على ⁦${EMAIL}⁩.`,
         ],
       },
     ],
