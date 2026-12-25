@@ -2,6 +2,8 @@
 
 import nodemailer from "nodemailer";
 
+import { demoEmail } from "@/lib/demo-email";
+
 export type DemoField = "name" | "restaurant" | "phone";
 export type DemoValues = Record<DemoField | "country" | "branches" | "language" | "source", string>;
 
@@ -79,16 +81,10 @@ function fullNumber(typed: string, country: string) {
 
 /** A link: only scripts put one where a name goes. */
 const LINK = /https?:|www\./i;
-/** A bare web address, such as indexdomain.pro. Usually a script, sometimes a restaurant's real name. */
-const ADDRESS = /\b[a-z0-9-]+\.(com|net|org|pro|io|co|tech|xyz|info|biz|site|online|top|ru)\b/i;
 
 function isSpam(values: DemoValues) {
   return LINK.test(values.name) || LINK.test(values.restaurant);
 }
-
-/** "3 branches"-style wording for the email's subject. */
-const branchCount = (branches: string) =>
-  branches === "1" ? "1 branch" : branches === "not given" ? "branches not given" : `${branches} branches`;
 
 type DemoRequest = DemoValues & { receivedAt: string };
 
@@ -103,24 +99,10 @@ async function deliver(request: DemoRequest): Promise<boolean | "nowhere"> {
     if (host && user && pass) {
       const inbox = process.env.DEMO_REQUEST_TO || "info@natour.tech";
       const mailer = nodemailer.createTransport({ host, port: 465, secure: true, auth: { user, pass }, connectionTimeout: 8000, socketTimeout: 8000 });
-      // One line each, so nothing typed into the form can add a header or a second subject.
-      const line = (text: string) => text.replace(/\s+/g, " ").trim();
       await mailer.sendMail({
         from: { name: "natour website", address: inbox },
         to: inbox,
-        // The whole lead in the subject, so the phone's notification is enough to call back from.
-        subject: line(`${ADDRESS.test(`${request.name} ${request.restaurant}`) ? "Possible spam, demo request" : "Demo request"}: ${request.restaurant} · ${branchCount(request.branches)} · ${request.name} · ${request.phone}`),
-        text: [
-          `Name: ${line(request.name)}`,
-          `Restaurant: ${line(request.restaurant)}`,
-          `Phone: ${request.phone}`,
-          `WhatsApp: https://wa.me/${request.phone.replace(/\D/g, "")}`,
-          `Branches: ${request.branches}`,
-          `Language: ${request.language}`,
-          `Came from: ${request.source ? line(request.source) : "not known"}`,
-          "",
-          `Sent from the website on ${new Date(request.receivedAt).toLocaleString("en-GB", { timeZone: "Asia/Qatar", dateStyle: "medium", timeStyle: "short" })}, Doha time`,
-        ].join("\n"),
+        ...demoEmail(request),
       });
       return true;
     }
