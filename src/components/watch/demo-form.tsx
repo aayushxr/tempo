@@ -1,14 +1,17 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { CheckIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon } from "lucide-react";
 import {
+  type FormEvent,
   type ReactNode,
   useActionState,
   useEffect,
   useId,
   useRef,
+  useState,
 } from "react";
+import { flushSync } from "react-dom";
 
 import { cn } from "@/lib/utils";
 
@@ -23,6 +26,8 @@ import { type Locale, translator, localePath } from "@/lib/i18n";
 
 const INITIAL: DemoRequestState = { status: "idle" };
 const BRANCHES = ["1", "2 to 5", "6 or more"];
+/** The questions, asked one at a time: how many branches, which restaurant, whom to contact. */
+const STEPS = 3;
 
 /** The box. The label sits inside it, so the text goes in the lower part. */
 const box =
@@ -38,15 +43,8 @@ const input = `peer h-[3.125rem] w-full px-3.5 pt-[1.125rem] pb-1 text-base text
  */
 const floating =
   "pointer-events-none absolute start-3.5 top-1.5 text-[11.5px] font-medium text-ink-muted transition-[top,translate,font-size,color] duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[15px] peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[11.5px] peer-focus:font-medium peer-focus:text-violet-700";
-const legend = "text-sm font-semibold text-ink";
-
-function Optional({ locale }: { locale: Locale }) {
-  return (
-    <span className="text-ink-subtle">
-      {translator(locale)(" (optional)")}
-    </span>
-  );
-}
+const question =
+  "text-xl leading-tight font-bold tracking-[-0.02em] text-ink rtl:leading-snug rtl:tracking-normal";
 
 type Props = {
   /** Goes above the fields. */
@@ -56,7 +54,12 @@ type Props = {
   locale?: Locale;
 };
 
-/** The details form. It appears more than once on the page, so its ids are its own. */
+/**
+ * The details form: three short questions, one at a time, so nobody meets a wall of boxes. The first is a tap.
+ * Every question stays in the form, stacked in one place with only the current one visible: answers survive going
+ * back, they are all sent together, and the card is as tall as the tallest question, so it never jumps.
+ * It appears more than once on the page, so its ids are its own.
+ */
 export function DemoForm({
   header,
   submit,
@@ -70,8 +73,23 @@ export function DemoForm({
   const form = useRef<HTMLFormElement>(null);
   /** The send already confirmed, so coming back to the page doesn't confirm it (or count it) a second time. */
   const confirmed = useRef(0);
+  const [step, setStep] = useState(1);
+  const [branches, setBranches] = useState("");
+  /** The restaurant is checked when leaving its question, before anything is sent. */
+  const [noRestaurant, setNoRestaurant] = useState(false);
+  const [handled, setHandled] = useState(state);
+  if (handled !== state) {
+    setHandled(state);
+    // Back to the question that needs correcting, or to the start once everything has gone through.
+    if (state.status === "invalid") setStep(state.errors.restaurant ? 2 : 3);
+    if (state.status === "sent") {
+      setStep(1);
+      setBranches("");
+    }
+  }
   const errors: Partial<Record<DemoField, string>> =
-    state.status === "invalid" ? state.errors : {};
+    state.status === "invalid" ? { ...state.errors } : {};
+  if (noRestaurant) errors.restaurant = "Enter your restaurant name.";
   // After a request that didn't go through, the form keeps what was typed.
   const values =
     state.status === "invalid" || state.status === "failed"
@@ -91,6 +109,54 @@ export function DemoForm({
     track("Details sent");
   }, [state]);
 
+  /** The furthest question reached, so going back and forth isn't counted twice. */
+  const furthest = useRef(1);
+  /** Where the visit came from (the utm_source on natour's own links, such as /ig), sent along with the request. */
+  const source = useRef<HTMLInputElement>(null);
+
+  /** Shows a question and puts the cursor in it. Done within the tap itself, or an iPhone won't open its keyboard. */
+  function go(to: number) {
+    flushSync(() => setStep(to));
+    const shown = form.current?.querySelector(`[data-step="${to}"]`);
+    (
+      shown?.querySelector<HTMLElement>("[aria-pressed=true]") ??
+      shown?.querySelector<HTMLElement>("input:not([type=hidden]), button")
+    )?.focus();
+    // Which question people stop at. Like "Details sent", it shows on the Pro plan only.
+    if (to > furthest.current) {
+      furthest.current = to;
+      track("Demo question", { question: to });
+    }
+  }
+
+  /** Enter and the Continue button both land here; only the last question sends the form. */
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    if (step === STEPS) {
+      // Enter pressed again while it is on its way would send the same request twice.
+      if (pending) event.preventDefault();
+      else if (source.current)
+        source.current.value =
+          new URLSearchParams(window.location.search).get("utm_source") ?? "";
+      return;
+    }
+    event.preventDefault();
+    if (step === 1) {
+      if (branches) go(2);
+      return;
+    }
+    const box = event.currentTarget.elements.namedItem("restaurant");
+    if (box instanceof HTMLInputElement && !box.value.trim()) {
+      setNoRestaurant(true);
+      box.focus();
+      return;
+    }
+    go(3);
+  }
+
+  /** The questions share one grid cell. A hidden one can't be tabbed to or read out. */
+  const stepClass = (n: number) =>
+    cn("col-start-1 row-start-1 min-w-0", step !== n && "invisible");
+
   const describedBy = (name: DemoField) =>
     errors[name] ? `${uid}-${name}-error` : undefined;
   const error = (name: DemoField) =>
@@ -109,9 +175,15 @@ export function DemoForm({
       <form
         ref={form}
         action={action}
+        onSubmit={onSubmit}
         // The browser's own "fill out this field" bubble is in the browser's language, not the page's.
         noValidate
-        className={cn("flex flex-col gap-4 text-ink", className)}
+        className={cn(
+          "flex flex-col gap-5 text-ink",
+          // The pop-up crops what runs past it, so it grows to make room for the open list of countries.
+          "[dialog_&]:has-[[role=listbox]]:pb-60",
+          className,
+        )}
       >
         {header}
         {/* A trap for bots: people never see or reach this box, so anything in it marks the request as spam. */}
@@ -122,186 +194,189 @@ export function DemoForm({
           </label>
         </div>
 
-        {/* In the wide pop-up the short fields go in pairs, so no box is stretched across it. */}
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <div className="relative">
-              <input
-                id={`${uid}-name`}
-                name="name"
-                required
-                maxLength={100}
-                autoComplete="name"
-                placeholder={t("Your name")}
-                defaultValue={values?.name}
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={describedBy("name")}
-                className={input}
-              />
-              <label htmlFor={`${uid}-name`} className={floating}>
-                {t("Your name")}
-              </label>
-            </div>
-            {error("name")}
-          </div>
+        <input type="hidden" name="language" value={locale} />
+        <input ref={source} type="hidden" name="source" />
 
-          <div>
-            <div className="relative">
-              <input
-                id={`${uid}-restaurant`}
-                name="restaurant"
-                required
-                maxLength={120}
-                autoComplete="organization"
-                placeholder={t("Restaurant name")}
-                defaultValue={values?.restaurant}
-                aria-invalid={errors.restaurant ? true : undefined}
-                aria-describedby={describedBy("restaurant")}
-                className={input}
-              />
-              <label htmlFor={`${uid}-restaurant`} className={floating}>
-                {t("Restaurant name")}
-              </label>
-            </div>
-            {error("restaurant")}
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            {/* One box: the country code, a thin divider, then the number. */}
-            <div
-              dir="ltr"
-              className={cn(
-                "flex has-[input[type=tel]:focus-visible]:border-violet-600 has-[input[type=tel]:focus-visible]:outline-3 has-[input[type=tel]:focus-visible]:outline-violet-600/20",
-                box,
-              )}
-              aria-invalid={errors.phone ? true : undefined}
-            >
-              <CountryCode
-                name="country"
-                defaultValue={values?.country}
-                label={t("Country code")}
-                locale={locale}
-                bare
-              />
-              <div
-                dir={locale === "ar" ? "rtl" : undefined}
-                className="relative min-w-0 flex-1 border-l border-line"
+        <div>
+          <div className="flex min-h-11 items-center justify-between gap-4">
+            <p className="text-sm font-medium text-ink-muted">
+              {t(`Question ${step} of ${STEPS}`)}
+            </p>
+            {step > 1 && (
+              <button
+                type="button"
+                onClick={() => go(step - 1)}
+                className="-me-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-violet-600"
               >
-                <input
-                  id={`${uid}-phone`}
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  required
-                  maxLength={24}
-                  autoComplete="tel-national"
-                  placeholder={t("Mobile number")}
-                  dir="ltr"
-                  defaultValue={values?.phone}
-                  aria-invalid={errors.phone ? true : undefined}
-                  aria-describedby={describedBy("phone")}
-                  className="peer tabular h-[3rem] w-full rounded-r-lg bg-transparent px-3.5 pt-[1.125rem] pb-1 text-base text-ink outline-none sm:text-[15px] placeholder:text-transparent rtl:text-right"
+                <ArrowLeftIcon
+                  aria-hidden
+                  className="size-4 rtl:rotate-180"
+                  strokeWidth={2.25}
                 />
-                {/* On a phone the box is too narrow for both words on one line. */}
-                <label
-                  htmlFor={`${uid}-phone`}
-                  className={`${floating} whitespace-nowrap`}
-                >
-                  {t("Mobile")}
-                  <span className="max-sm:hidden">{t(" number")}</span>
-                </label>
-              </div>
-            </div>
-            {error("phone")}
+                {t("Back")}
+              </button>
+            )}
           </div>
-
-          <div>
-            <div className="relative">
-              <input
-                id={`${uid}-email`}
-                name="email"
-                type="email"
-                spellCheck={false}
-                inputMode="email"
-                maxLength={254}
-                autoComplete="email"
-                placeholder={t("Email")}
-                dir="ltr"
-                defaultValue={values?.email}
-                aria-invalid={errors.email ? true : undefined}
-                aria-describedby={describedBy("email")}
-                className={`${input} rtl:text-right`}
+          <div aria-hidden className="mt-1 flex gap-1.5">
+            {Array.from({ length: STEPS }, (_, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "h-1 flex-1 rounded-full transition-colors duration-300",
+                  i < step ? "bg-violet-600" : "bg-line",
+                )}
               />
-              <label htmlFor={`${uid}-email`} className={floating}>
-                {t("Email")}
-                <Optional locale={locale} />
-              </label>
-            </div>
-            {error("email")}
-          </div>
-        </div>
-
-        <fieldset>
-          <legend className={legend}>{t("Number of branches")}</legend>
-          <div className="mt-1.5 flex gap-2">
-            {BRANCHES.map((option, index) => (
-              <label
-                key={option}
-                className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-line text-[13px] font-medium whitespace-nowrap sm:text-sm text-ink-muted transition-colors hover:border-ink/25 has-checked:border-violet-600 has-checked:font-semibold has-checked:text-ink has-checked:shadow-[inset_0_0_0_1.5px_var(--color-violet-600)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
-              >
-                <input
-                  type="radio"
-                  name="branches"
-                  value={option}
-                  defaultChecked={
-                    values ? values.branches === option : index === 0
-                  }
-                  className="sr-only"
-                />
-                {t(option)}
-              </label>
             ))}
           </div>
-        </fieldset>
-
-        <div className="relative">
-          <textarea
-            id={`${uid}-message`}
-            name="message"
-            rows={3}
-            maxLength={1000}
-            placeholder={t("Leave us a message")}
-            defaultValue={values?.message}
-            className={`peer block w-full resize-none px-3.5 pt-6 pb-2.5 text-[15px] leading-snug text-ink placeholder:text-transparent ${box} ${focusRing}`}
-          />
-          {/* In a taller box the empty label sits near the top, where the first line of text will go. */}
-          <label
-            htmlFor={`${uid}-message`}
-            className={`${floating} peer-placeholder-shown:top-[1.45rem] peer-focus:top-1.5 peer-focus:translate-y-0`}
-          >
-            {t("Leave us a message")}
-            <Optional locale={locale} />
-          </label>
         </div>
 
-        {state.status === "failed" && (
-          <p
-            role="alert"
-            className="rounded-lg bg-breach/10 px-3.5 py-3 text-sm leading-snug font-medium text-breach"
-          >
-            {t("We couldn’t send your details. Please try again in a moment.")}
-          </p>
-        )}
+        <div className="grid">
+          <fieldset data-step={1} className={stepClass(1)}>
+            <legend className={question}>
+              {t("How many branches do you have?")}
+            </legend>
+            <input type="hidden" name="branches" value={branches} />
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+              {BRANCHES.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={branches === option}
+                  onClick={() => {
+                    setBranches(option);
+                    go(2);
+                  }}
+                  className="flex h-13 items-center rounded-lg border border-line px-4 text-base font-semibold text-ink transition-colors hover:border-violet-600 hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 aria-pressed:border-violet-600 aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-violet-600)] sm:h-24 sm:justify-center sm:text-lg"
+                >
+                  {t(option)}
+                </button>
+              ))}
+            </div>
+          </fieldset>
 
-        <button
-          type="submit"
-          disabled={pending}
-          className={`${buttons.primary} mt-1 w-full rounded-lg text-[15px]`}
-        >
-          {pending ? t("Sending…") : (submit ?? t("Send"))}
-        </button>
+          <fieldset data-step={2} className={stepClass(2)}>
+            <legend className={question}>
+              {t("What’s your restaurant called?")}
+            </legend>
+            <div className="mt-4">
+              <div className="relative">
+                <input
+                  id={`${uid}-restaurant`}
+                  name="restaurant"
+                  required
+                  maxLength={120}
+                  autoComplete="organization"
+                  placeholder={t("Restaurant name")}
+                  defaultValue={values?.restaurant}
+                  onChange={() => setNoRestaurant(false)}
+                  aria-invalid={errors.restaurant ? true : undefined}
+                  aria-describedby={describedBy("restaurant")}
+                  className={input}
+                />
+                <label htmlFor={`${uid}-restaurant`} className={floating}>
+                  {t("Restaurant name")}
+                </label>
+              </div>
+              {error("restaurant")}
+            </div>
+            <button
+              type="submit"
+              className={`${buttons.primary} mt-4 w-full rounded-lg text-[15px]`}
+            >
+              {t("Continue")}
+            </button>
+          </fieldset>
+
+          <fieldset data-step={3} className={stepClass(3)}>
+            <legend className={question}>{t("Who should we contact?")}</legend>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <div className="relative">
+                  <input
+                    id={`${uid}-name`}
+                    name="name"
+                    required
+                    maxLength={100}
+                    autoComplete="name"
+                    placeholder={t("Your name")}
+                    defaultValue={values?.name}
+                    aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={describedBy("name")}
+                    className={input}
+                  />
+                  <label htmlFor={`${uid}-name`} className={floating}>
+                    {t("Your name")}
+                  </label>
+                </div>
+                {error("name")}
+              </div>
+
+              <div>
+                {/* One box: the country code, a thin divider, then the number. */}
+                <div
+                  dir="ltr"
+                  className={cn(
+                    "flex has-[input[type=tel]:focus-visible]:border-violet-600 has-[input[type=tel]:focus-visible]:outline-3 has-[input[type=tel]:focus-visible]:outline-violet-600/20",
+                    box,
+                  )}
+                  aria-invalid={errors.phone ? true : undefined}
+                >
+                  <CountryCode
+                    name="country"
+                    defaultValue={values?.country}
+                    label={t("Country code")}
+                    locale={locale}
+                    bare
+                  />
+                  <div
+                    dir={locale === "ar" ? "rtl" : undefined}
+                    className="relative min-w-0 flex-1 border-l border-line"
+                  >
+                    <input
+                      id={`${uid}-phone`}
+                      name="phone"
+                      type="tel"
+                      inputMode="tel"
+                      required
+                      maxLength={24}
+                      autoComplete="tel-national"
+                      placeholder={t("Mobile number")}
+                      dir="ltr"
+                      defaultValue={values?.phone}
+                      aria-invalid={errors.phone ? true : undefined}
+                      aria-describedby={describedBy("phone")}
+                      className="peer tabular h-[3rem] w-full rounded-r-lg bg-transparent px-3.5 pt-[1.125rem] pb-1 text-base text-ink outline-none sm:text-[15px] placeholder:text-transparent rtl:text-right"
+                    />
+                    {/* On a phone the box is too narrow for both words on one line. */}
+                    <label
+                      htmlFor={`${uid}-phone`}
+                      className={`${floating} whitespace-nowrap`}
+                    >
+                      {t("Mobile")}
+                      <span className="max-sm:hidden">{t(" number")}</span>
+                    </label>
+                  </div>
+                </div>
+                {error("phone")}
+              </div>
+            </div>
+            {state.status === "failed" && (
+              <p
+                role="alert"
+                className="mt-4 rounded-lg bg-breach/10 px-3.5 py-3 text-sm leading-snug font-medium text-breach"
+              >
+                {t("We couldn’t send your details. Please try again in a moment.")}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={pending}
+              className={`${buttons.primary} mt-4 w-full rounded-lg text-[15px]`}
+            >
+              {pending ? t("Sending…") : (submit ?? t("Send"))}
+            </button>
+          </fieldset>
+        </div>
         <p className="-mt-3 -mb-3 text-end text-[13px] text-ink-muted">
           <a
             href={localePath(locale, "/privacy")}
