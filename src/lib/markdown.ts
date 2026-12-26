@@ -58,8 +58,6 @@ function home(locale: Locale) {
     t("Fits in any fridge or freezer and checks the temperature every 5 minutes."),
     `### ${t("Base station")}`,
     t("Sends real-time readings from every sensor to your dashboard."),
-    `### ${t("See it in 42 seconds.")}`,
-    `${t("Watch the temperature log")} ${t("fill itself in.")} [${t("Play the film")}](${SITE_URL}/video)`,
 
     `## ${t("Every fridge and freezer, watched.")} ${t("Every reading, on file.")}`,
     `### ${t("Live dashboard")}`,
@@ -83,6 +81,8 @@ function home(locale: Locale) {
     t("Zero commitment. Zero setup fees."),
     INCLUDED.map((item) => `- ${t(item)}`).join("\n"),
     t("Additional sensors are QAR\u00a025 per month each"),
+    `### ${t("See it in 42 seconds.")}`,
+    `${t("Watch the temperature log")} ${t("fill itself in.")} [${t("Play the film")}](${SITE_URL}/video)`,
 
     `## ${t("Commonly asked questions")}`,
     ...QUESTIONS.flatMap(({ q, a }) => [`### ${t(q)}`, t(a)]),

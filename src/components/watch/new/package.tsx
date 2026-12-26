@@ -2,6 +2,7 @@ import { CheckIcon } from "lucide-react";
 
 import { type Locale, translator } from "@/lib/i18n";
 
+import { FilmPlayer } from "../film-player";
 import { DemoLink } from "./demo-link";
 import { KitCallouts, type KitPart } from "./kit-callouts";
 import { wide } from "./ui";
@@ -101,6 +102,28 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
             rtl={locale === "ar"}
           />
         </figure>
+
+        {/* The film, as one tile under the package: the words beside it, or above it on a phone. */}
+        <article
+          className={`${wide.tile} ${wide.dark} grid items-center gap-x-10 gap-y-6 p-6 sm:grid-cols-[1fr_auto] sm:p-8 lg:col-span-12 lg:px-14`}
+        >
+          <div>
+            <h3 className="text-[2rem] leading-[1.02] font-extrabold tracking-[-0.035em] sm:text-4xl xl:text-[2.75rem]">
+              {t("See it in 42 seconds.")}
+            </h3>
+            <p className="mt-4 text-xl leading-snug font-bold text-balance xl:text-[1.375rem]">
+              {t("Watch the temperature log")}{" "}
+              <span className="inline-block text-mint-400">
+                {t("fill itself in.")}
+              </span>
+            </p>
+          </div>
+          <FilmPlayer
+            label={t("natour, how it works: a 42-second film with captions in English.")}
+            play={t("Play the film")}
+            className="w-full max-w-[19rem] justify-self-center sm:w-[15rem] lg:w-[17rem]"
+          />
+        </article>
       </div>
     </section>
   );
