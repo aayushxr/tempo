@@ -2,7 +2,6 @@
 
 import {
   ActivityIcon,
-  ArrowDownIcon,
   HeadsetIcon,
   ShieldCheckIcon,
   WrenchIcon,
@@ -12,6 +11,7 @@ import { preload } from "react-dom";
 
 import { type Locale, translator } from "@/lib/i18n";
 
+import { FilmLink } from "../film-dialog";
 import { SignalVideo } from "../signal-video";
 import { useTick } from "../video";
 import { DemoLink } from "./demo-link";
@@ -96,14 +96,14 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
             </h1>
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
               <DemoLink>{t("Book a demo")}</DemoLink>
-              <a href="#how" className={buttons.glass}>
-                {t("See how it works")}
-                <ArrowDownIcon
-                  aria-hidden
-                  className="size-4"
-                  strokeWidth={2.5}
-                />
-              </a>
+              {/* The product film, in a pop-up over the page. */}
+              <FilmLink
+                label={t("natour, how it works: a 42-second film with captions in English.")}
+                close={t("Close")}
+                className={buttons.glass}
+              >
+                {t("Watch how it works")}
+              </FilmLink>
             </div>
           </div>
         </div>

@@ -129,10 +129,6 @@ const AR: Record<string, string> = {
   "24/7 customer support": "دعم العملاء على مدار الساعة",
   "Additional sensors are QAR 25 per month each":
     "كل حساس إضافي بسعر 25 ر.ق شهريًا",
-  "See it in 42 seconds.": "شاهده في 42 ثانية.",
-  "Watch the temperature log": "شاهد سجل درجات الحرارة",
-  "fill itself in.": "يُملأ تلقائيًا.",
-  "Play the film": "تشغيل الفيديو",
   "natour, how it works: a 42-second film with captions in English.":
     "natour، طريقة العمل: فيديو مدته 42 ثانية، نصوصه بالإنجليزية.",
   "Wireless sensors": "حساسات لاسلكية",
@@ -170,7 +166,7 @@ const AR: Record<string, string> = {
   Pricing: "الأسعار",
   Questions: "الأسئلة",
   Sections: "أقسام الصفحة",
-  "See how it works": "تعرّف على طريقة العمل",
+  "Watch how it works": "شاهد طريقة العمل",
   "audited logs ready for inspection": "سجلات مدققة جاهزة للتفتيش",
   "Real-time monitoring": "مراقبة لحظية",
   "Easy installation": "تركيب سهل",

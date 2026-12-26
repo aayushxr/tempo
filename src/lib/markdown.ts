@@ -81,8 +81,6 @@ function home(locale: Locale) {
     t("Zero commitment. Zero setup fees."),
     INCLUDED.map((item) => `- ${t(item)}`).join("\n"),
     t("Additional sensors are QAR\u00a025 per month each"),
-    `### ${t("See it in 42 seconds.")}`,
-    `${t("Watch the temperature log")} ${t("fill itself in.")} [${t("Play the film")}](${SITE_URL}/video)`,
 
     `## ${t("Commonly asked questions")}`,
     ...QUESTIONS.flatMap(({ q, a }) => [`### ${t(q)}`, t(a)]),
