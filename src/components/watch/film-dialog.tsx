@@ -76,7 +76,7 @@ export function FilmLink({
               className="block size-full object-cover"
             >
               <source src="/video/natour-film-wide.mp4" type="video/mp4" media="(min-width: 640px)" />
-              <source src="/video/natour-film-tall.mp4" type="video/mp4" />
+              <source src="/video/natour-film-phone.mp4" type="video/mp4" />
             </video>
           </div>
         )}
