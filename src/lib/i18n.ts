@@ -49,6 +49,12 @@ const AR: Record<string, string> = {
   Freezer: "الفريزر",
   "Prep fridge": "ثلاجة التحضير",
   "Upright fridge": "الثلاجة العمودية",
+  "See it in 42 seconds.": "شاهده في 42 ثانية.",
+  "Watch the temperature log": "شاهد سجل درجات الحرارة",
+  "fill itself in.": "يُملأ تلقائيًا.",
+  "Play the film": "تشغيل الفيديو",
+  "natour, how it works: a 42-second film with captions in English.":
+    "natour، طريقة العمل: فيديو مدته 42 ثانية، نصوصه بالإنجليزية.",
   "A commercial kitchen with a wireless natour sensor in every unit.":
     "مطبخ تجاري فيه حساس natour لاسلكي داخل كل جهاز.",
 

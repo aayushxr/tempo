@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { type Locale, translator } from "@/lib/i18n";
 
+import { FilmPlayer } from "../film-player";
 import { KitchenSensors } from "../kitchen-sensors";
 import { TurningSensor } from "../turning-sensor";
 import { Wordmark } from "../ui";
@@ -102,6 +103,28 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
             </a>
           </aside>
         </div>
+
+        {/* The film: the words set the tile's height on a desktop, and the film sits in the far column. */}
+        <article
+          className={`${wide.tile} ${wide.dark} mt-10 grid items-center gap-x-10 gap-y-7 p-6 sm:p-10 lg:mt-14 lg:grid-cols-2 lg:p-12 xl:px-20`}
+        >
+          <div>
+            <h3 className="text-[2rem] leading-[1.02] font-extrabold tracking-[-0.035em] sm:text-4xl xl:text-[2.75rem]">
+              {t("See it in 42 seconds.")}
+            </h3>
+            <p className="mt-4 text-xl leading-snug font-bold text-balance xl:text-[1.375rem]">
+              {t("Watch the temperature log")}{" "}
+              <span className="inline-block text-mint-400">
+                {t("fill itself in.")}
+              </span>
+            </p>
+          </div>
+          <FilmPlayer
+            label={t("natour, how it works: a 42-second film with captions in English.")}
+            play={t("Play the film")}
+            className="w-full max-w-[21rem] justify-self-center lg:max-w-[23rem] lg:justify-self-end"
+          />
+        </article>
       </div>
     </section>
   );
