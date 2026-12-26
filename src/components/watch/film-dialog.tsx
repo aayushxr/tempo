@@ -5,7 +5,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 /**
- * A link that plays the 42-second product film in a pop-up over the page. It is a link to the film's own page
+ * A link that plays the product film in a pop-up over the page (the landscape cut from 640px wide, the tall cut on a phone). It is a link to the film's own page
  * (`/video`), so a new tab, or a browser without the pop-up, still gets the film. Nothing of the film is
  * downloaded until it is asked for.
  */
@@ -67,18 +67,16 @@ export function FilmLink({
       >
         {open && (
           // As tall as the window allows, and never wider than it: the whole film and its controls on one screen.
-          <div className="relative aspect-[4/5] w-[min(calc(100vw-2rem),calc((100svh-6.5rem)*0.8))] overflow-hidden rounded-[var(--radius-card)] bg-violet-950 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.8)]">
+          <div className="relative aspect-[4/5] w-[min(calc(100vw-2rem),calc((100svh-6.5rem)*0.8))] overflow-hidden rounded-[var(--radius-card)] bg-[#CFC7B8] bg-[url(/video/natour-film-poster.jpg)] bg-cover shadow-[0_40px_100px_-30px_rgb(0_0_0/0.8)] sm:aspect-video sm:w-[min(calc(100vw-4rem),calc((100svh-7rem)*1.7778))] sm:bg-[url(/video/natour-film-wide-poster.jpg)]">
             <video
               ref={video}
               controls
               playsInline
-              poster="/video/natour-film-poster.jpg"
-              width={1080}
-              height={1350}
               aria-label={label}
               className="block size-full object-cover"
             >
-              <source src="/video/natour-film.mp4" type="video/mp4" />
+              <source src="/video/natour-film-wide.mp4" type="video/mp4" media="(min-width: 640px)" />
+              <source src="/video/natour-film-tall.mp4" type="video/mp4" />
             </video>
           </div>
         )}

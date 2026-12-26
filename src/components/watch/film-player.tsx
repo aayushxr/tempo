@@ -6,8 +6,9 @@ import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The 42-second product film, 4:5. Nothing is downloaded until it is played: the still stands in, with one large
- * play button, and the browser's own controls appear once it starts. The film's picture is never mirrored.
+ * The product film: the landscape cut from 640px wide, the tall (4:5) cut on a phone. Nothing is downloaded until
+ * it is played: the still stands in, with one large play button, and the browser's own controls appear once it
+ * starts. The film's picture is never mirrored.
  */
 export function FilmPlayer({
   label,
@@ -26,7 +27,7 @@ export function FilmPlayer({
     <div
       dir="ltr"
       className={cn(
-        "relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-violet-950",
+        "relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-[#CFC7B8] bg-[url(/video/natour-film-poster.jpg)] bg-cover sm:aspect-video sm:bg-[url(/video/natour-film-wide-poster.jpg)]",
         className,
       )}
     >
@@ -35,14 +36,12 @@ export function FilmPlayer({
         controls={started}
         playsInline
         preload="none"
-        poster="/video/natour-film-poster.jpg"
-        width={1080}
-        height={1350}
         aria-label={label}
         onPlay={() => setStarted(true)}
         className="block size-full object-cover"
       >
-        <source src="/video/natour-film.mp4" type="video/mp4" />
+        <source src="/video/natour-film-wide.mp4" type="video/mp4" media="(min-width: 640px)" />
+        <source src="/video/natour-film-tall.mp4" type="video/mp4" />
       </video>
       {!started && (
         <button

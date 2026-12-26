@@ -57,7 +57,7 @@ export function Demo({
           {/* The product film, in a pop-up, for anyone who wants to see it before filling in the form. */}
           <div className="mt-7 flex justify-center sm:mt-8">
             <FilmLink
-              label={t("natour, how it works: a 42-second film with captions in English.")}
+              label={t("natour, how it works: a short film with captions in English.")}
               close={t("Close")}
               className={buttons.glass}
             >

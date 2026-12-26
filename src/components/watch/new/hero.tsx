@@ -98,7 +98,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               <DemoLink>{t("Book a demo")}</DemoLink>
               {/* The product film, in a pop-up over the page. */}
               <FilmLink
-                label={t("natour, how it works: a 42-second film with captions in English.")}
+                label={t("natour, how it works: a short film with captions in English.")}
                 close={t("Close")}
                 className={buttons.glass}
               >

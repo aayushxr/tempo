@@ -129,8 +129,8 @@ const AR: Record<string, string> = {
   "24/7 customer support": "دعم العملاء على مدار الساعة",
   "Additional sensors are QAR 25 per month each":
     "كل حساس إضافي بسعر 25 ر.ق شهريًا",
-  "natour, how it works: a 42-second film with captions in English.":
-    "natour، طريقة العمل: فيديو مدته 42 ثانية، نصوصه بالإنجليزية.",
+  "natour, how it works: a short film with captions in English.":
+    "natour، طريقة العمل: فيديو قصير، نصوصه بالإنجليزية.",
   "Wireless sensors": "حساسات لاسلكية",
   "Base station": "محطة أساسية",
 
