@@ -8,7 +8,8 @@ import { EMAIL, PHONE, PHONE_HREF } from "@/lib/site";
 import { WhatsAppGlyph, WhatsAppLink } from "../contact";
 import { DemoForm } from "../demo-form";
 import { SERVES } from "../feature-copy";
-import { SECTIONS, wide } from "./ui";
+import { FilmLink } from "../film-dialog";
+import { buttons, SECTIONS, wide } from "./ui";
 
 /** The phone and WhatsApp links in the line under the form. Tall enough to tap. */
 const REACH =
@@ -53,7 +54,17 @@ export function Demo({
             </span>{" "}
             <span className="block text-mint-400">{t("Book a demo now.")}</span>
           </h2>
-          <div className="mx-auto mt-10 max-w-[45rem] rounded-3xl bg-paper p-5 text-ink shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:mt-12 sm:p-8">
+          {/* The product film, in a pop-up, for anyone who wants to see it before filling in the form. */}
+          <div className="mt-7 flex justify-center sm:mt-8">
+            <FilmLink
+              label={t("natour, how it works: a 42-second film with captions in English.")}
+              close={t("Close")}
+              className={buttons.glass}
+            >
+              {t("Watch how it works")}
+            </FilmLink>
+          </div>
+          <div className="mx-auto mt-8 max-w-[45rem] rounded-3xl bg-paper p-5 text-ink shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:mt-10 sm:p-8">
             <DemoForm locale={locale} submit={t("Request my demo")} />
           </div>
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-x-2 text-center text-[15px] text-violet-200 sm:mt-9">
