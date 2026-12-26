@@ -73,11 +73,25 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - **Reports show data only.** Unit, limit, lowest, highest, average, when it was above the limit and for how long. No causes, actions, food checks or staff names: we don't know the reason or the context.
 - Look at real temperature reports from the industry before designing one, and keep ours as simple.
-- A sample says SAMPLE on every page. Never say its readings are the restaurant's own.
+- A sample log (the PDF) says SAMPLE on every page. Never say its readings are the restaurant's own. **Videos carry no "sample" or "example" label** (Salim, 26 Dec 2026).
 - When the report changes, update the website's sample PDFs in English and Arabic too, and any video or mock-up that shows it.
 - **Videos have real background music**, a recorded track from the first second, not generated tones. Use tracks that are free for commercial use and keep the licence note with the files.
-- **What Salim likes in our videos** (25 Dec 2026): the pen-and-paper log turning automatic, the 3am freezer with the WhatsApp messages, and the sensor going on the shelf and the door closing. **Make it clear what natour is, and don't end abruptly.** **End on just the natour logo on a full violet screen**: no phone number, no offer line. For the inspector scene, use the website's certificate, with its CERTIFIED stamp. Captions are plain, everyday English ("It's 3 am. The kitchen is closed.").
+- **What Salim likes in our videos** (25 Dec 2026): the pen-and-paper log turning automatic, the 3am freezer with the WhatsApp messages, and the sensor going on the shelf and the door closing. **Make it clear what natour is, and don't end abruptly.** **End on just the natour logo with its mint dot ("natour.", as in `public/bimi.svg`) on a full violet screen**: no phone number, no offer line, no "Put the pen down." scene (Salim found it weird). **The ending is a bang, above all in the music**: the logo lands on the track's own final hit, never a fade-out. For the inspector scene, use the website's certificate, with its CERTIFIED stamp. Captions are plain, everyday English ("It's 3am. The freezer door was left open.").
+- **Details Salim checks in a video:** the words match what is on screen (don't say "fridge" over a list that has a freezer and a walk-in); names on the paper log are Arabic names, not initials; doors and hands move the way real ones do; new log rows are clearly green, each lands with the same sound, and they fill the page; times agree from one scene to the next.
 - Product videos may be sent to restaurants by email and WhatsApp once Salim has approved them.
+
+## The main film, and how to make the next one
+
+- **The main product film is final** (26 Dec 2026): `~/natour-workspace/natour-videos/final/natour-main.mp4` (43.7 s, 4:5), `natour-main-landscape.mp4` (16:9) and a 3 MB copy of each for WhatsApp (`-3mb`). Public page: https://www.natour.tech/video. How it is built, how to change it and the full list of what we learnt are in that folder's `README.md`.
+- **On the website the film is two files in `public/video/`**: `natour-film-wide.mp4` (landscape, shown from 640px wide) and `natour-film-phone.mp4` (4:5, a 6 MB copy, on phones), each with its still. They play on `/video` (English only, not in search; `FilmPlayer`) and in a pop-up from the "Watch how it works" button in the hero and above the demo form, on both home pages (`FilmLink` in `src/components/watch/film-dialog.tsx`). Salim did not like it as a tile on the page (26 Dec 2026). The folder is cached for a long time, so a changed film needs a new file name.
+- **Build videos as web pages drawn frame by frame** (HyperFrames, GSAP, Three.js), not with an AI video generator: one light or one word can then change and nothing else moves.
+- **Make a few short versions first, let Salim pick what he likes, then build one film and improve it in rounds.** He watches and sends a screenshot with a few words; fix that one thing and send the link again.
+- **Change only what was pointed at.** For anything else, show a before and after for each change and wait for a yes. After every change, compare the new film with the last one frame by frame and keep the last one.
+- **The story that worked:** the paper log, "natour does it for you", the sensor on the shelf, the door closes, a reading every 5 minutes, the log fills itself in, the 3am freezer, WhatsApp alerts, the manager shuts the door, the inspector's certificate, then only the logo. One short caption per screen.
+- **Small things matter:** the sensor's green light flashes, numbers and times agree between scenes, nothing is drawn small and stretched, and no stray lines or grainy shadows at full size.
+- **Every line must stay up long enough to read**: about three words a second, and longer when something else is moving on screen (Salim, 26 Dec 2026). Check each line's time before sending a film.
+- **The agent can't hear the film.** Ask Salim to listen after any change to the sound or the file size.
+- **Sending it:** on WhatsApp the small file goes as a video inside the chat; in an email it is a plain link to the page. Both wait for Salim's yes.
 
 # Website
 
