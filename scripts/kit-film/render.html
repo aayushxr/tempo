@@ -1,0 +1,4 @@
+<!doctype html><canvas id="cv" width="1400" height="1040"></canvas><script src="logo.js"></script><script src="scene.bundle.js"></script>
+<script>const q=new URLSearchParams(location.search),N=+q.get('n'),I=q.get('i')?q.get('i').split(',').map(Number):[...Array(N).keys()];
+frame(0);const out=[];for(const i of I)out.push('@@'+i+'@'+frame(i/(N-1)).split(',')[1]);
+out.push('@@tags@'+JSON.stringify([at(-1.75,2,.7),at(.9,1.06,-.6)]));cv.remove();const x=document.createElement('pre');x.textContent=out.join('');document.body.append(x)</script>
