@@ -18,8 +18,8 @@ export const siteDescription = (locale: Locale) => DESCRIPTION[locale];
 
 /** The picture a shared link shows, in WhatsApp, LinkedIn, iMessage and the rest. */
 const SHARE_ALT: Record<Locale, string> = {
-  en: "natour: watching your walk-in chiller at 3am. Temperature monitoring for kitchens in Qatar, with the natour sensors and base station.",
-  ar: "ناطور: يراقب غرفة التبريد عندك في الثالثة فجرًا. مراقبة درجات الحرارة للمطابخ في قطر، مع حساسات natour والمحطة الأساسية.",
+  en: "natour: always watching your fridge and freezer temperatures. Temperature monitoring for kitchens in Qatar, with the natour sensors and base station.",
+  ar: "ناطور: عيننا دائمًا على حرارة ثلاجاتك وفريزراتك. مراقبة درجات الحرارة للمطابخ في قطر، مع حساسات natour والمحطة الأساسية.",
 };
 /** The share card: the English one, or the Arabic one (same picture, the words in Arabic and on the right). */
 const shareImage = (locale: Locale) => ({

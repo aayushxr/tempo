@@ -130,7 +130,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Search engines
 
 - **Search data (JSON-LD) is in `src/lib/structured-data.ts`**: the company, the site, the package and the questions on the home page, and a dated page with breadcrumbs on the rules and privacy pages. The dates come from `modified` in `src/lib/pages.ts`, which must match the date each page shows.
-- **Share cards:** `src/app/opengraph-image.png` for English and `public/opengraph-image-ar.png` for Arabic (chosen in `src/lib/meta.ts`). If the headline or the kit picture changes, redo both.
+- **Share cards:** `src/app/opengraph-image.png` for English and `public/opengraph-image-ar.png` for Arabic (chosen in `src/lib/meta.ts`). If the headline or the kit picture changes, redo both with `scripts/share-cards.py`, and their alt text.
 - **After a deploy that changes copy, run `node scripts/indexnow.mjs`** so Bing (and through it ChatGPT search and Copilot) recrawls the pages. The key file in `public/` must stay.
 - **`Vary: Accept` does not reach the HTML pages:** Next.js replaces the header, from `next.config.ts` and from the proxy alike. Vercel's own cache keeps HTML and Markdown apart, so this is known and left.
 
