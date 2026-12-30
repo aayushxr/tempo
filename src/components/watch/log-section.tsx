@@ -200,13 +200,14 @@ export function Certificate({ locale }: { locale: Locale }) {
       aria-label={t(
         "An example certificate of temperature compliance for December 2026: walk-in chiller, main fridge, freezer and prep fridge each held within its limit, stamped certified by natour, and downloadable as a PDF.",
       )}
-      className="relative mx-auto w-full max-w-[21rem] max-[699px]:me-0 max-[699px]:[zoom:0.66] min-[700px]:w-[21rem] min-[700px]:max-w-none"
+      className="relative mx-auto w-full max-w-[21rem] max-[699px]:left-15 max-[699px]:[zoom:0.62] max-[379px]:[zoom:0.56] rtl:max-[699px]:-left-15 min-[700px]:w-[21rem] min-[700px]:max-w-none"
     >
       {/* The spreadsheet of readings behind the certificate, fanned out to its side. On a phone the certificate is
-          smaller and pushed to the far edge, so the sheet shows beside it; between 700 and 1024px there is no room. */}
+          smaller and moved over by half of what the sheet sticks out, so the two together sit in the middle; between
+          700 and 1024px there is no room for the sheet. */}
       <ReadingsSheet
         locale={locale}
-        className="absolute top-8 -left-38 -rotate-3 min-[700px]:max-lg:hidden lg:top-10 lg:-left-52 lg:-rotate-6 rtl:-right-38 rtl:left-auto rtl:rotate-3 rtl:lg:-right-52 rtl:lg:rotate-6"
+        className="absolute top-8 -left-30 -rotate-3 min-[700px]:max-lg:hidden lg:top-10 lg:-left-52 lg:-rotate-6 rtl:-right-30 rtl:left-auto rtl:rotate-3 rtl:lg:-right-52 rtl:lg:rotate-6"
       />
       <div aria-hidden className="relative -rotate-2">
         <div className="absolute inset-0 translate-x-2 translate-y-2 rotate-3 rounded-sm bg-[#efeaf9]" />

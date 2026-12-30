@@ -79,6 +79,7 @@ export function Nav({
               alt="natour"
               width={104}
               height={24}
+              loading="eager"
               className="hidden h-6 w-[104px] group-data-[state=past]:block"
             />
           </a>
