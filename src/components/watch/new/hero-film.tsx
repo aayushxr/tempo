@@ -3,12 +3,17 @@
 import { useEffect, useRef } from "react";
 
 /*
- * The film's file: the kitchen on top at full size, and under it, at half size, the chef's outline in white on black.
- * Both come from the same frame, so the outline always fits him.
+ * The film's file: the kitchen on top, and under it the chef's outline in white on black. The outline covers only the
+ * part of the picture the name can reach (`PART`), at the picture's own size. Both come from the same frame, so the
+ * outline always fits him.
  */
-const SRC = "/video/hero-kitchen-cutout.mp4";
+const SRC = "/video/hero-kitchen-film-2.mp4";
 const FULL = [1600, 830] as const;
 const FRAME_H = 1246;
+const PART = { x: 186, y: 200, w: 800, h: 415 };
+
+/** The shadow is blurred anyway, so it is drawn small. */
+const SHADE = [200, 104] as const;
 
 const VERTEX = `
 attribute vec2 p;
@@ -16,14 +21,15 @@ varying vec2 uv;
 void main() { uv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
 /** The chef's colours, see-through everywhere the outline is black. */
 const FRAGMENT = `
-precision mediump float;
+precision highp float;
 varying vec2 uv;
 uniform sampler2D film;
-const float KITCHEN = ${(FULL[1] / FRAME_H).toFixed(6)};
+const vec2 FRAME = vec2(${FULL[0]}., ${FRAME_H}.);
 void main() {
-  vec3 c = texture2D(film, vec2(uv.x, uv.y * KITCHEN)).rgb;
-  float a = texture2D(film, vec2(uv.x * .5, KITCHEN + uv.y * (1. - KITCHEN))).r;
-  a = smoothstep(.08, .92, a);
+  vec2 at = uv * vec2(${PART.w}., ${PART.h}.);
+  vec3 c = texture2D(film, (vec2(${PART.x}., ${PART.y}.) + at) / FRAME).rgb;
+  float a = texture2D(film, (vec2(0., ${FULL[1]}.) + at) / FRAME).r;
+  a = smoothstep(.24, .84, a);
   gl_FragColor = vec4(c * a, a);
 }`;
 
@@ -70,13 +76,14 @@ function chefPainter(canvas: HTMLCanvasElement, video: HTMLVideoElement) {
 }
 
 /**
- * The hero's moving picture, in the same place as the still one: the kitchen, then the name (`children`), then the
- * chef again on his own in front of it. The still photo and its cut-out show until the film's first frame is drawn,
+ * The hero's moving picture, in the same place as the still one: the kitchen, then the name with the chef's soft
+ * shadow on it, then the chef again on his own in front (`children` is the still one). The still photo and its cut-out show until the film's first frame is drawn,
  * and stay for good when motion is reduced, when the phone won't autoplay (low power mode) or without a graphics chip.
  */
 export function HeroFilm({ children }: { children: React.ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
   const kitchen = useRef<HTMLCanvasElement>(null);
+  const shade = useRef<HTMLCanvasElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -84,7 +91,8 @@ export function HeroFilm({ children }: { children: React.ReactNode }) {
     const chef = canvas.current;
     const stage = chef?.parentElement;
     const back = kitchen.current?.getContext("2d", { alpha: false });
-    if (!film || !chef || !stage || !back) return;
+    const shadow = shade.current?.getContext("2d", { alpha: false });
+    if (!film || !chef || !stage || !back || !shadow) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("requestVideoFrameCallback" in film)) return;
     const paint = chefPainter(chef, film);
@@ -95,6 +103,7 @@ export function HeroFilm({ children }: { children: React.ReactNode }) {
       // Without the chef in front the name would cover him, so a lost drawing goes back to the still.
       if (paint()) {
         back.drawImage(film, 0, 0, ...FULL, 0, 0, ...FULL);
+        shadow.drawImage(film, 0, FULL[1], PART.w, PART.h, 0, 0, SHADE[0], SHADE[1]);
         stage.dataset.film = "on";
       } else delete stage.dataset.film;
       handle = film.requestVideoFrameCallback(frame);
@@ -120,8 +129,14 @@ export function HeroFilm({ children }: { children: React.ReactNode }) {
           runs a frame or two apart from the chef and he appears twice. Nothing is downloaded until it plays. */}
       <video ref={video} aria-hidden src={SRC} muted loop playsInline preload="none" className="hero-film-source" />
       <canvas ref={kitchen} aria-hidden width={FULL[0]} height={FULL[1]} className="hero-film" />
+      {/* Decorative here: the bar above already says the name. */}
+      <div aria-hidden className="hero-word">
+        <div className="hero-shade">
+          <canvas ref={shade} width={SHADE[0]} height={SHADE[1]} />
+        </div>
+      </div>
       {children}
-      <canvas ref={canvas} aria-hidden width={FULL[0]} height={FULL[1]} className="hero-film" />
+      <canvas ref={canvas} aria-hidden width={PART.w} height={PART.h} className="hero-film hero-part" />
     </>
   );
 }

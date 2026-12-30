@@ -395,9 +395,9 @@ html:has([data-dark-page]) {
 }
 
 /*
- * The hero: three layers in the photo's own coordinates. The photo is 1720 x 893; the chef's cut-out is the
- * 420 x 560 piece of it at 412, 256. `.hero-photo` is the window; the stage covers it, never cropping more than a
- * twelfth off the top (his head), so on very wide screens the counter gives way instead.
+ * The hero: layers in the photo's own coordinates. The photo is 1720 x 893; `.hero-part` is the half of it, both ways,
+ * that the name can reach. `.hero-photo` is the window; the stage covers it, never cropping more than a twelfth off the
+ * top (his head), so on very wide screens the counter gives way instead.
  */
 .hero-photo {
   position: absolute;
@@ -420,31 +420,59 @@ html:has([data-dark-page]) {
   top: var(--stage-t);
 }
 .hero-word {
+  --word-h: calc(var(--word-w) * 51 / 221);
+  /* Level with the top of his head, but always clear of the bar above (it ends 4.5rem down). */
+  --word-y: max(var(--stage-h) * 0.335, 5.25rem - var(--stage-t) + var(--word-w) * 0.115);
   position: absolute;
   left: var(--word-x);
-  /* Level with the top of his head, but always clear of the bar above (it ends 4.5rem down). */
-  top: max(var(--stage-h) * 0.335, 5.25rem - var(--stage-t) + var(--word-w) * 0.115);
+  top: calc(var(--word-y) - var(--word-h) / 2);
   width: var(--word-w);
-  height: auto;
-  max-width: none;
-  translate: 0 -50%;
+  height: var(--word-h);
+  /* White as this room's light shows it, not as a screen does. */
+  background: #faf6ee;
+  mask: url("/brand/natour-logo-reverse.svg") center / 100% 100% no-repeat;
+  isolation: isolate;
 }
-.hero-chef {
+/* The chef's shadow on the letters. The light in the photo comes from the upper left, so it falls to his lower right. */
+.hero-shade {
   position: absolute;
-  left: calc(412 / 1720 * 100%);
-  top: calc(256 / 893 * 100%);
-  width: calc(420 / 1720 * 100%);
-  height: calc(560 / 893 * 100%);
+  left: calc(var(--stage-w) * (186 / 1600 + 0.011) - var(--word-x));
+  top: calc(var(--stage-h) * (200 / 830 + 0.014) - var(--word-y) + var(--word-h) / 2);
+  width: calc(var(--stage-w) / 2);
+  height: calc(var(--stage-h) / 2);
+  mix-blend-mode: multiply;
+  filter: blur(calc(var(--stage-w) * 0.009));
+  opacity: 0.34;
+  background: url("/photos/hero-film-shade.webp") 0 0 / 100% 100%;
+}
+.hero-shade > canvas {
+  width: 100%;
+  height: 100%;
+  filter: invert(1);
+  opacity: 0;
+}
+[data-film="on"] .hero-shade > canvas {
+  opacity: 1;
+}
+.hero-part {
+  position: absolute;
+  inset: auto;
+  left: calc(186 / 1600 * 100%);
+  top: calc(200 / 830 * 100%);
+  width: 50%;
+  height: 50%;
   max-width: none;
 }
-/* The film's two layers cover the stage exactly. The clip they are painted from stays out of sight. */
+/* The film's kitchen covers the stage exactly, and its chef sits on his part of it. The clip they are painted from stays out of sight. */
 .hero-film {
+  opacity: 0;
+  transition: opacity 500ms;
+}
+.hero-film:not(.hero-part) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity 500ms;
 }
 .hero-film-source {
   position: absolute;
@@ -471,6 +499,17 @@ html:has([data-dark-page]) {
       animation-timeline: scroll(root);
       animation-range: 0 90svh;
     }
+    /* The shadow stays with him while the letters move. */
+    .hero-shade {
+      animation: hero-shade-stay linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+  }
+}
+@keyframes hero-shade-stay {
+  to {
+    transform: translateY(calc(var(--word-h) * -0.75));
   }
 }
 @keyframes hero-word-sink {

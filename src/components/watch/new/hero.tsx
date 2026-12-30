@@ -31,7 +31,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
         <div className="hero-photo">
           <div className="hero-stage">
             <Image
-              src="/photos/hero-film-still.jpg"
+              src="/photos/hero-film-still-2.jpg"
               alt={t("A chef cooking in a restaurant kitchen.")}
               fill
               preload
@@ -39,23 +39,14 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               sizes="(max-width: 640px) 240vw, (max-width: 1024px) 165vw, 110vw"
             />
             <HeroFilm>
-              {/* Decorative here: the bar above already says the name. */}
               <Image
-                src="/brand/natour-logo-reverse.svg"
+                src="/photos/hero-film-chef-2.webp"
                 alt=""
-                width={221}
-                height={51}
+                width={860}
+                height={446}
                 loading="eager"
-                className="hero-word"
-              />
-              <Image
-                src="/photos/hero-film-chef.webp"
-                alt=""
-                width={420}
-                height={560}
-                loading="eager"
-                sizes="(max-width: 640px) 60vw, 28vw"
-                className="hero-chef"
+                sizes="(max-width: 640px) 120vw, (max-width: 1024px) 82vw, 55vw"
+                className="hero-chef hero-part"
               />
             </HeroFilm>
           </div>
