@@ -39,7 +39,7 @@ function home(locale: Locale) {
   const t = translator(locale);
   const page = homeUrl(locale);
   return join([
-    `# ${t("Fridge and freezer temperatures checked every 5\u00a0minutes, even at\u00a03am.")} ${t("The inspection log fills itself in.")}`,
+    `# ${t("Always watching your Fridge and Freezer temperatures.")}`,
     `> ${siteDescription(locale)}`,
     `[${t("Book a demo")}](${page}#demo)`,
 

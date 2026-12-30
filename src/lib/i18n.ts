@@ -21,9 +21,8 @@ const AR: Record<string, string> = {
   "Message us on WhatsApp": "راسلنا على واتساب",
 
   // Hero
-  "Fridge and freezer temperatures checked every 5\u00a0minutes, even at\u00a03am.":
-    "نقيس حرارة كل ثلاجة وفريزر كل 5 دقائق، حتى في الثالثة فجرًا.",
-  "The inspection log fills itself in.": "وسجل التفتيش يُعبّأ تلقائيًا.",
+  "Always watching your Fridge and Freezer temperatures.":
+    "عيننا دائمًا على حرارة ثلاجاتك وفريزراتك.",
   "A chef cooking in a restaurant kitchen.": "طاهٍ يطبخ في مطبخ مطعم.",
   "walk-in chiller": "غرفة التبريد",
   "main fridge": "الثلاجة الرئيسية",

@@ -55,14 +55,9 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
 
       {/* The room under it on phones keeps the WhatsApp button off the two links. */}
       <div className={`${wide.wrap} pt-6 pb-19 sm:pt-8 sm:pb-9`}>
-        {/* Across the whole width: from laptops up, one line for each sentence. */}
-        <h1 className="text-[1.625rem] leading-[1.18] font-extrabold tracking-[-0.025em] text-balance sm:text-[1.875rem] lg:text-[clamp(1.5rem,2.42vw,2.375rem)]">
-          <span className="sm:block">
-            {t("Fridge and freezer temperatures checked every 5\u00a0minutes, even at\u00a03am.")}
-          </span>{" "}
-          <span className="sm:block">
-            {t("The inspection log fills itself in.")}
-          </span>
+        {/* Across the whole width: one line from laptops up. */}
+        <h1 className="text-[clamp(1.75rem,7.8vw,2.125rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-[clamp(1.875rem,3vw,3rem)]">
+          {t("Always watching your Fridge and Freezer temperatures.")}
         </h1>
         {/* Side by side on every phone from 360px up, so both are a little smaller there. */}
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-6 sm:gap-x-6">
