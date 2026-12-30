@@ -15,7 +15,7 @@ export function Questions({ locale = "en" }: { locale?: Locale }) {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="scroll-mt-16 bg-paper"
+      className="scroll-mt-20 bg-paper"
     >
       <div
         className={`${wide.wrap} ${wide.section} grid gap-x-5 gap-y-9 sm:pt-16 lg:grid-cols-12 lg:pt-20`}

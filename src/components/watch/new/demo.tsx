@@ -42,10 +42,10 @@ export function Demo({
     </a>
   );
   return (
-    <div className="bg-violet-950 bg-[radial-gradient(60%_45%_at_50%_30%,rgb(102_52_238/0.32),transparent_70%)] text-white">
+    <div className="bg-violet-950 text-white">
       {/* Centred and form-first: the headline on one line across the top (on a laptop), the form under it, and
           the phone and WhatsApp as one quiet line for those who would rather talk. */}
-      <section id="demo" aria-labelledby="demo-title" className="scroll-mt-16">
+      <section id="demo" aria-labelledby="demo-title" className="scroll-mt-20">
         {/* Less room at the foot than the top: the footer brings its own, and the two stacked looked empty. */}
         <div className={`${wide.wrap} pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-28 lg:pb-16`}>
           <h2 id="demo-title" className={`${wide.title} text-center`}>
@@ -59,7 +59,7 @@ export function Demo({
             <FilmLink
               label={t("natour, how it works: a short film with captions in English.")}
               close={t("Close")}
-              className={buttons.glass}
+              className={buttons.outline}
             >
               {t("Watch how it works")}
             </FilmLink>

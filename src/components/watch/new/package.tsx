@@ -44,7 +44,7 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="scroll-mt-16 bg-surface"
+      className="scroll-mt-20 bg-surface"
     >
       <div
         className={`${wide.wrap} ${wide.section} grid gap-x-5 gap-y-10 sm:pt-16 sm:pb-16 lg:grid-cols-12 lg:pt-20 lg:pb-20`}
@@ -87,12 +87,8 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
         {/* The hardware, cut out, each part named by a callout that lights up under the pointer. The picture is not mirrored for Arabic. */}
         <figure
           dir="ltr"
-          className="relative grid min-h-[15rem] place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-b from-violet-50 to-violet-100 ring-1 ring-line ring-inset sm:min-h-[26rem] lg:col-span-6 lg:col-start-7 lg:min-h-[32.5rem]"
+          className="relative grid min-h-[15rem] place-items-center overflow-hidden rounded-[1.75rem] bg-violet-50 ring-1 ring-line ring-inset sm:min-h-[26rem] lg:col-span-6 lg:col-start-7 lg:min-h-[32.5rem]"
         >
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_62%,white,transparent_75%)]"
-          />
           <KitCallouts
             parts={PARTS.map((part) => ({ ...part, name: t(part.name) }))}
             alt={t(

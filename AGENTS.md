@@ -116,7 +116,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Its sections live in `src/components/watch/new/`.** It reuses pieces of the first page: the phone (`AlertsPhone`), the dashboard screen (`DashboardScreen`), the certificate and PDF card, the kitchen (`KitchenSensors`), the details form, and the alerts and dashboard copy in `feature-copy.ts`. A change to any of those also shows in the demo pop-up and other pages that use them.
 - **Layout there is a 12-column grid up to 1560px** (`wide` in `new/ui.ts`), with the features as tiles: the dashboard across the top, alerts and the inspection log under it, then three light tiles. The device rules above still hold inside the tiles. The words and a minimum height set a tile's size, the phone fills its box down to the tile's bottom edge, and the certificate is positioned so it never sets the height.
 - **The kitchen sits beside its two cards, and the three light tiles go three across, only from 1280px.** Below that they stack. Check 1440, 1024, 760 and 390 px, in both languages.
-- The hero's strip of four facts carries `data-whatsapp-clear`: the round WhatsApp button hides while anything with that attribute is on screen.
+- **The hero is one photo with the name behind the chef** (`new/hero.tsx`, `.hero-stage` in `globals.css`): photo, wordmark and the cut-out chef (`public/photos/hero-kitchen.jpg`, `hero-chef.webp`) are three layers placed in the photo's own coordinates. A new photo needs a new cut-out and new numbers in that CSS. The photo is cropped before the bottles on the right shelf: keep them out. Check 1920 and 2560 px wide too.
+- **One button in the hero.** "Watch how it works" is a plain link beside it, and the bar's own demo button appears only past the hero. The bar is the only glass on the page. No gradients or coloured glows.
+- The hero's figures (`NUMBERS`) must match the package. They carry `data-whatsapp-clear`: the round WhatsApp button hides while anything with that attribute is on screen.
 
 ## Markdown copies for AI tools
 

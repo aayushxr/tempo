@@ -9,8 +9,8 @@ export const wide = {
   lead: "text-lg leading-relaxed text-pretty text-ink-muted",
   // The clip-path repeats the rounded crop: Safari on iPhone lets animated contents spill past overflow alone.
   tile: "relative isolate overflow-hidden rounded-[1.75rem] [clip-path:inset(0_round_1.75rem)]",
-  // A dark tile: deep violet with a faint glow rising from its far corner.
-  dark: "bg-violet-950 bg-[radial-gradient(90%_70%_at_85%_110%,rgb(102_52_238/0.34),transparent_70%)] text-white rtl:bg-[radial-gradient(90%_70%_at_15%_110%,rgb(102_52_238/0.34),transparent_70%)]",
+  // A dark tile: one flat deep violet.
+  dark: "bg-violet-950 text-white",
 };
 
 const button =
@@ -19,12 +19,12 @@ const button =
 export const buttons = {
   primary: cn(
     button,
-    "bg-violet-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_10px_24px_-10px_rgb(102_52_238/0.7)] hover:bg-violet-700 focus-visible:outline-violet-400",
+    "bg-violet-600 text-white hover:bg-violet-700 focus-visible:outline-violet-400",
   ),
-  // On the hero: clear glass with a fine light edge.
-  glass: cn(
+  // On dark sections: a light outline, no fill.
+  outline: cn(
     button,
-    "bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-md ring-inset hover:bg-white/16 focus-visible:outline-white",
+    "text-white ring-1 ring-white/35 ring-inset hover:bg-white/10 focus-visible:outline-white",
   ),
   // On light sections: white with a hairline.
   line: cn(

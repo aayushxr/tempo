@@ -34,6 +34,9 @@
   --color-violet-900: #3a1f87;
   --color-violet-950: #22104f;
 
+  /* The stone counter in the hero photo: the ground of the band under it. */
+  --color-counter: #17130f;
+
   /* Mint — the "in range" signal, used sparingly as an accent */
   --color-mint-100: #d5f8ec;
   --color-mint-400: #2dd4a0;
@@ -389,4 +392,71 @@ html:has([data-dark-page]) {
   100% {
     transform: translateY(120%);
   }
+}
+
+/*
+ * The hero: three layers in the photo's own coordinates. The photo is 1720 x 893; the chef's cut-out is the
+ * 420 x 330 piece of it at 350, 240. `.hero-photo` is the window; the stage covers it, never cropping more than a
+ * twelfth off the top (his head), so on very wide screens the counter gives way instead.
+ */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.hero-stage {
+  --stage-w: max(100cqw, 100cqh * 1720 / 893);
+  --stage-h: calc(var(--stage-w) * 893 / 1720);
+  /* The name: as wide as the photo allows, or the window less a margin. */
+  --word-w: min(var(--stage-w) * 0.72, 100cqw - 2.5rem);
+  /* The space between its n and its a sits on the chef's head, so every letter still reads. */
+  --word-x: calc(var(--stage-w) * 0.308 - var(--word-w) * 0.2);
+  --stage-t: max(100cqh - var(--stage-h), var(--stage-h) * -0.085);
+  position: absolute;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  /* The name in the middle of the window, as far as the photo's edges allow. */
+  left: clamp(100cqw - var(--stage-w), 50cqw - var(--word-x) - var(--word-w) / 2, 0px);
+  top: var(--stage-t);
+}
+.hero-word {
+  position: absolute;
+  left: var(--word-x);
+  /* Level with the top of his head, but always clear of the bar above (it ends 4.5rem down). */
+  top: max(var(--stage-h) * 0.335, 5.25rem - var(--stage-t) + var(--word-w) * 0.115);
+  width: var(--word-w);
+  height: auto;
+  max-width: none;
+  translate: 0 -50%;
+}
+.hero-chef {
+  position: absolute;
+  left: calc(350 / 1720 * 100%);
+  top: calc(240 / 893 * 100%);
+  width: calc(420 / 1720 * 100%);
+  height: calc(330 / 893 * 100%);
+  max-width: none;
+}
+/* Scrolling: the name sinks behind the chef. Browsers without scroll timelines keep it still. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-word {
+      animation: hero-word-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+  }
+}
+@keyframes hero-word-sink {
+  to {
+    transform: translateY(75%);
+  }
+}
+
+/* No single word left alone on the last line. */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+:where(p, li, dd) {
+  text-wrap: pretty;
 }

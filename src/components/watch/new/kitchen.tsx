@@ -11,7 +11,7 @@ import { wide } from "./ui";
 const CARD =
   "group flex gap-4 rounded-[var(--radius-card)] bg-paper p-4 shadow-[0_18px_36px_-24px_rgb(34_16_79/0.35)] ring-1 ring-line xl:flex-col xl:gap-3.5 xl:p-5";
 const SHOT =
-  "grid size-20 shrink-0 place-items-center overflow-hidden rounded-[0.875rem] bg-linear-to-b from-violet-50 to-violet-100 xl:h-28 xl:w-full";
+  "grid size-20 shrink-0 place-items-center overflow-hidden rounded-[0.875rem] bg-violet-50 xl:h-28 xl:w-full";
 
 /**
  * The answer to manual logs: the whole kitchen, a sensor in every unit, each one sending its readings.
@@ -23,7 +23,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
     <section
       id="how"
       aria-labelledby="how-title"
-      className="scroll-mt-16 bg-surface"
+      className="scroll-mt-20 bg-surface"
     >
       <div className={`${wide.wrap} ${wide.section} lg:pb-24`}>
         <div className="grid gap-x-5 gap-y-5 xl:grid-cols-12 xl:items-end">
@@ -60,7 +60,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
                 <h3 className="text-[17px] leading-tight font-bold tracking-[-0.01em]">
                   {t("Wireless sensor")}
                 </h3>
-                <p className="mt-1 text-[14.5px] leading-normal text-ink-muted">
+                <p className="mt-1 text-[14.5px] leading-normal text-balance text-ink-muted">
                   {t(
                     "Fits in any fridge or freezer and checks the temperature every 5 minutes.",
                   )}
@@ -82,7 +82,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
                 <h3 className="text-[17px] leading-tight font-bold tracking-[-0.01em]">
                   {t("Base station")}
                 </h3>
-                <p className="mt-1 text-[14.5px] leading-normal text-ink-muted">
+                <p className="mt-1 text-[14.5px] leading-normal text-balance text-ink-muted">
                   {t(
                     "Sends real-time readings from every sensor to your dashboard.",
                   )}
