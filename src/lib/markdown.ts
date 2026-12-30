@@ -12,7 +12,6 @@
  */
 import { ALERT_CHANNELS, ALERT_LINES, DASHBOARD_CHIPS } from "@/components/watch/feature-copy";
 import { PRIVACY } from "@/components/watch/privacy-page";
-import { NUMBERS } from "@/components/watch/new/hero";
 import { QUESTIONS } from "@/components/watch/questions";
 import { AUTHORITY_URL, CODE_URL, RULES } from "@/components/watch/rules-page";
 import { type Locale, localePath, translator } from "@/lib/i18n";
@@ -42,7 +41,6 @@ function home(locale: Locale) {
   return join([
     `# ${t("Fridge and freezer temperatures checked every 5\u00a0minutes, even at\u00a03am.")} ${t("The inspection log fills itself in.")}`,
     `> ${siteDescription(locale)}`,
-    NUMBERS.map(([name, value]) => `- **${t(name)}**: ${t(value)}`).join("\n"),
     `[${t("Book a demo")}](${page}#demo)`,
 
     `## ${t("Most kitchens still log temperatures by hand.")} natour ${t("does it for you.")}`,
