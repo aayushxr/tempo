@@ -15,9 +15,12 @@ export type KitPart = {
   shape: string;
 };
 
+/** How long the film waits once it is in view, in ms. Scrolling away before then starts the wait again. */
+const START_DELAY = 1000;
+
 /**
  * The kit film: a sensor turns, the base station turns in beside it and the other sensors settle. It plays once, by
- * itself, when half of it is in view, and rests on its last frame, where a callout per part appears. A click on the
+ * itself, once half of it has been in view for a second, and rests on its last frame, where a callout per part appears. A click on the
  * picture plays it again. Where the film can't or shouldn't play, the last frame shows straight away. Pointing at a
  * part, its line or its tag lights up that callout: the tag turns violet and grows a touch, the line thickens and the
  * marker fills. On a phone a tap on the tag does the same.
@@ -59,18 +62,27 @@ export function KitCallouts({
       },
       { rootMargin: "800px" },
     );
+    let wait = 0;
     const inView = new IntersectionObserver(
       ([entry]) => {
+        window.clearTimeout(wait);
         if (!entry.isIntersecting) return;
-        inView.disconnect();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setDone(true);
-        else play();
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        wait = window.setTimeout(
+          () => {
+            inView.disconnect();
+            if (still) setDone(true);
+            else play();
+          },
+          still ? 0 : START_DELAY,
+        );
       },
       { threshold: 0.5 },
     );
     near.observe(stage.current);
     inView.observe(stage.current);
     return () => {
+      window.clearTimeout(wait);
       near.disconnect();
       inView.disconnect();
     };
