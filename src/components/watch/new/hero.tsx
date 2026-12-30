@@ -4,7 +4,6 @@ import { type Locale, translator } from "@/lib/i18n";
 
 import { FilmLink } from "../film-dialog";
 import { DemoLink } from "./demo-link";
-import { DohaTime } from "./doha-time";
 import { HeroFilm } from "./hero-film";
 import { wide } from "./ui";
 
@@ -50,18 +49,6 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               />
             </HeroFilm>
           </div>
-        </div>
-        {/* Two small facts in the photo's lower corners, on the dark counter. */}
-        <div
-          dir={locale === "ar" ? "rtl" : "ltr"}
-          className="absolute inset-x-0 bottom-0"
-        >
-          <p
-            className={`${wide.wrap} flex justify-between pb-3 text-[13px] font-semibold text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.7)] sm:pb-4 sm:text-sm`}
-          >
-            <span>{t("Doha, Qatar")}</span>
-            <DohaTime label={t("On watch")} />
-          </p>
         </div>
       </div>
 

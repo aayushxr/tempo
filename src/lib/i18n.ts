@@ -25,8 +25,6 @@ const AR: Record<string, string> = {
     "نقيس حرارة كل ثلاجة وفريزر كل 5 دقائق، حتى في الثالثة فجرًا.",
   "The inspection log fills itself in.": "وسجل التفتيش يُعبّأ تلقائيًا.",
   "A chef cooking in a restaurant kitchen.": "طاهٍ يطبخ في مطبخ مطعم.",
-  "Doha, Qatar": "الدوحة، قطر",
-  "On watch": "نراقب الآن",
   "walk-in chiller": "غرفة التبريد",
   "main fridge": "الثلاجة الرئيسية",
   freezer: "الفريزر",
