@@ -13,27 +13,29 @@ const INCLUDED = [
 ];
 
 /**
- * A callout for each part of the kit: a tag above the picture (`tag`, its centre) and a thin line down to a marker
- * on the part (`point`), both in % of the picture, so they stay on their parts at every width. The sensors' marker
- * sits on the upright sensor's face, beside its n; the base station's on its top, clear of the cable and antenna.
- * `shape` traces each part closely, for the hover.
+ * A callout for each part of the kit: a tag (`tag`, its centre) and a thin line to a marker on the part (`point`),
+ * both in % of the film's last frame, so they stay on their parts at every width. The sensors' tag sits above them,
+ * the base station's below it, clear of the antenna and of each other on a phone. `shape` traces each part closely,
+ * for the hover.
  */
 const PARTS: KitPart[] = [
   {
     id: "sensors",
     count: "15×",
     name: "Wireless sensors",
-    tag: [20, -34],
-    point: [30.8, 41.6],
-    shape: "20% 30%, 39% 30%, 39% 70%, 42% 70%, 42% 100%, 20% 100%, 20% 90%, 0% 90%, 0% 52%, 20% 52%",
+    tag: [36, 34.5],
+    point: [36, 48],
+    shape:
+      "27% 45%, 44.5% 45%, 44.5% 62%, 47.5% 62%, 47.5% 71%, 27% 71%, 27% 66%, 9% 66%, 9% 54%, 27% 54%",
   },
   {
     id: "base",
     count: "1×",
     name: "Base station",
-    tag: [77, -34],
-    point: [67.4, 37.4],
-    shape: "78% 0%, 86% 0%, 86% 27%, 93% 30%, 93% 92%, 44% 92%, 44% 70%, 40.5% 70%, 40.5% 32%, 70% 27%, 78% 27%",
+    tag: [68, 71],
+    point: [68, 57],
+    shape:
+      "68.5% 28%, 72% 28%, 72% 48%, 84% 51%, 84% 60%, 50% 64%, 44.5% 62%, 44.5% 49%, 68.5% 48%",
   },
 ];
 
@@ -84,10 +86,10 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        {/* The hardware, cut out, each part named by a callout that lights up under the pointer. The picture is not mirrored for Arabic. */}
+        {/* The hardware as a short film, then each part named by a callout. Not mirrored for Arabic. The panel's colour is the film's own background. */}
         <figure
           dir="ltr"
-          className="relative grid min-h-[15rem] place-items-center overflow-hidden rounded-[1.75rem] bg-violet-50 ring-1 ring-line ring-inset sm:min-h-[26rem] lg:col-span-6 lg:col-start-7 lg:min-h-[32.5rem]"
+          className="relative min-h-[15rem] overflow-hidden rounded-[1.75rem] bg-violet-50 ring-1 ring-line ring-inset sm:min-h-[26rem] lg:col-span-6 lg:col-start-7 lg:min-h-[32.5rem]"
         >
           <KitCallouts
             parts={PARTS.map((part) => ({ ...part, name: t(part.name) }))}
