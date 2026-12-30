@@ -89,7 +89,7 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
         {/* The hardware as a short film, then each part named by a callout. Not mirrored for Arabic. The panel's colour is the film's own background. */}
         <figure
           dir="ltr"
-          className="relative min-h-[15rem] overflow-hidden [container-type:size] rounded-[1.75rem] bg-violet-50 ring-1 ring-line ring-inset sm:min-h-[26rem] lg:col-span-6 lg:col-start-7 lg:min-h-[32.5rem]"
+          className="relative min-h-[15rem] overflow-hidden rounded-[1.75rem] bg-violet-50 ring-1 ring-line ring-inset sm:min-h-[26rem] lg:col-span-6 lg:col-start-7 lg:min-h-[32.5rem]"
         >
           <KitCallouts
             parts={PARTS.map((part) => ({ ...part, name: t(part.name) }))}
