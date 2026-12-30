@@ -23,7 +23,7 @@ export function Kitchen({ locale = "en" }: { locale?: Locale }) {
     <section
       id="how"
       aria-labelledby="how-title"
-      className="scroll-mt-20 bg-surface"
+      className="scroll-mt-4 sm:scroll-mt-0 bg-surface"
     >
       <div className={`${wide.wrap} ${wide.section} lg:pb-24`}>
         <div className="grid gap-x-5 gap-y-5 xl:grid-cols-12 xl:items-end">

@@ -44,7 +44,7 @@ export function Package({ locale = "en" }: { locale?: Locale }) {
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="scroll-mt-20 bg-surface"
+      className="scroll-mt-4 sm:scroll-mt-0 bg-surface"
     >
       <div
         className={`${wide.wrap} ${wide.section} grid gap-x-5 gap-y-10 sm:pt-16 sm:pb-16 lg:grid-cols-12 lg:pt-20 lg:pb-20`}

@@ -130,7 +130,7 @@ export function Features({ locale = "en" }: { locale?: Locale }) {
     <section
       id="features"
       aria-labelledby="features-title"
-      className="scroll-mt-20 bg-paper"
+      className="scroll-mt-4 sm:scroll-mt-0 bg-paper"
     >
       {/* A shorter foot than other sections: the small cards already end on their own empty space, and the
           package below opens with a shorter top too, so the break between them stays tight. */}
