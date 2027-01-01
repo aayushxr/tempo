@@ -39,17 +39,23 @@ export function KitCallouts({
 }) {
   const [active, setActive] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [rolling, setRolling] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLVideoElement>(null);
 
   const play = () => {
     const video = film.current;
     if (!video) return;
-    video.currentTime = 0;
-    video.play().then(
-      () => setDone(false),
-      () => setDone(true),
-    );
+    // The still on top goes only once the film has really painted a frame. Before that a browser may show nothing in
+    // the video's place for a moment (iPhones do), which looked like a flash.
+    const painted = () => {
+      setRolling(true);
+      setDone(false);
+    };
+    if (video.currentTime > 0) video.currentTime = 0;
+    if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(painted);
+    else (video as HTMLVideoElement).addEventListener("timeupdate", painted, { once: true });
+    video.play().catch(() => setDone(true));
   };
 
   useEffect(() => {
@@ -113,7 +119,6 @@ export function KitCallouts({
         <video
           ref={film}
           src="/video/kit-film.mp4"
-          poster="/photos/kit-film-first.webp"
           muted
           playsInline
           preload="none"
@@ -123,12 +128,22 @@ export function KitCallouts({
           onError={() => setDone(true)}
           className="absolute inset-0 size-full"
         />
+        {/* The film's first and last frames, as they are, so nothing shifts when the film takes over or ends. */}
+        <Image
+          src="/photos/kit-film-first.webp"
+          alt=""
+          width={1440}
+          height={1440}
+          unoptimized
+          loading="eager"
+          className={`absolute inset-0 size-full ${rolling || done ? "invisible" : ""}`}
+        />
         <Image
           src="/photos/kit-film-last.webp"
           alt={alt}
           width={1440}
           height={1440}
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          unoptimized
           className={`absolute inset-0 size-full ${done ? "" : "opacity-0"}`}
         />
         {/* The picture's description already names the parts, so screen readers skip the callouts. */}
